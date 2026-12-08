@@ -14,7 +14,9 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
   --bg:#0B0D14;--bg2:#0E1119;
@@ -23,7 +25,7 @@
   --gold:#E6C77D;--gold2:#C9A65C;--gold3:#8E7434;
   --tx:#F3EBDC;--tx2:rgba(243,235,220,.74);--mu:rgba(243,235,220,.48);
   --serif:"Hahmlet","AppleMyungjo","Nanum Myeongjo","Noto Serif KR",serif;
-  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -124,6 +126,16 @@ form.card{padding:18px 16px 16px}
 .r-kick{font-family:var(--serif);font-size:10.5px;letter-spacing:.26em;color:var(--gold2);position:relative}
 .emb{width:196px;height:196px;margin:12px auto 2px;position:relative;filter:drop-shadow(0 8px 22px rgba(0,0,0,.45))}
 .emb svg{width:100%;height:100%}
+/* 수호 캐릭터 금박 수묵화 메달리온 (미니앱·PDF와 동일) */
+.medal{position:absolute;inset:0}
+.medal-halo{position:absolute;inset:0;border-radius:50%}
+.medal-disc{position:absolute;left:7.5%;top:7.5%;width:85%;height:85%;border-radius:50%;overflow:hidden;
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 64%,rgba(0,0,0,0) 100%);
+  mask:radial-gradient(circle at 50% 50%,#000 64%,rgba(0,0,0,0) 100%)}
+.medal-art{position:absolute;left:-12.94%;top:-12.94%;width:125.88%;height:125.88%;
+  background-size:cover;background-position:50% 50%;background-repeat:no-repeat}
+.medal-tint{position:absolute;inset:0}
+.medal>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .r-label{font-family:var(--serif);font-size:9.5px;letter-spacing:.3em;color:var(--mu);position:relative;margin-top:4px}
 .r-name{font-family:var(--serif);font-size:21px;line-height:1.44;font-weight:600;letter-spacing:-.015em;margin-top:8px;position:relative;
   background:linear-gradient(100deg,#FBF0D6 8%,var(--gold) 54%,#D8B978 96%);
@@ -1257,22 +1269,52 @@ const HOURS = [
     }
     return s;
   }
-  function emblemSVG(stem, branch) {
-    var el = STEM_EL[stem], col = EL_COLORS[el], gid = 'eg' + (++EMB_ID);
+  /* 수호 캐릭터 그림 — 12지지 금박 수묵화(art/final) 13종 */
+  var ANIMAL_ART = {
+    0: 'assets/zi_00.webp', 1: 'assets/zi_01.webp', 2: 'assets/zi_02.webp', 3: 'assets/zi_03.webp',
+    4: 'assets/zi_04.webp', 5: 'assets/zi_05.webp', 6: 'assets/zi_06.webp', 7: 'assets/zi_07.webp',
+    8: 'assets/zi_08.webp', 9: 'assets/zi_09.webp', 10: 'assets/zi_10.webp', 11: 'assets/zi_11.webp',
+    12: 'assets/zi_12.webp'
+  };
+  /* 캐릭터 이름 → 그림 인덱스 (0~11 12지지, 12 여우) */
+  var CHAR_ART_WORD = (function () {
+    var W = { '쥐': 0, '소': 1, '호랑이': 2, '토끼': 3, '용': 4, '뱀': 5, '말': 6, '양': 7,
+              '원숭이': 8, '닭': 9, '개': 10, '돼지': 11, '멧돼지': 11, '여우': 12 };
+    var map = {};
+    if (typeof CHARACTERS !== 'undefined') {
+      CHARACTERS.forEach(function (c, i) {
+        var last = String(c.n || '').trim().split(' ').pop();
+        if (W[last] !== undefined) map[i] = W[last];
+      });
+    }
+    return map;
+  })();
+  function rgba(hex, a) {
+    var h = hex.replace('#', '');
+    return 'rgba(' + parseInt(h.substr(0, 2), 16) + ',' + parseInt(h.substr(2, 2), 16) + ',' +
+      parseInt(h.substr(4, 2), 16) + ',' + a + ')';
+  }
+  function emblemSVG(stem, branch, idx) {
+    /* 수호 캐릭터 = 12지지 금박 수묵화 + 오행 색 기운 + 금 이중 테두리 (미니앱과 동일) */
+    var el = STEM_EL[stem], col = EL_COLORS[el];
     var s = STEM_A[stem], b = BRANCH_A[branch];
-    return '<svg viewBox="0 0 200 200" aria-label="' + s + b + ' 수호 캐릭터 엠블럼">'
-      + '<defs><radialGradient id="' + gid + '" cx="50%" cy="44%" r="60%"><stop offset="0" stop-color="' + col + '" stop-opacity=".40"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></radialGradient></defs>'
-      + '<circle cx="100" cy="100" r="97" fill="url(#' + gid + ')"/>'
-      + '<circle cx="100" cy="100" r="93" fill="none" stroke="var(--gold)" stroke-opacity=".55" stroke-width=".9"/>'
-      + '<circle cx="100" cy="100" r="86" fill="none" stroke="var(--gold)" stroke-opacity=".22" stroke-width=".7" stroke-dasharray="1 5"/>'
+    var ai = (CHAR_ART_WORD[idx] !== undefined) ? CHAR_ART_WORD[idx] : branch;
+    var src = ANIMAL_ART[ai] || ANIMAL_ART[branch] || '';
+    return '<div class="medal">'
+      + '<div class="medal-halo" style="background:radial-gradient(circle at 50% 46%,' + rgba(col, .30) + ',' + rgba(col, 0) + ' 62%)"></div>'
+      + '<div class="medal-disc">'
+      + '<div class="medal-art" style="background-image:url(\'' + src + '\')"></div>'
+      + '<div class="medal-tint" style="background:radial-gradient(circle at 50% 52%,' + rgba(col, .22) + ',' + rgba(col, .07) + ' 62%,' + rgba(col, 0) + ' 100%)"></div>'
+      + '</div>'
+      + '<svg viewBox="0 0 200 200" aria-label="' + s + b + ' 수호 캐릭터">'
+      + '<circle cx="100" cy="100" r="85" fill="none" stroke="var(--gold)" stroke-opacity=".62" stroke-width=".9"/>'
+      + '<circle cx="100" cy="100" r="91" fill="none" stroke="var(--gold)" stroke-opacity=".22" stroke-width=".7" stroke-dasharray="1 5"/>'
       + ticks()
-      + '<text x="100" y="136" text-anchor="middle" font-family="Hahmlet,serif" font-size="118" fill="' + col + '" fill-opacity=".11">' + EL_HAN[el] + '</text>'
-      + '<g transform="translate(100 103) scale(1.04) translate(-50 -50)" fill="' + col + '" fill-opacity=".2" stroke="var(--gold)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">' + animalSVG(branch) + '</g>'
-      + '<path d="M100 8l3.2 4-3.2 4-3.2-4z" fill="var(--gold)" fill-opacity=".8"/>'
-      + '<text x="26" y="36" font-family="Hahmlet,serif" font-size="13" fill="var(--gold)" fill-opacity=".85">' + EL_HAN[el] + '</text>'
-      + '<text x="174" y="36" text-anchor="end" font-family="Hahmlet,serif" font-size="17" fill="var(--gold)">' + s + '</text>'
-      + '<text x="174" y="184" text-anchor="end" font-family="Hahmlet,serif" font-size="17" fill="var(--gold)">' + b + '</text>'
-      + '</svg>';
+      + '<text x="24" y="34" font-family="Hahmlet,serif" font-size="12" fill="var(--gold)" fill-opacity=".85">' + EL_HAN[el] + '</text>'
+      + '<text x="176" y="34" text-anchor="end" font-family="Hahmlet,serif" font-size="16" fill="var(--gold)">' + s + '</text>'
+      + '<text x="176" y="186" text-anchor="end" font-family="Hahmlet,serif" font-size="16" fill="var(--gold)">' + b + '</text>'
+      + '</svg>'
+      + '</div>';
   }
 
   /* ---------- 폼 ---------- */
@@ -1333,7 +1375,7 @@ const HOURS = [
     $('#rKick').textContent = STEM_A[P.day[0]] + BRANCH_A[P.day[1]] + '日主 · ' +
       (STEM_YY[P.day[0]] > 0 ? '양' : '음') + EL_NAME[el] + ' ' + EL_HAN[el] +
       ' · 60갑자 ' + (idx + 1) + '번째';
-    $('#rEmb').innerHTML = emblemSVG(P.day[0], P.day[1]);
+    $('#rEmb').innerHTML = emblemSVG(P.day[0], P.day[1], idx);
     $('#rName').textContent = ch.n;
     $('#rArch').textContent = ch.r;
     $('#rTags').innerHTML = ch.g.map(function (t) { return '<span>#' + t + '</span>'; }).join('');
