@@ -108,18 +108,16 @@ form.card{padding:18px 16px 16px}
 .dsel:focus-within{border-color:rgba(230,199,125,.5);background:rgba(230,199,125,.045);box-shadow:0 0 0 3px rgba(230,199,125,.07)}
 .dpart{position:relative;display:block;min-width:0}
 .dpart+.dpart{border-left:1px solid rgba(230,199,125,.13)}
-.dpart select{display:block;width:100%;min-width:0;height:40px;padding:0 36px 0 11px;border:0;outline:0;
+.dpart select{display:block;width:100%;min-width:0;height:40px;padding:0 26px 0 12px;border:0;outline:0;
   background:transparent;appearance:none;-webkit-appearance:none;-moz-appearance:none;
   font-size:16px;font-weight:600;color:var(--tx);letter-spacing:.01em;font-variant-numeric:tabular-nums;
   text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .dpart select.empty{color:rgba(243,235,220,.34);font-weight:500}
 .dpart select option{background:#141824;color:#F3EBDC}
 .dpart select option:first-child{color:#8D8878}
-.dpart i{position:absolute;right:21px;top:50%;transform:translateY(-50%);pointer-events:none;
-  font-style:normal;font-family:var(--serif);font-size:11px;line-height:1;color:var(--gold2);letter-spacing:.06em}
-.dpart::after{content:"";position:absolute;right:8px;top:50%;width:5px;height:5px;margin-top:-4px;pointer-events:none;
+.dpart::after{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;margin-top:-4px;pointer-events:none;
   border-right:1.2px solid var(--mu);border-bottom:1.2px solid var(--mu);transform:rotate(45deg);opacity:.75}
-@media (max-width:359px){.dpart select{font-size:15.5px;padding:0 32px 0 9px}.dpart i{right:18px}.dpart::after{right:6px}}
+@media (max-width:359px){.dpart select{font-size:15.5px;padding:0 22px 0 9px}.dpart::after{right:7px}}
 .go{margin-top:16px;display:block;width:100%;text-align:center;padding:14px;border-radius:13px;
   font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.03em;color:#0B0D14;
   background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);
@@ -331,9 +329,9 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
         <div class="seg" id="cal"><button type="button" data-v="s" aria-pressed="true">양력</button><button type="button" data-v="l" aria-pressed="false">음력</button></div>
       </div>
       <div class="dsel">
-        <span class="dpart"><select id="dY" aria-label="태어난 해"></select><i>년</i></span>
-        <span class="dpart"><select id="dM" aria-label="태어난 달"></select><i>월</i></span>
-        <span class="dpart"><select id="dD" aria-label="태어난 날"></select><i>일</i></span>
+        <span class="dpart"><select id="dY" aria-label="태어난 해"></select></span>
+        <span class="dpart"><select id="dM" aria-label="태어난 달"></select></span>
+        <span class="dpart"><select id="dD" aria-label="태어난 날"></select></span>
       </div>
     </div>
     <div class="frow" id="leapRow" hidden>
@@ -1400,15 +1398,15 @@ const HOURS = [
   }
   function buildDays() {
     var y = +$('#dY').value, m = +$('#dM').value, n = daysIn(y, m), list = [];
-    for (var d = 1; d <= n; d++) list.push({ v: d, t: d });
-    fillOpts($('#dD'), list, '--');
+    for (var d = 1; d <= n; d++) list.push({ v: d, t: d + '일' });
+    fillOpts($('#dD'), list, '일');
   }
   (function initDateSel() {
     var years = [], months = [];
-    for (var y = Y_HI; y >= Y_LO; y--) years.push({ v: y, t: y });
-    for (var m = 1; m <= 12; m++) months.push({ v: m, t: m });
-    fillOpts($('#dY'), years, '----');
-    fillOpts($('#dM'), months, '--');
+    for (var y = Y_HI; y >= Y_LO; y--) years.push({ v: y, t: y + '년' });
+    for (var m = 1; m <= 12; m++) months.push({ v: m, t: m + '월' });
+    fillOpts($('#dY'), years, '년');
+    fillOpts($('#dM'), months, '월');
     buildDays();
   })();
   function syncDate() {
