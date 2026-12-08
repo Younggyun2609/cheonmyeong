@@ -19,3 +19,4 @@
 - 생년월일: `<input type="date">` 대신 년·월·일 네이티브 `<select>` 3개. iOS Safari·인앱 웹뷰에서 date 휠 피커가 년/월을 고르는 중에 닫혀 '일'을 고를 수 없던 문제 때문에 바꿨다(2026-12-08). 일 목록은 연·월에 맞춰 다시 만들고, 음력은 윤달까지 반영해 29/30일을 만든다.
 - 푸시 후 Pages 반영까지 1분 내외. HTML은 `cache-control: max-age=600`이라 이전 화면이 최대 10분 남을 수 있다.
 - 하단 가격은 1·2·3인 선택 카드(`#packs` 안 `button.pk`, `role="radio"`)이고, 고른 인원에 따라 상단 머리글·CTA 버튼 문구·버튼 아래 안내(`#buyLabel`·`#fineNote`·`#packsHead`·`#packsCap`)가 `TIERS` 객체 값으로 바뀐다. 결제 링크(`TEASER_CONFIG.ctaUrl`)는 세 구성이 같으므로 인원별로 나누지 않았다.
+- 카드 3개는 `.pk-list`(display:grid, `grid-template-rows:repeat(3,1fr)`, gap 6px) 안에 넣어 **높이를 항상 같게** 둔다. 설명이 1줄/2줄/3줄 어느 쪽이어도 행 높이가 가장 긴 카드에 맞춰지고, 짧은 카드는 `justify-content:center`로 내용이 세로 가운데에 온다(폰트·뷰포트 차이로 Safari에서 줄 수가 달라져도 카드 높이는 어긋나지 않음). 설명은 세 카드 모두 `요약(굵게) + <br> + 구성` 2줄 구조를 유지한다.
