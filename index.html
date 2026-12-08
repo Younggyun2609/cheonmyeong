@@ -153,14 +153,110 @@ form.card{padding:18px 16px 16px}
 .cta .desc b{color:var(--gold);font-weight:600}
 .price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:14px}
 .price .old{font-size:12px;color:var(--mu);text-decoration:line-through}
-.price .now{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--gold)}
-.price .cap{font-size:11px;color:var(--mu)}
+.price .now{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--gold);white-space:nowrap}
+.price .cap{font-size:11px;color:var(--mu);white-space:nowrap}
 .buy{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;width:100%;padding:14px;border-radius:13px;
   font-family:var(--serif);font-size:15px;font-weight:600;color:#0B0D14;text-decoration:none;
   background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);
   box-shadow:0 14px 30px -14px rgba(230,199,125,.75),inset 0 1px 0 rgba(255,255,255,.5)}
 .buy svg{width:17px;height:17px;flex:none}
 .cta .fine{font-size:10.5px;line-height:1.7;color:var(--mu);margin-top:11px}
+
+/* result foot — 미니앱 히어로와 같은 4칸 */
+.r-foot{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
+.r-foot .hf{min-width:0;text-align:center}
+.r-foot .hf span{display:block;font-family:var(--serif);font-size:8.5px;letter-spacing:.17em;color:var(--mu)}
+.r-foot .hf b{display:block;margin-top:4px;font-family:var(--serif);font-size:12.5px;font-weight:600;color:var(--tx);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 03 타고난 그릇 */
+.sec3{margin-top:26px}
+.shead{display:flex;align-items:baseline;gap:9px;padding-top:17px;border-top:1px solid var(--line2)}
+.shead .n{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--gold2)}
+.shead h3{font-family:var(--serif);font-size:17.5px;font-weight:600;letter-spacing:.005em;color:var(--tx)}
+.shead .han{margin-left:auto;font-family:var(--serif);font-size:9.5px;letter-spacing:.24em;color:rgba(230,199,125,.6)}
+.slead{font-size:11.4px;line-height:1.74;color:var(--mu);margin-top:7px}
+.life-board{display:grid;gap:9px;margin-top:13px}
+
+.lb-total{position:relative;overflow:hidden;border:1px solid rgba(230,199,125,.32);border-radius:16px;padding:14px 15px 13px;
+  background:
+    radial-gradient(120% 90% at 100% 0,rgba(230,199,125,.17),transparent 62%),
+    linear-gradient(160deg,rgba(255,255,255,.072),rgba(255,255,255,.022) 60%,rgba(255,255,255,.045));
+  box-shadow:0 16px 40px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.lb-total .k{font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;color:var(--gold2)}
+.lb-total .row{display:flex;align-items:flex-end;gap:9px;margin-top:5px}
+.lb-total .row b{font-family:var(--serif);font-size:44px;line-height:.94;font-weight:600;letter-spacing:-.02em;
+  color:var(--tx);font-variant-numeric:tabular-nums}
+.lb-total .row b i{font-family:var(--serif);font-style:normal;font-size:12px;color:var(--mu);margin-left:3px;letter-spacing:0}
+.lb-total .gr{margin-left:auto;font-family:var(--serif);font-size:13px;line-height:1.5;font-weight:600;letter-spacing:.06em;
+  color:#0B0D14;background:linear-gradient(160deg,#F2DCA6,#D9B468 62%,#C9A65C);border-radius:6px;padding:2px 9px 3px;
+  box-shadow:0 6px 16px -10px rgba(230,199,125,.9)}
+.lb-total .track{position:relative;height:6px;border-radius:5px;margin-top:12px;
+  background:linear-gradient(90deg,rgba(108,156,201,.34),rgba(201,164,104,.28),rgba(230,199,125,.52))}
+.lb-total .pin{position:absolute;top:-4px;width:2px;height:14px;border-radius:2px;background:var(--gold);
+  box-shadow:0 0 0 2px #0B0D14;transform:translateX(-1px)}
+.lb-total .scale{display:flex;justify-content:space-between;font-size:8px;color:var(--mu);margin-top:5px;
+  letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.lb-total .line{font-size:11.8px;line-height:1.68;color:var(--tx2);margin-top:10px}
+.lb-total .line b{font-family:var(--serif);color:var(--gold);font-weight:600}
+.lb-total .presc{font-size:10.4px;line-height:1.66;color:var(--mu);margin-top:9px;padding-top:8px;border-top:1px dashed var(--line2);text-align:left}
+.lb-total .presc b{color:var(--gold2);font-weight:600}
+
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lc{min-width:0;border:1px solid var(--line2);border-left:2px solid rgba(230,199,125,.5);border-radius:11px;
+  padding:10px 11px 11px;background:var(--panel)}
+.lc .top{display:flex;align-items:baseline;gap:5px}
+.lc .lb{font-size:10.8px;color:var(--tx2);letter-spacing:.03em}
+.lc .hn{font-family:var(--serif);font-size:8.5px;color:var(--mu);letter-spacing:.08em}
+.lc .v{margin-left:auto;font-family:var(--serif);font-size:20px;line-height:1;font-weight:600;color:var(--tx);
+  font-variant-numeric:tabular-nums}
+.lc .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.09);margin-top:7px;overflow:hidden}
+.lc .bar i{display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,rgba(230,199,125,.5),var(--gold));
+  transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.lc .kw{font-family:var(--serif);font-size:11.4px;line-height:1.45;color:var(--gold);margin-top:7px;letter-spacing:.005em}
+.lc p{font-size:10.9px;line-height:1.64;color:var(--tx2);margin-top:4px}
+.lc .rx{font-size:10.1px;line-height:1.56;color:rgba(243,235,220,.6);margin-top:7px;padding-top:6px;border-top:1px dashed var(--line2)}
+.lc .rx b{font-family:var(--serif);color:var(--gold2);font-weight:600;letter-spacing:.06em}
+
+.lband{display:grid;grid-template-columns:1fr 1fr;gap:9px;border:1px solid var(--line2);border-radius:11px;
+  padding:10px 12px;background:var(--panel)}
+.lband .k{font-family:var(--serif);font-size:8.5px;letter-spacing:.18em;color:var(--gold2)}
+.lband .v{font-size:10.6px;line-height:1.6;color:var(--tx2);margin-top:3px}
+.lband .v b{color:var(--tx);font-weight:600}
+.lbnote{font-size:9.6px;line-height:1.64;color:var(--mu)}
+.lbnote-gap{font-size:10.3px;line-height:1.66;color:var(--tx2);margin-top:-1px}
+.lbnote b{color:var(--tx2);font-weight:600}
+
+/* 이어지는 장 */
+.nextwrap{margin-top:24px}
+.nexthead{font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;color:var(--mu);text-align:center}
+.next{margin-top:9px;display:grid;gap:6px}
+.nx{display:grid;grid-template-columns:24px 1fr;gap:1px 9px;align-items:baseline;border:1px dashed var(--line2);
+  border-radius:9px;padding:9px 11px;background:rgba(255,255,255,.02)}
+.nx .n{grid-row:span 2;font-family:var(--serif);font-size:10px;letter-spacing:.1em;color:var(--gold3)}
+.nx b{font-family:var(--serif);font-size:12px;font-weight:600;color:var(--tx2)}
+.nx i{font-style:normal;font-size:10px;color:var(--mu)}
+
+@media (max-width:360px){
+  .buy{font-size:14px;padding:13px 12px}
+  .buy span{white-space:nowrap}
+  .price .now{font-size:21px}
+  .cta h2{font-size:17.5px}
+  .go{font-size:14px}
+}
+@media (max-width:392px){
+  .lb-total .row b{font-size:39px}
+  .lc .v{font-size:18px}
+  .lc .kw{font-size:10.6px}
+  .lc p{font-size:10px}
+  .lc .rx{font-size:9.4px}
+  .lgrid{gap:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lc .bar i{transition:none}
+  .rcard{animation:none}
+}
 
 /* footer */
 footer{margin-top:34px;padding:18px 0 6px;border-top:1px solid var(--line2);text-align:center}
@@ -222,21 +318,41 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <p class="r-arch" id="rArch"></p>
       <div class="r-tags" id="rTags"></div>
       <div class="r-year"><span class="yh">2027 丁未 · 한 줄</span><p id="rLine"></p></div>
-      <div class="r-more"><span>평생사주</span><span>재물·직장·연애</span><span>월별 흐름</span><span>길일</span></div>
+      <div class="r-foot">
+        <div class="hf"><span>이름</span><b id="hfName">—</b></div>
+        <div class="hf"><span>일주</span><b id="hfIlju">—</b></div>
+        <div class="hf"><span>강약</span><b id="hfCls">—</b></div>
+        <div class="hf"><span>用神</span><b id="hfYong">—</b></div>
+      </div>
       <button type="button" class="again" id="again">다른 생년월일로 다시 보기</button>
+    </div>
+
+    <section class="sec3" aria-labelledby="s3h">
+      <div class="shead"><span class="n">03</span><h3 id="s3h">타고난 그릇</h3><span class="han">器</span></div>
+      <p class="slead">총운·재물·직장·연애·건강을 함께 본 지수예요. 평균이 아니라, 한쪽이 크면 다른 쪽이 비는 그릇의 모양을 그대로 보여드려요.</p>
+      <div class="life-board" id="lifeBoard"></div>
+    </section>
+
+    <div class="nextwrap">
+      <p class="nexthead">리포트에서 이어지는 장</p>
+      <div class="next">
+        <div class="nx"><span class="n">04</span><b>2027 신년운세</b><i>올해의 흐름과 조심할 달</i></div>
+        <div class="nx"><span class="n">05</span><b>월별 흐름 · 길일</b><i>이사·계약·면접에 좋은 날</i></div>
+        <div class="nx"><span class="n">06</span><b>재물 · 직장 · 연애 처방</b><i>영역별로 무엇을 먼저 할지</i></div>
+      </div>
     </div>
   </section>
 
   <section class="cta">
     <span class="tag">천명록 리포트</span>
-    <h2>수호 캐릭터 한 장은 맛보기예요.<br>전체 9페이지 리포트에서 이어집니다.</h2>
-    <p class="desc">타고난 기질과 재물 그릇, <b>2027 신년운세</b>, 월별 흐름, 이사·계약·면접에 좋은 <b>길일</b>까지 한 번에 PDF로 받아보세요.</p>
+    <h2>여기까지가 무료 맛보기예요.<br>전체 9페이지 리포트에서 이어집니다.</h2>
+    <p class="desc">사주 원국 8자와 오행의 균형, 10년 <b>대운 지도</b>, <b>2027 신년운세</b>, 월별 흐름, 이사·계약·면접에 좋은 <b>길일</b>까지 한 번에 PDF로 받아보세요.</p>
     <div class="price"><span class="now">런칭 특가 5,000원</span><span class="cap">/ PDF 9페이지</span></div>
     <a class="buy" id="buy" href="#" target="_blank" rel="noopener">
       <span>전체 9페이지 리포트 PDF 받기</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </a>
-    <p class="fine">크몽에서 주문하시면 PDF 파일로 보내드려요. 생년월일과 태어난 시각만 있으면 됩니다.</p>
+    <p class="fine">크몽에서 주문하시면 A4 PDF 파일로 보내드려요. 생년월일과 태어난 시각만 있으면 됩니다.</p>
   </section>
 
   <footer>
@@ -248,7 +364,8 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
 <script>
 /* ===== 링크 설정 — 크몽 상품이 심사에서 열리면 이 두 줄만 바꾸면 됩니다 ===== */
 window.TEASER_CONFIG = {
-  ctaUrl: 'https://kmong.com/@비주얼랩24',   /* 상품 URL 이 나오면 여기로 교체 */
+  ctaUrl: 'https://kmong.com/@비주얼랩24',          /* 크몽 프로필 — 상품(#901552) 승인되면 https://kmong.com/gig/901552 로 교체 */
+  ctaUrl2: 'https://www.jaenung.net/view/129448',  /* 재능넷 #129448 — 승인 후 보조 버튼으로 노출 */
   price: '5,000'
 };
 </script>
@@ -1216,6 +1333,11 @@ const HOURS = [
     $('#rLine').textContent = TG_TEXT[tg].line + '.';
     var nm = form.name.trim();
     $('#rLabel').textContent = nm ? nm + ' 님의 수호 캐릭터' : '당신의 수호 캐릭터';
+    $('#hfName').textContent = nm || '이름 없음';
+    $('#hfIlju').textContent = STEM_A[P.day[0]] + BRANCH_A[P.day[1]];
+    $('#hfCls').textContent = ['신약', '중화', '신강'][A.cls];
+    $('#hfYong').textContent = EL_HAN[A.yong] + ' ' + EL_NAME[A.yong];
+    renderLife(lifeMetrics(P, A), P, A);
     return true;
   }
 
@@ -1238,9 +1360,182 @@ const HOURS = [
     $('#date').focus();
   });
 
+  /* ---------- 03 타고난 그릇 (미니앱 saju-2027 과 같은 계산식) ---------- */
+  var YANGIN = [3, 2, 6, 5, 6, 5, 9, 8, 0, 11];
+  function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function rd(v) { return Math.round(v); }
+  function salList(P, A) {
+    var out = A.sal.slice();
+    var brs = [P.year[1], P.month[1], P.day[1]];
+    if (P.hour) brs.push(P.hour[1]);
+    if (brs.indexOf(YANGIN[P.day[0]]) >= 0) out.push('양인');
+    var dIdx = index60(P.day[0], P.day[1]);
+    if ([16, 46, 28, 34].indexOf(dIdx) >= 0) out.push('괴강');
+    var uniq = [];
+    out.forEach(function (x) { if (uniq.indexOf(x) < 0) uniq.push(x); });
+    return uniq;
+  }
+  function lifeMetrics(P, A) {
+    var g = A.groups;
+    var bal = cl(1 - Math.abs(A.ratio - 0.5) * 1.35, 0, 1);
+    var dayTg = TG_GROUP[tenGod(P.day[0], BRANCH_MAIN[P.day[1]])];
+    var total = 68 + bal * 14 + Math.min(A.sal.length, 3) * 2.5 + (A.hour ? 1.5 : 0) + (A.deukryeong ? 2 : 0);
+    var money = 60 + Math.min(g[2], 4) * 7 + Math.min(g[1], 3) * 3 + (A.cls === 2 ? 2 : 0) - (A.cnt[2] === 0 ? 5 : 0);
+    var work = 62 + Math.min(g[3], 4) * 7 + Math.min(g[4], 3) * 3 + (A.cls === 1 ? 2 : 0) - (g[3] === 0 ? 3 : 0);
+    var love = 60 + (dayTg === 2 ? 7 : dayTg === 0 ? 4 : dayTg === 4 ? 3 : 0) + (A.sal.indexOf('도화') >= 0 ? 6 : 0) + (A.hour ? 2 : 0);
+    var health = 70 + bal * 14 - (A.cls === 0 ? 5 : 0) + (A.cnt[0] === 0 ? -2 : 0);
+    return {
+      total: cl(rd(total), 55, 96), money: cl(rd(money), 45, 96), work: cl(rd(work), 48, 96),
+      love: cl(rd(love), 48, 96), health: cl(rd(health), 50, 96)
+    };
+  }
+  function lbGrade(v) { return v >= 88 ? 'S' : v >= 80 ? 'A' : v >= 70 ? 'B+' : v >= 62 ? 'B' : 'C'; }
+  function lbBand(v) { return v >= 80 ? 2 : (v >= 68 ? 1 : 0); }
+  var LB_KW = {
+    money: ['지키는 돈', '쌓아 가는 돈', '굵어지는 돈'],
+    work: ['실력으로 말하는', '맡은 자리에서 강한', '책임이 곧 평가'],
+    love: ['속도를 늦출 때', '천천히 깊어지는', '관계가 자리 잡는'],
+    health: ['쉬는 법이 약한', '관리가 답인', '무리하면 신호가 먼저']
+  };
+  var LB_TOTAL_KW = ['채워 가는 그릇', '고른 그릇', '판을 여는 그릇'];
+  var LB_TOTAL_D = [
+    '한 곳이 크게 열린 대신 다른 쪽이 낮은, 기울어진 그릇이에요. 판을 넓히면 힘이 흩어지니 한 자리를 끝까지 완성하는 쪽이 남아요.',
+    '어느 한 곳도 무너지지 않고 골고루 받쳐 주는 그릇이에요. 크게 튀는 자리는 없지만 오래 버티는 힘이 있어 시간이 지날수록 값이 올라가요.',
+    '밀어붙이는 힘과 받아 주는 힘이 함께 있어요. 새 일을 열거나 자리를 옮기는 쪽으로 움직일수록 값이 올라가고, 같은 자리에 머물면 답답해져요.'
+  ];
+  var LB_TOTAL_P = [
+    '올해는 새로 벌이기보다 하나를 끝내는 해로 쓰세요',
+    '1년이 아니라 3년 단위로 계획을 세우면 이 그릇이 크게 쓰여요',
+    '미뤄 둔 시작 하나는 올해 안에 꺼내세요'
+  ];
+  function natalChung(P) {
+    var b = [P.year[1], P.month[1], P.day[1], P.hour ? P.hour[1] : -1];
+    for (var i = 0; i < b.length; i++) for (var j = i + 1; j < b.length; j++) {
+      if (b[i] < 0 || b[j] < 0 || b[i] === b[j]) continue;
+      if (hasPair(CHUNG, b[i], b[j])) {
+        var x = Math.min(b[i], b[j]), y = Math.max(b[i], b[j]);
+        return BRANCH_A[x] + BRANCH_A[y];
+      }
+    }
+    return '';
+  }
+  function lbMoney(A, v) {
+    var c = A.groups[2], b = lbBand(v);
+    var d = c === 0 ? '재성이 한 자리도 없어요. 벌이는 힘보다 쓰는 습관에서 재산이 갈리니, 씀씀이를 먼저 정리하면 그릇이 커져요.'
+      : c <= 2 ? '재성이 ' + c + '자리, 벌이는 길이 좁지 않아요. 들어오는 돈보다 새는 곳을 막는 관리가 재산을 갈라요.'
+        : '재성이 ' + c + '자리로 넉넉해요. 크게 벌 수 있지만 크게 새기도 하니, 옮겨 두는 규칙을 먼저 세우세요.';
+    var p = c === 0 ? '고정 지출부터 줄이고 수입은 한 계좌로 모으기'
+      : c <= 2 ? '들어온 돈의 3할은 따로 떼어 두기'
+        : '큰 결제는 하루 묵히고, 투자는 나눠서';
+    return { kw: LB_KW.money[b], d: d, p: p };
+  }
+  function lbWork(A, v) {
+    var c = A.groups[3], b = lbBand(v);
+    var d = c === 0 ? '관성이 없어 시키는 일보다 내가 만든 판에서 힘을 내요. 소속보다 결과물로 평가받는 자리가 맞아요.'
+      : c <= 2 ? '관성이 ' + c + '자리, 맡은 일을 조용히 끝내는 방식이 인정으로 돌아오는 구조예요.'
+        : '관성이 ' + c + '자리로 무거워요. 일이 몰릴수록 집중이 살아나지만 혼자 다 지면 회복이 늦어요.';
+    var p = c === 0 ? '내 이름이 걸린 일을 하나 만들어 두기'
+      : c <= 2 ? '어려운 일에 먼저 손들기'
+        : '주 1회는 일을 나눠 맡기고 빈 시간을 지키기';
+    return { kw: LB_KW.work[b], d: d, p: p };
+  }
+  function lbLove(A, P, v) {
+    var b = lbBand(v), sal = salList(P, A), ch = natalChung(P);
+    var d = sal.indexOf('도화') >= 0
+      ? '도화가 있어 첫인상의 힘이 세요. 끌림이 빠른 만큼 상대를 빨리 판단해 버리는 것이 약점이에요.'
+      : ch ? '원국에 ' + ch + '처럼 부딪히는 자리가 있어 끌림은 빠른데 안정은 늦게 와요.'
+        : '한 번 마음을 열면 오래 가는 쪽이에요. 다만 표현이 늦어 상대가 먼저 지칠 수 있어요.';
+    var p = b === 0 ? '호감은 바로 표현하고, 결정은 세 번 만난 뒤에'
+      : b === 1 ? '좋으면 말로, 아쉬우면 그 자리에서 말하기'
+        : '관계를 키울 한 사람에게 시간을 먼저 쓰기';
+    return { kw: LB_KW.love[b], d: d, p: p };
+  }
+  function lbHealth(A, v) {
+    var b = lbBand(v);
+    var d = A.cls === 0 ? '기운이 얇아 무리한 뒤 회복이 늦어요. 잠을 줄이는 일이 가장 먼저 손해로 돌아옵니다.'
+      : A.cls === 2 ? '기운은 넘치지만 한쪽으로 몰려 있어요. 같은 자세로 오래 있는 일에 먼저 신호가 옵니다.'
+        : '크게 무너지는 곳은 없어요. 다만 부딪히는 자리 쪽으로 피로가 먼저 쌓이는 구조예요.';
+    var p = A.cls === 0 ? '잠 7시간은 지키고 저녁 카페인은 끊기'
+      : A.cls === 2 ? '한 시간마다 일어나 어깨를 펴고 걷기'
+        : '주 2회 가벼운 유산소와 목·어깨 스트레칭';
+    return { kw: LB_KW.health[b], d: d, p: p };
+  }
+  function lifeBoardHTML(L, P, A) {
+    var dom = [
+      { k: '재물', h: '財', v: L.money, t: lbMoney(A, L.money) },
+      { k: '직장', h: '職', v: L.work, t: lbWork(A, L.work) },
+      { k: '연애', h: '緣', v: L.love, t: lbLove(A, P, L.love) },
+      { k: '건강', h: '身', v: L.health, t: lbHealth(A, L.health) }
+    ];
+    var tb = lbBand(L.total);
+    var h = '<div class="lb-total">'
+      + '<span class="k">總 運 · 타고난 그릇</span>'
+      + '<div class="row"><b><span id="lbTotalNum">0</span><i>/100</i></b><span class="gr">' + lbGrade(L.total) + '</span></div>'
+      + '<div class="track"><i class="pin" style="left:' + Math.max(2, Math.min(99, L.total)) + '%"></i></div>'
+      + '<div class="scale"><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>'
+      + '<p class="line"><b>' + LB_TOTAL_KW[tb] + '</b> — ' + LB_TOTAL_D[tb] + '</p>'
+      + '<p class="presc">올해의 처방 · <b>' + LB_TOTAL_P[tb] + '</b></p>'
+      + '</div>';
+
+    var g = '';
+    dom.forEach(function (x) {
+      g += '<div class="lc"><div class="top"><span class="lb">' + x.k + '</span><span class="hn">' + x.h + '</span>'
+        + '<span class="v">' + x.v + '</span></div>'
+        + '<div class="bar"><i data-w="' + Math.max(3, Math.min(100, x.v)) + '"></i></div>'
+        + '<p class="kw">' + x.t.kw + '</p>'
+        + '<p>' + x.t.d + '</p>'
+        + '<p class="rx"><b>처방</b> · ' + x.t.p + '</p></div>';
+    });
+    h += '<div class="lgrid">' + g + '</div>';
+
+    var arr = [['총운', L.total], ['재물', L.money], ['직장', L.work], ['연애', L.love], ['건강', L.health]];
+    var sorted = arr.slice().sort(function (a, b) { return b[1] - a[1]; });
+    var top = sorted[0], low = sorted[4], gap = top[1] - low[1];
+    var bal = gap >= 18 ? '힘이 한쪽에 몰린 구조예요. 낮은 쪽을 조금만 채워도 전체가 훨씬 편해져요.'
+      : gap >= 10 ? '한쪽으로 기운 편이에요. 높은 쪽을 더 키우기보다 낮은 쪽을 받쳐 주세요.'
+        : '다섯 영역이 고르게 퍼진 구조예요. 어디를 밀어도 무리가 적어요.';
+    h += '<div class="lband"><div><span class="k">強 점</span><div class="v"><b>' + sorted[0][0] + ' ' + sorted[0][1] + '</b> · ' + sorted[1][0] + ' ' + sorted[1][1] + '</div></div>'
+      + '<div><span class="k">補 완</span><div class="v"><b>' + low[0] + ' ' + low[1] + '</b> — 가장 낮은 자리</div></div></div>';
+    h += '<p class="lbnote lbnote-gap">가장 높은 <b>' + top[0] + ' ' + top[1] + '</b> · 가장 낮은 <b>' + low[0] + ' ' + low[1] + '</b> — 차이 ' + gap + '점. ' + bal + '</p>';
+    h += '<p class="lbnote">총운은 다섯 영역을 함께 본 종합 지수예요(평균이 아님). 건강 해석은 명리학적 경향이며 의학적 진단이 아닙니다.</p>';
+    return h;
+  }
+  function renderLife(L, P, A) {
+    var board = $('#lifeBoard');
+    if (!board) return;
+    board.innerHTML = lifeBoardHTML(L, P, A);
+    var bars = board.querySelectorAll('.lc .bar i');
+    var pin = board.querySelector('.pin');
+    var numEl = $('#lbTotalNum');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function paint() {
+      Array.prototype.forEach.call(bars, function (el) { el.style.width = el.getAttribute('data-w') + '%'; });
+      if (numEl) numEl.textContent = L.total;
+    }
+    if (reduce) { paint(); return; }
+    requestAnimationFrame(function () {
+      setTimeout(paint, 40);
+      if (!numEl) return;
+      var t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 620);
+        var e = 1 - Math.pow(1 - k, 3);
+        numEl.textContent = Math.round(L.total * e);
+        if (k < 1) requestAnimationFrame(step); else numEl.textContent = L.total;
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
   /* ---------- CTA 링크 ---------- */
   var buy = $('#buy');
   if (CFG.ctaUrl) buy.setAttribute('href', CFG.ctaUrl);
+  var buy2 = $('#buy2');
+  if (buy2) {
+    if (CFG.showSecond && CFG.ctaUrl2) buy2.setAttribute('href', CFG.ctaUrl2);
+    else buy2.remove();
+  }
 
   /* 2027 丁未 — 오늘 기준 연도 표기는 항상 2027 리포트 */
   $('#date').max = '2034-12-31';
