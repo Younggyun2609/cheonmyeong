@@ -278,6 +278,29 @@ form.card{padding:18px 16px 16px}
 .lbnote-gap{font-size:10.3px;line-height:1.66;color:var(--tx2);margin-top:-1px}
 .lbnote b{color:var(--tx2);font-weight:600}
 
+/* 실제 리포트 풀이 미리보기 — 03 보드 바로 아래 */
+.rprev{position:relative;overflow:hidden;margin-top:12px;padding:12px 13px 11px;
+  border:1px solid rgba(230,199,125,.26);border-radius:14px;
+  background:linear-gradient(168deg,#181C2C,#12151F 78%);
+  box-shadow:0 16px 38px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+.rprev .rh{display:flex;align-items:baseline;gap:7px}
+.rprev .rh .n{font-family:var(--serif);font-size:9px;letter-spacing:.16em;color:var(--gold2)}
+.rprev .rh b{font-family:var(--serif);font-size:12.5px;font-weight:600;color:var(--tx)}
+.rprev .rh .han{margin-left:auto;font-family:var(--serif);font-size:8.5px;letter-spacing:.24em;color:rgba(230,199,125,.55)}
+.rp-meta{font-size:9.8px;line-height:1.5;color:var(--mu);margin-top:4px;font-variant-numeric:tabular-nums}
+.rp-meta b{color:var(--gold2);font-weight:600}
+.rp-lines{margin-top:8px}
+.rp-l{font-size:12.6px;line-height:1.8;color:var(--tx);letter-spacing:-.004em}
+.rp-cut{position:relative;margin-top:2px;padding-bottom:16px}
+.rp-blur{filter:blur(4.5px);-webkit-filter:blur(4.5px);opacity:.92;user-select:none;pointer-events:none}
+.rp-blur .rp-l{color:var(--tx2)}
+.rp-fade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,21,31,0) 0%,rgba(18,21,31,.12) 42%,rgba(18,21,31,.4) 72%,rgba(18,21,31,.82) 94%,#12151F 100%)}
+.rp-lock{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:10.2px;line-height:1.4;color:rgba(243,235,220,.72)}
+.rp-lock b{color:var(--gold);font-weight:600}
+@media (max-width:392px){.rp-l{font-size:12.2px}}
+@media (max-width:359px){.rprev{padding:11px 11px 10px}.rp-l{font-size:11.6px}}
+
 /* 이어지는 장 */
 .nextwrap{margin-top:24px}
 .nexthead{font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;color:var(--mu);text-align:center}
@@ -385,6 +408,17 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <div class="shead"><span class="n">03</span><h3 id="s3h">타고난 그릇</h3><span class="han">器</span></div>
       <p class="slead">총운·재물·직장·연애·건강을 함께 본 지수예요. 평균이 아니라, 한쪽이 크면 다른 쪽이 비는 그릇의 모양을 그대로 보여드려요.</p>
       <div class="life-board" id="lifeBoard"></div>
+
+      <div class="rprev" id="rPrev">
+        <div class="rh"><span class="n">01</span><b>타고난 기질</b><span class="han">本性</span></div>
+        <p class="rp-meta" id="rpMeta"></p>
+        <div class="rp-lines" id="rpClear"></div>
+        <div class="rp-cut">
+          <div class="rp-blur" id="rpBlur" aria-hidden="true"></div>
+          <div class="rp-fade"></div>
+          <p class="rp-lock"><b>이 아래 13장</b>은 전체 리포트 PDF에서 이어집니다</p>
+        </div>
+      </div>
     </section>
 
     <div class="nextwrap">
@@ -418,7 +452,7 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <p class="pk-note">함께 볼수록 1인당 5,000 → 4,500 → 4,000원. 세 구성 모두 A5 PDF 한 파일로 보내드려요.</p>
     </div>
     <a class="buy" id="buy" href="#" target="_blank" rel="noopener">
-      <span>전체 16페이지 리포트 PDF 받기</span>
+      <span>내 사주 16장 5,000원으로 받기</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </a>
     <a class="buy2" id="buy2" href="#" target="_blank" rel="noopener" hidden>재능넷에서 주문하기 · 5,000원</a>
@@ -1492,6 +1526,7 @@ const HOURS = [
     $('#hfCls').textContent = ['신약', '중화', '신강'][A.cls];
     $('#hfYong').textContent = EL_HAN[A.yong] + ' ' + EL_NAME[A.yong];
     renderLife(lifeMetrics(P, A), P, A);
+    renderPreview(P, A, ch, tg);
     return true;
   }
 
@@ -1680,6 +1715,36 @@ const HOURS = [
       }
       requestAnimationFrame(step);
     });
+  }
+
+  /* ---------- 실제 리포트 풀이 미리보기 (01 타고난 기질 3줄 + 블러) ---------- */
+  function rpChop(txt, max, n) {
+    var w = String(txt || '').replace(/\s+/g, ' ').trim().split(' ');
+    var out = [], cur = '';
+    for (var i = 0; i < w.length; i++) {
+      if (cur && (cur.length + 1 + w[i].length) > max) {
+        out.push(cur); cur = w[i];
+        if (out.length >= n) { cur = ''; break; }
+      } else {
+        cur = cur ? cur + ' ' + w[i] : w[i];
+      }
+    }
+    if (cur && out.length < n) out.push(cur);
+    return out.slice(0, n);
+  }
+  function renderPreview(P, A, ch, tg) {
+    var meta = $('#rpMeta'), clear = $('#rpClear'), blur = $('#rpBlur');
+    if (!meta || !clear || !blur) return;
+    var gz = STEM_KO.charAt(P.day[0]) + BRANCH_KO.charAt(P.day[1]) + ' ' + STEM_A[P.day[0]] + BRANCH_A[P.day[1]];
+    var els = '';
+    for (var i = 0; i < 5; i++) els += (i ? ' ' : '') + EL_HAN[i] + A.cnt[i];
+    meta.innerHTML = '<b>' + gz + '</b> 일주 · ' + ['신약', '중화', '신강'][A.cls] + ' · ' + els
+      + ' · 用神 <b>' + EL_HAN[A.yong] + ' ' + EL_NAME[A.yong] + '</b>';
+    function ps(list) {
+      return list.map(function (t) { return '<p class="rp-l">' + t + '</p>'; }).join('');
+    }
+    clear.innerHTML = ps(rpChop(ch.d, 20, 3));
+    blur.innerHTML = ps(rpChop(TG_TEXT[tg].total, 20, 3));
   }
 
   /* ---------- CTA 링크 ---------- */
