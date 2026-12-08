@@ -16,4 +16,5 @@
 
 - 동물 그림: `mini-apps/saju-2027/index.html`의 `ANIMAL_ART`와 같은 13종. 메달리온은 오행 색 기운 + 금 이중 테두리 + 눈금을 SVG로 겹치고, 그림은 `assets/`에서 불러온다(HTML 용량 150KB 유지).
 - 폰트: Pretendard(jsDelivr `pretendardvariable-dynamic-subset.min.css`, variable) + Hahmlet·나눔명조(Google Fonts). 본문 `--sans`, 제목·숫자 `--serif`.
+- 생년월일: `<input type="date">` 대신 년·월·일 네이티브 `<select>` 3개. iOS Safari·인앱 웹뷰에서 date 휠 피커가 년/월을 고르는 중에 닫혀 '일'을 고를 수 없던 문제 때문에 바꿨다(2026-12-08). 일 목록은 연·월에 맞춰 다시 만들고, 음력은 윤달까지 반영해 29/30일을 만든다.
 - 푸시 후 Pages 반영까지 1분 내외. HTML은 `cache-control: max-age=600`이라 이전 화면이 최대 10분 남을 수 있다.
