@@ -5,5 +5,15 @@
 
 - 계산: 절기·60갑자·음양력 변환을 모두 브라우저 안에서 처리 (서버 전송 없음)
 - 문의: 크몽 @비주얼랩24
+- 라이브: https://younggyun2609.github.io/cheonmyeong/ (저장소 `main` 루트, GitHub Pages)
 
-`index.html` 한 파일로 동작합니다.
+## 파일 구성
+
+- `index.html` — 페이지 본체. **이 폴더의 사본이 곧 라이브 원본**이다(`teaser/`에서 다시 빌드한 파일을 덮어쓰지 말 것 — 03 타고난 그릇·메달리온·폰트가 이 파일에만 들어 있다).
+- `assets/zi_00.webp` ~ `zi_12.webp` — 12지지 + 여우, 금박 수묵화 메달리온(600×600, 20~31KB). 원본은 `work/saju-2027/art/final/zi_*.webp`이며 `build_art.py`가 만든다.
+
+## 디자인 기준
+
+- 동물 그림: `mini-apps/saju-2027/index.html`의 `ANIMAL_ART`와 같은 13종. 메달리온은 오행 색 기운 + 금 이중 테두리 + 눈금을 SVG로 겹치고, 그림은 `assets/`에서 불러온다(HTML 용량 150KB 유지).
+- 폰트: Pretendard(jsDelivr `pretendardvariable-dynamic-subset.min.css`, variable) + Hahmlet·나눔명조(Google Fonts). 본문 `--sans`, 제목·숫자 `--serif`.
+- 푸시 후 Pages 반영까지 1분 내외. HTML은 `cache-control: max-age=600`이라 이전 화면이 최대 10분 남을 수 있다.
