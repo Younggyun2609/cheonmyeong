@@ -162,6 +162,10 @@ form.card{padding:18px 16px 16px}
   box-shadow:0 14px 30px -14px rgba(230,199,125,.75),inset 0 1px 0 rgba(255,255,255,.5)}
 .buy svg{width:17px;height:17px;flex:none}
 .cta .fine{font-size:10.5px;line-height:1.7;color:var(--mu);margin-top:11px}
+.buy2{display:flex;align-items:center;justify-content:center;margin-top:8px;width:100%;padding:12px;border-radius:12px;
+  font-family:var(--serif);font-size:13.5px;font-weight:600;color:var(--gold);text-decoration:none;
+  border:1px solid rgba(230,199,125,.42);background:rgba(230,199,125,.07)}
+.buy2[hidden]{display:none}
 
 /* result foot — 미니앱 히어로와 같은 4칸 */
 .r-foot{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
@@ -353,6 +357,7 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <span>전체 9페이지 리포트 PDF 받기</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </a>
+    <a class="buy2" id="buy2" href="#" target="_blank" rel="noopener" hidden>재능넷에서 주문하기 · 5,000원</a>
     <p class="fine">크몽에서 주문하시면 A4 PDF 파일로 보내드려요. 생년월일과 태어난 시각만 있으면 됩니다.</p>
   </section>
 
@@ -367,6 +372,7 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
 window.TEASER_CONFIG = {
   ctaUrl: 'https://kmong.com/@비주얼랩24',          /* 크몽 프로필 — 상품(#901552) 승인되면 https://kmong.com/gig/901552 로 교체 */
   ctaUrl2: 'https://www.jaenung.net/view/129448',  /* 재능넷 #129448 — 승인 후 보조 버튼으로 노출 */
+  showSecond: false,                               /* 재능넷 승인 나면 true 로 바꾸면 보조 버튼이 뜹니다 */
   price: '5,000'
 };
 </script>
@@ -1534,7 +1540,7 @@ const HOURS = [
   if (CFG.ctaUrl) buy.setAttribute('href', CFG.ctaUrl);
   var buy2 = $('#buy2');
   if (buy2) {
-    if (CFG.showSecond && CFG.ctaUrl2) buy2.setAttribute('href', CFG.ctaUrl2);
+    if (CFG.showSecond && CFG.ctaUrl2) { buy2.setAttribute('href', CFG.ctaUrl2); buy2.hidden = false; }
     else buy2.remove();
   }
 
