@@ -191,15 +191,28 @@ form.card{padding:18px 16px 16px}
 .packs-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 12px 7px}
 .packs-h b{font-family:var(--serif);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
 .packs-h i{font-style:normal;font-size:10.5px;color:var(--mu);white-space:nowrap}
-.pk{border:1px solid var(--line2);border-radius:12px;padding:9px 12px 8px;background:rgba(255,255,255,.022)}
+.pk{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative;
+  -webkit-appearance:none;appearance:none;
+  border:1px solid var(--line2);border-radius:12px;padding:9px 12px 8px;background:rgba(255,255,255,.022);
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .12s ease}
 .pk+.pk{margin-top:6px}
+.pk:hover{border-color:rgba(230,199,125,.3);background:rgba(255,255,255,.045)}
+.pk:active{transform:scale(.994)}
+.pk:focus-visible{outline:2px solid rgba(230,199,125,.75);outline-offset:2px}
 .pk.on{border-color:rgba(230,199,125,.42);background:linear-gradient(160deg,rgba(230,199,125,.13),rgba(255,255,255,.02))}
-.pk-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pk.on:hover{border-color:rgba(230,199,125,.55)}
+.pk-h{display:flex;align-items:baseline;justify-content:flex-start;gap:10px}
 .pk-n{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--tx)}
 .pk-n em{font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--mu);margin-left:5px}
-.pk-p{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold);white-space:nowrap}
-.pk-c{margin:2px 0 0;font-size:10.5px;line-height:1.6;color:var(--tx2)}
+.pk-p{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold);white-space:nowrap;margin-left:auto}
+.pk-c{display:block;margin:2px 0 0;font-size:10.5px;line-height:1.6;color:var(--tx2)}
 .pk-c b{font-weight:600;color:var(--gold2)}
+.pk-ck{flex:none;align-self:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(230,199,125,.36);
+  display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03);
+  transition:background .18s ease,border-color .18s ease}
+.pk-ck svg{width:9px;height:9px;opacity:0;fill:none;stroke:#0B0D14;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pk.on .pk-ck{border-color:transparent;background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C)}
+.pk.on .pk-ck svg{opacity:1}
 .pk-note{font-size:10.5px;line-height:1.65;color:var(--mu);margin-top:9px;text-align:center}
 .buy{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;width:100%;padding:14px;border-radius:13px;
   font-family:var(--serif);font-size:15px;font-weight:600;color:#0B0D14;text-decoration:none;
@@ -312,8 +325,11 @@ form.card{padding:18px 16px 16px}
 .nx i{font-style:normal;font-size:10px;color:var(--mu)}
 
 @media (max-width:360px){
-  .buy{font-size:14px;padding:13px 12px}
-  .buy span{white-space:nowrap}
+  .buy{font-size:13.5px;padding:13px 12px}
+  .buy span{white-space:normal;line-height:1.42;text-align:center}
+  .pk{padding:9px 11px 8px}
+  .pk-h{gap:7px}
+  .pk-p{font-size:15px}
   .price .now{font-size:21px}
   .cta h2{font-size:17.5px}
   .go{font-size:14px}
@@ -435,28 +451,28 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
     <span class="tag">천명록 리포트</span>
     <h2>여기까지가 무료 맛보기예요.<br>전체 16페이지 리포트에서 이어집니다.</h2>
     <p class="desc">사주 원국 8자와 오행의 균형, 10년 <b>대운 지도</b>, <b>2027 신년운세</b>, 월별 흐름, 이사·계약·면접에 좋은 <b>길일</b>까지 한 번에 PDF로 받아보세요.</p>
-    <div class="packs">
-      <div class="packs-h"><b>런칭 특가 5,000원</b><i>1인 · PDF 16페이지 기준</i></div>
-      <div class="pk on">
-        <div class="pk-h"><span class="pk-n">1인 <em>기본</em></span><span class="pk-p">5,000원</span></div>
-        <p class="pk-c"><b>A5 16장</b> · 표지 1 + 평생사주 8 + 2027 정미년 3 + 개운·지정일 3 + 부록 1</p>
-      </div>
-      <div class="pk">
-        <div class="pk-h"><span class="pk-n">2인 <em>커플·부부 합본</em></span><span class="pk-p">9,000원</span></div>
-        <p class="pk-c"><b>A5 24~25장 · 1인당 4,500원</b><br>본인 16장 + 커플 궁합 2장 + 상대 리포트 6~7장</p>
-      </div>
-      <div class="pk">
-        <div class="pk-h"><span class="pk-n">3인 <em>가족·지인 합본</em></span><span class="pk-p">12,000원</span></div>
-        <p class="pk-c"><b>A5 49장 · 1인당 4,000원</b><br>세 분 각자 16장 전체 리포트 3부 + 맨 앞 '한눈에 비교' 1장</p>
-      </div>
+    <div class="packs" id="packs" role="radiogroup" aria-label="리포트 인원 구성">
+      <div class="packs-h"><b id="packsHead">런칭 특가 5,000원</b><i id="packsCap">1인 · PDF 16페이지 기준</i></div>
+      <button type="button" class="pk on" role="radio" aria-checked="true" data-tier="1">
+        <span class="pk-h"><span class="pk-n">1인 <em>기본</em></span><span class="pk-p">5,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+        <span class="pk-c"><b>A5 16장</b> · 표지 1 + 평생사주 8 + 2027 정미년 3 + 개운·지정일 3 + 부록 1</span>
+      </button>
+      <button type="button" class="pk" role="radio" aria-checked="false" data-tier="2">
+        <span class="pk-h"><span class="pk-n">2인 <em>커플·부부 합본</em></span><span class="pk-p">9,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+        <span class="pk-c"><b>A5 24~25장 · 1인당 4,500원</b><br>본인 16장 + 커플 궁합 2장 + 상대 리포트 6~7장</span>
+      </button>
+      <button type="button" class="pk" role="radio" aria-checked="false" data-tier="3">
+        <span class="pk-h"><span class="pk-n">3인 <em>가족·지인 합본</em></span><span class="pk-p">12,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+        <span class="pk-c"><b>A5 49장 · 1인당 4,000원</b><br>세 분 각자 16장 전체 리포트 3부 + 맨 앞 '한눈에 비교' 1장</span>
+      </button>
       <p class="pk-note">함께 볼수록 1인당 5,000 → 4,500 → 4,000원. 세 구성 모두 A5 PDF 한 파일로 보내드려요.</p>
     </div>
     <a class="buy" id="buy" href="#" target="_blank" rel="noopener">
-      <span>내 사주 16장 5,000원으로 받기</span>
+      <span id="buyLabel">내 사주 16장 5,000원으로 받기</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </a>
     <a class="buy2" id="buy2" href="#" target="_blank" rel="noopener" hidden>재능넷에서 주문하기 · 5,000원</a>
-    <p class="fine">크몽에서 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 1인은 생년월일과 태어난 시각만 있으면 되고, 2·3인은 함께 보실 분의 정보도 알려주세요.</p>
+    <p class="fine" id="fineNote">크몽에서 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.</p>
   </section>
 
   <footer>
@@ -1753,8 +1769,56 @@ const HOURS = [
   var buy2 = $('#buy2');
   if (buy2) {
     if (CFG.showSecond && CFG.ctaUrl2) { buy2.setAttribute('href', CFG.ctaUrl2); buy2.hidden = false; }
-    else buy2.remove();
+    else { buy2.remove(); buy2 = null; }
   }
+
+  /* ---------- 인원 구성 선택 (1·2·3인) ---------- */
+  var TIERS = {
+    '1': { head: '런칭 특가 5,000원', cap: '1인 · PDF 16페이지 기준', price: '5,000',
+           cta: '내 사주 16장 5,000원으로 받기',
+           fine: '크몽에서 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.' },
+    '2': { head: '런칭 특가 9,000원', cap: '2인 · A5 24~25장 기준', price: '9,000',
+           cta: '커플·부부 2인 합본 9,000원으로 받기',
+           fine: '크몽에서 주문하시면 두 분 리포트를 A5 PDF 한 파일로 합본해 보내드려요. 함께 보실 분의 생년월일과 태어난 시각도 알려주세요.' },
+    '3': { head: '런칭 특가 12,000원', cap: '3인 · A5 49장 기준', price: '12,000',
+           cta: '가족·지인 3인 합본(49장) 12,000원으로 받기',
+           fine: '크몽에서 주문하시면 세 분 리포트 3부를 맨 앞 ‘한눈에 비교’ 1장과 함께 A5 PDF 한 파일로 보내드려요. 세 분의 생년월일과 태어난 시각을 알려주세요.' }
+  };
+  var pkWrap = $('#packs');
+  var pkBtns = pkWrap ? Array.prototype.slice.call(pkWrap.querySelectorAll('.pk')) : [];
+  var packsHead = $('#packsHead'), packsCap = $('#packsCap');
+  var buyLabel = $('#buyLabel'), fineNote = $('#fineNote');
+
+  function pickTier(t) {
+    var d = TIERS[t];
+    if (!d) return;
+    pkBtns.forEach(function (b) {
+      var on = b.getAttribute('data-tier') === t;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (packsHead) packsHead.textContent = d.head;
+    if (packsCap) packsCap.textContent = d.cap;
+    if (buyLabel) buyLabel.textContent = d.cta;
+    if (fineNote) fineNote.textContent = d.fine;
+    if (buy2 && !buy2.hidden) buy2.textContent = '재능넷에서 주문하기 · ' + d.price + '원';
+    buy.setAttribute('data-tier', t);
+  }
+
+  pkBtns.forEach(function (b, i) {
+    b.addEventListener('click', function () { pickTier(b.getAttribute('data-tier')); });
+    b.addEventListener('keydown', function (e) {
+      var j = -1, n = pkBtns.length;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % n;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + n) % n;
+      if (j < 0) return;
+      e.preventDefault();
+      pickTier(pkBtns[j].getAttribute('data-tier'));
+      pkBtns[j].focus();
+    });
+  });
+  if (pkBtns.length) pickTier('1');
 
   /* 2027 丁未 — 오늘 기준 연도 표기는 항상 2027 리포트 */
 })();
