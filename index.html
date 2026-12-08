@@ -92,7 +92,6 @@ form.card{padding:18px 16px 16px}
 .field{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line2);padding:5px 0 7px;min-height:38px;transition:border-color .2s}
 .field:focus-within{border-bottom-color:var(--gold)}
 .field input,.field select{width:100%;border:0;outline:0;background:transparent;font-size:16px;font-weight:500;color:var(--tx);min-width:0}
-.field input[type=date]{font-size:15px;-webkit-appearance:none;appearance:none}
 .field input::placeholder{color:rgba(243,235,220,.3);font-weight:400}
 .field select{appearance:none;height:23px}
 .field select option{background:#141824;color:#F3EBDC}
@@ -100,7 +99,27 @@ form.card{padding:18px 16px 16px}
 .seg{display:flex;gap:0;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:rgba(255,255,255,.02)}
 .seg button{padding:8px 0;flex:1;font-size:12px;color:var(--mu);letter-spacing:.02em}
 .seg button[aria-pressed="true"]{background:rgba(230,199,125,.14);color:var(--gold);font-weight:600}
-.datebox{display:grid;grid-template-columns:1fr 112px;gap:9px}
+/* 생년월일: 년·월·일 3단 select (iOS·인앱 웹뷰에서 date 피커가 중간에 닫히던 문제 회피) */
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fhead .seg{width:112px;flex:none}
+.dsel{display:grid;grid-template-columns:1.16fr 1fr 1fr;align-items:stretch;
+  border:1px solid var(--line2);border-radius:11px;background:rgba(255,255,255,.025);
+  transition:border-color .2s,background .2s,box-shadow .2s}
+.dsel:focus-within{border-color:rgba(230,199,125,.5);background:rgba(230,199,125,.045);box-shadow:0 0 0 3px rgba(230,199,125,.07)}
+.dpart{position:relative;display:block;min-width:0}
+.dpart+.dpart{border-left:1px solid rgba(230,199,125,.13)}
+.dpart select{display:block;width:100%;min-width:0;height:40px;padding:0 36px 0 11px;border:0;outline:0;
+  background:transparent;appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  font-size:16px;font-weight:600;color:var(--tx);letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.dpart select.empty{color:rgba(243,235,220,.34);font-weight:500}
+.dpart select option{background:#141824;color:#F3EBDC}
+.dpart select option:first-child{color:#8D8878}
+.dpart i{position:absolute;right:21px;top:50%;transform:translateY(-50%);pointer-events:none;
+  font-style:normal;font-family:var(--serif);font-size:11px;line-height:1;color:var(--gold2);letter-spacing:.06em}
+.dpart::after{content:"";position:absolute;right:8px;top:50%;width:5px;height:5px;margin-top:-4px;pointer-events:none;
+  border-right:1.2px solid var(--mu);border-bottom:1.2px solid var(--mu);transform:rotate(45deg);opacity:.75}
+@media (max-width:359px){.dpart select{font-size:15.5px;padding:0 32px 0 9px}.dpart i{right:18px}.dpart::after{right:6px}}
 .go{margin-top:16px;display:block;width:100%;text-align:center;padding:14px;border-radius:13px;
   font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.03em;color:#0B0D14;
   background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);
@@ -307,10 +326,14 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <label class="field"><input id="name" type="text" maxlength="12" placeholder="이름을 넣으면 더 다정하게 불러드려요" autocomplete="off"></label>
     </div>
     <div class="frow">
-      <span class="lbl">생년월일 · 양력/음력</span>
-      <div class="datebox">
-        <label class="field"><input id="date" type="date" min="1901-01-01" max="2034-12-31" required></label>
+      <div class="fhead">
+        <span class="lbl">생년월일</span>
         <div class="seg" id="cal"><button type="button" data-v="s" aria-pressed="true">양력</button><button type="button" data-v="l" aria-pressed="false">음력</button></div>
+      </div>
+      <div class="dsel">
+        <span class="dpart"><select id="dY" aria-label="태어난 해"></select><i>년</i></span>
+        <span class="dpart"><select id="dM" aria-label="태어난 달"></select><i>월</i></span>
+        <span class="dpart"><select id="dD" aria-label="태어난 날"></select><i>일</i></span>
       </div>
     </div>
     <div class="frow" id="leapRow" hidden>
@@ -1344,10 +1367,63 @@ const HOURS = [
     if (!has) form.leap = false;
     setSeg('#leap', form.leap ? '1' : '0');
   }
-  bindSeg('#cal', function (v) { form.cal = v; leapVisible(); });
-  bindSeg('#leap', function (v) { form.leap = (v === '1'); });
-  $('#date').addEventListener('change', function (e) {
-    form.date = e.target.value; leapVisible(); $('#err').textContent = '';
+  bindSeg('#cal', function (v) { form.cal = v; leapVisible(); buildDays(); syncDate(); });
+  bindSeg('#leap', function (v) { form.leap = (v === '1'); buildDays(); syncDate(); });
+  /* 생년월일 년·월·일 3단 select — 각 칸이 네이티브 피커로 따로 열려 중간에 닫히지 않는다 */
+  var Y_LO = 1901, Y_HI = 2034;
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function markEmpty(el) { if (el) el.classList[el.value ? 'remove' : 'add']('empty'); }
+  function fillOpts(sel, list, ph) {
+    var keep = sel.value;
+    sel.innerHTML = '';
+    var o = document.createElement('option'); o.value = ''; o.textContent = ph; sel.appendChild(o);
+    list.forEach(function (x) {
+      var op = document.createElement('option'); op.value = x.v; op.textContent = x.t; sel.appendChild(op);
+    });
+    var has = false;
+    Array.prototype.forEach.call(sel.options, function (op) { if (op.value === keep) has = true; });
+    sel.value = (keep && has) ? keep : '';
+    markEmpty(sel);
+  }
+  function lunarLen(y, m, leap) {
+    var e = LUNAR[y]; if (!e) return 30;
+    var order = lunarOrder(e[1]);
+    for (var i = 0; i < order.length; i++) {
+      if (order[i][0] === m && order[i][1] === !!leap) return (+e[2].charAt(i) === 3 ? 30 : 29);
+    }
+    return 30;
+  }
+  function daysIn(y, m) {
+    if (form.cal === 'l') return (y && m) ? lunarLen(y, m, form.leap) : 30;
+    if (!y || !m) return 31;
+    return new Date(y, m, 0).getDate();
+  }
+  function buildDays() {
+    var y = +$('#dY').value, m = +$('#dM').value, n = daysIn(y, m), list = [];
+    for (var d = 1; d <= n; d++) list.push({ v: d, t: d });
+    fillOpts($('#dD'), list, '--');
+  }
+  (function initDateSel() {
+    var years = [], months = [];
+    for (var y = Y_HI; y >= Y_LO; y--) years.push({ v: y, t: y });
+    for (var m = 1; m <= 12; m++) months.push({ v: m, t: m });
+    fillOpts($('#dY'), years, '----');
+    fillOpts($('#dM'), months, '--');
+    buildDays();
+  })();
+  function syncDate() {
+    var y = +$('#dY').value, m = +$('#dM').value, d = +$('#dD').value;
+    form.date = (y && m && d) ? y + '-' + pad2(m) + '-' + pad2(d) : '';
+    $('#err').textContent = '';
+    leapVisible();
+    markEmpty($('#dD'));
+  }
+  ['#dY', '#dM', '#dD'].forEach(function (sel) {
+    $(sel).addEventListener('change', function () {
+      markEmpty($(sel));
+      if (sel !== '#dD') buildDays();
+      syncDate();
+    });
   });
   $('#time').addEventListener('change', function (e) { form.time = e.target.value; });
   $('#name').addEventListener('input', function (e) { form.name = e.target.value; });
@@ -1356,7 +1432,7 @@ const HOURS = [
 
   function render() {
     var p = parts(form.date);
-    if (!form.date || !p.y) { showError('생년월일을 넣어 주세요.'); return false; }
+    if (!form.date || !p.y || !p.m || !p.d) { showError('생년월일을 년·월·일 모두 골라 주세요.'); return false; }
     if (p.y < 1901 || p.y > 2034) { showError('생년월일은 1901~2034년 사이로 넣어 주세요.'); return false; }
     var sy = p.y, sm = p.m, sd = p.d;
     if (form.cal === 'l') {
@@ -1406,7 +1482,7 @@ const HOURS = [
   });
   $('#again').addEventListener('click', function () {
     window.scrollTo({ top: $('#f').getBoundingClientRect().top + window.pageYOffset - 16, behavior: 'smooth' });
-    $('#date').focus();
+    $('#dY').focus();
   });
 
   /* ---------- 03 타고난 그릇 (미니앱 saju-2027 과 같은 계산식) ---------- */
@@ -1587,7 +1663,6 @@ const HOURS = [
   }
 
   /* 2027 丁未 — 오늘 기준 연도 표기는 항상 2027 리포트 */
-  $('#date').max = '2034-12-31';
 })();
 </script>
 </body>
