@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- Google tag (gtag.js) — GA4 · 천명록 웹 스트림 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R5C87P6841"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R5C87P6841');
+  window.gtagEvent = function (name, params) {
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  };
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -1554,6 +1565,13 @@ const HOURS = [
     showError('');
     if (!render()) { $('#result').hidden = true; return; }
     $('#result').hidden = false;
+    if (window.gtagEvent) {
+      var buyEl = document.getElementById('buy');
+      window.gtagEvent('saju_free_view', {
+        tier: (buyEl && buyEl.getAttribute('data-tier')) || '1',
+        hour_known: form.time === '' ? 'unknown' : 'known'
+      });
+    }
     var r = $('#result');
     r.querySelector('.rcard').style.animation = 'none';
     void r.offsetWidth;
@@ -1792,7 +1810,7 @@ const HOURS = [
   var packsHead = $('#packsHead'), packsCap = $('#packsCap');
   var buyLabel = $('#buyLabel'), fineNote = $('#fineNote');
 
-  function pickTier(t) {
+  function pickTier(t, track) {
     var d = TIERS[t];
     if (!d) return;
     pkBtns.forEach(function (b) {
@@ -1807,21 +1825,33 @@ const HOURS = [
     if (fineNote) fineNote.textContent = d.fine;
     if (buy2 && !buy2.hidden) buy2.textContent = '재능넷에서 주문하기 · ' + d.price + '원';
     buy.setAttribute('data-tier', t);
+    if (track && window.gtagEvent) {
+      window.gtagEvent('tier_select', { tier: t, value: +d.price.replace(',', ''), currency: 'KRW' });
+    }
   }
 
   pkBtns.forEach(function (b, i) {
-    b.addEventListener('click', function () { pickTier(b.getAttribute('data-tier')); });
+    b.addEventListener('click', function () { pickTier(b.getAttribute('data-tier'), true); });
     b.addEventListener('keydown', function (e) {
       var j = -1, n = pkBtns.length;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % n;
       else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + n) % n;
       if (j < 0) return;
       e.preventDefault();
-      pickTier(pkBtns[j].getAttribute('data-tier'));
+      pickTier(pkBtns[j].getAttribute('data-tier'), true);
       pkBtns[j].focus();
     });
   });
   if (pkBtns.length) pickTier('1');
+
+  /* ---------- 구매 버튼 클릭 (cta_click) ---------- */
+  function trackCta(where) {
+    if (!window.gtagEvent) return;
+    var t = buy.getAttribute('data-tier') || '1', d = TIERS[t] || TIERS['1'];
+    window.gtagEvent('cta_click', { target: where, tier: t, value: +d.price.replace(',', ''), currency: 'KRW' });
+  }
+  if (buy) buy.addEventListener('click', function () { trackCta('kmong'); });
+  if (buy2) buy2.addEventListener('click', function () { trackCta('jaenung'); });
 
   /* 2027 丁未 — 오늘 기준 연도 표기는 항상 2027 리포트 */
 })();
