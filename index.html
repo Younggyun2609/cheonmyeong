@@ -486,7 +486,7 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </a>
     <a class="buy2" id="buy2" href="#" target="_blank" rel="noopener" hidden>재능넷에서 주문하기 · 5,000원</a>
-    <p class="fine" id="fineNote">크몽에서 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.</p>
+    <p class="fine" id="fineNote">네이버 스마트스토어에서 인원 옵션을 1인(16장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.</p>
   </section>
 
   <footer>
@@ -496,9 +496,9 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
 </div>
 
 <script>
-/* ===== 링크 설정 — 크몽 상품이 심사에서 열리면 이 두 줄만 바꾸면 됩니다 ===== */
+/* ===== 링크 설정 — 메인 결제는 네이버 스마트스토어 상품으로 연결 ===== */
 window.TEASER_CONFIG = {
-  ctaUrl: 'https://kmong.com/@비주얼랩24',          /* 크몽 프로필 — 상품(#901552) 승인되면 https://kmong.com/gig/901552 로 교체 */
+  ctaUrl: 'https://smartstore.naver.com/cheonmyeongrok/products/13937044477',  /* 네이버 스마트스토어 천명록 — 1·2·3인은 상품 안 '인원' 옵션으로 고릅니다 */
   ctaUrl2: 'https://www.jaenung.net/view/129448',  /* 재능넷 #129448 — 승인 후 보조 버튼으로 노출 */
   showSecond: false,                               /* 재능넷 승인 나면 true 로 바꾸면 보조 버튼이 뜹니다 */
   price: '5,000'
@@ -1797,13 +1797,13 @@ const HOURS = [
   var TIERS = {
     '1': { head: '런칭 특가 5,000원', cap: '1인 · PDF 16페이지 기준', price: '5,000',
            cta: '내 사주 16장 5,000원으로 받기',
-           fine: '크몽에서 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.' },
+           fine: '네이버 스마트스토어에서 인원 옵션을 1인(16장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.' },
     '2': { head: '런칭 특가 9,000원', cap: '2인 · A5 24~25장 기준', price: '9,000',
            cta: '커플·부부 2인 합본 9,000원으로 받기',
-           fine: '크몽에서 주문하시면 두 분 리포트를 A5 PDF 한 파일로 합본해 보내드려요. 함께 보실 분의 생년월일과 태어난 시각도 알려주세요.' },
+           fine: '네이버 스마트스토어에서 인원 옵션을 2인(25장)으로 고르고 주문하시면 두 분 리포트를 A5 PDF 한 파일로 합본해 보내드려요. 함께 보실 분의 생년월일과 태어난 시각도 알려주세요.' },
     '3': { head: '런칭 특가 12,000원', cap: '3인 · A5 49장 기준', price: '12,000',
            cta: '가족·지인 3인 합본(49장) 12,000원으로 받기',
-           fine: '크몽에서 주문하시면 세 분 리포트 3부를 맨 앞 ‘한눈에 비교’ 1장과 함께 A5 PDF 한 파일로 보내드려요. 세 분의 생년월일과 태어난 시각을 알려주세요.' }
+           fine: '네이버 스마트스토어에서 인원 옵션을 3인(49장)으로 고르고 주문하시면 세 분 리포트 3부를 맨 앞 ‘한눈에 비교’ 1장과 함께 A5 PDF 한 파일로 보내드려요. 세 분의 생년월일과 태어난 시각을 알려주세요.' }
   };
   var pkWrap = $('#packs');
   var pkBtns = pkWrap ? Array.prototype.slice.call(pkWrap.querySelectorAll('.pk')) : [];
@@ -1850,7 +1850,7 @@ const HOURS = [
     var t = buy.getAttribute('data-tier') || '1', d = TIERS[t] || TIERS['1'];
     window.gtagEvent('cta_click', { target: where, tier: t, value: +d.price.replace(',', ''), currency: 'KRW' });
   }
-  if (buy) buy.addEventListener('click', function () { trackCta('kmong'); });
+  if (buy) buy.addEventListener('click', function () { trackCta('smartstore'); });
   if (buy2) buy2.addEventListener('click', function () { trackCta('jaenung'); });
 
   /* 2027 丁未 — 오늘 기준 연도 표기는 항상 2027 리포트 */
