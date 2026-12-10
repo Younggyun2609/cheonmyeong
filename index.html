@@ -718,7 +718,8 @@ function analyze(p) {
     if (YUKHAP.some(function (p2) { return p2[0] === x && p2[1] === y2; })) rel.push({ t: '합', txt: BRANCH_A[x] + BRANCH_A[y2] + ' 합' });
     if (CHUNG.some(function (p2) { return p2[0] === x && p2[1] === y2; })) rel.push({ t: '충', txt: BRANCH_A[x] + BRANCH_A[y2] + ' 충' });
     for (let s = 0; s < 4; s++) {
-      if (SAMHAP[s].indexOf(x) >= 0 && SAMHAP[s].indexOf(y2) >= 0) rel.push({ t: '반합', txt: BRANCH_A[x] + BRANCH_A[y2] + ' 반합' });
+      /* 같은 지지끼리(卯卯·戌戌·申申 등)는 합이 아니라 자기 형/동이므로 반합에서 제외 */
+      if (x !== y2 && SAMHAP[s].indexOf(x) >= 0 && SAMHAP[s].indexOf(y2) >= 0) rel.push({ t: '반합', txt: BRANCH_A[x] + BRANCH_A[y2] + ' 반합' });
     }
   }
   const groups = [0, 0, 0, 0, 0];
