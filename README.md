@@ -28,6 +28,7 @@
 - 자매 상품 **멍명록(犬命錄) · 강아지 사주**의 무료 맛보기. 라이브: https://younggyun2609.github.io/cheonmyeong/meongmyeong/
 - 원본은 `work/meongmyeong/web/`(정적 HTML/CSS/JS, 서버 없음). 이 폴더는 그 사본이며, 수정은 원본에서 하고 `cp -r work/meongmyeong/web/. .../deploy/cheonmyeong/meongmyeong/` 로 다시 올린다.
 - `art/*.png` 는 PDF 빌드용이라 웹 배포본에는 넣지 않는다(`.webp` 만 씀). `cp -r` 로 올린 뒤 `meongmyeong/art/*.png` 가 딸려 왔는지 확인하고 지운다.
+- **성별 토글(`#dogGender`, 남아 | 여아)**: 두 버튼 사이 세로 실선을 `styles.css` `.seg.full button+button{border-left:1px solid rgba(230,199,125,.13)}` 로 넣어 위 년·월·일 셀렉트(`.dpart+.dpart`)와 같은 선으로 맞췄다(2026-12-11).
 - 구매 버튼은 같은 스토어의 멍명록 상품 `13942288672`(구성 옵션에서 12장/20장 선택)으로 연결한다 — `meongmyeong/app.js` 의 `BUY`.
 - **생일 = 입양일** 인 아이(보호소·유기견, 생일을 몰라 입양일을 생일 자리에 넣은 경우)는 `meong.js` 의 `dog.adoptSame` 으로 분기한다. 원국은 3기둥, 태그는 `三柱 · 인연일 = 생일`, 오행에 `+인연일` 을 더하지 않는다(2026-12-11).
 - 가격은 **히어로 바로 아래 `#priceHero`** 섹션이 맡는다(하단 고정 바 `#priceBar` 는 2026-12-11에 제거). 1견 12장 5,000원 / 20장 9,000원 / 추가 +3,000원 카드와 스마트스토어 상품 `13942288672` 바로가기 버튼이 스타일(`.packs`/`.pk`/`.buy`)까지 천명록과 같다.
