@@ -1,0 +1,555 @@
+/* ================= 멍명록 무료 맛보기 — 화면 로직 ================= */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var ACCOUNT = '@meongmyeong.2027';
+  /* ---------- 구매 링크 ----------
+     멍명록 스마트스토어 상품은 이미 판매 중이다(상품번호 13942288672, 천명록 스토어 안).
+     1견 12장 5,000원 / 보호자 궁합 합본 20장 9,000원은 상품 페이지의 '구성' 옵션에서 고르므로
+     두 버튼 다 이 상품으로 보낸다. 상품 주소가 바뀌면 home 한 줄만 고치면 된다. */
+  var BUY = {
+    home: 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
+    '12': 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
+    '20': 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
+    openNew: true
+  };
+  var state = { cal: 's', ownerCal: 's', result: null, cards: {}, photo: '' };
+  var ART = 'art/zi_%s.webp';
+  /* 개(戌)는 특정 견종 그림 대신 견종이 드러나지 않는 금박 엠블럼을 쓴다 */
+  function artUrl(b) { return b === 10 ? 'art/emblem_dog.webp' : ART.replace('%s', (b < 10 ? '0' : '') + b); }
+
+  /* ---------- 초기화 ---------- */
+  function initHours() {
+    var sel = $('#ownerHour');
+    var opts = [['', '모름 (선택)']];
+    var slots = [23, 0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
+    var label = { 23: '자시 23:00–23:59', 0: '자시 00:00–00:59', 1: '축시 01–02시', 3: '인시 03–04시', 5: '묘시 05–06시',
+      7: '진시 07–08시', 9: '사시 09–10시', 11: '오시 11–12시', 13: '미시 13–14시', 15: '신시 15–16시',
+      17: '유시 17–18시', 19: '술시 19–20시', 21: '해시 21–22시' };
+    slots.forEach(function (h) { opts.push([String(h), label[h]]); });
+    sel.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
+  }
+
+  function bindSeg(sel) {
+    $$(sel + ' button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$(sel + ' button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        if (sel === '#dogCal') state.cal = b.dataset.cal; else state.ownerCal = b.dataset.cal;
+      });
+    });
+  }
+
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function collect() {
+    var noBirth = $('#noBirth').checked;
+    var ownerName = $('#ownerName').value.trim();
+    var ownerBirth = $('#ownerBirth').value;
+    return {
+      name: $('#dogName').value.trim(),
+      birth: noBirth ? '' : $('#dogBirth').value,
+      cal: state.cal,
+      useAdopt: noBirth,
+      breed: $('#breed').value.trim(),
+      adopt: $('#adopt').value,
+      owner: (ownerName || ownerBirth) ? {
+        name: ownerName, nick: ($('#ownerNick') ? $('#ownerNick').value.trim() : ''),
+        birth: ownerBirth, cal: state.ownerCal, hour: $('#ownerHour').value
+      } : null
+    };
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render(M) {
+    state.result = M;
+    var G = M.guardian;
+    $('#emblemImg').src = artUrl(G.art);
+    $('#emblemImg').alt = G.n;
+    $('#rName').textContent = M.dog.name;
+    $('#rArche').textContent = G.r + (M.dog.breed ? ' · ' + M.dog.breed : '');
+    $('#rKicker').textContent = '수호 캐릭터 · ' + G.n;
+    $('#rTags').innerHTML = G.g.map(function (t) { return '<span>#' + t + '</span>'; }).join('');
+    $('#rLine').textContent = G.l;
+    $('#fIlju').textContent = MEONG.GANJI(M.A.p.day);
+    $('#fDm').textContent = MEONG.EL[M.A.dmEl] + ' ' + MEONG.STEM_HAN[M.A.dm];
+    $('#fYong').textContent = MEONG.EL[M.A.yong];
+    $('#fYear').textContent = M.year.score;
+
+    /* 원국 */
+    var p = M.A.p;
+    var box = function (label, pl, tg, day) {
+      if (!pl) return '<div class="pl"><div class="k">' + label + '</div><div class="gz" style="opacity:.4">—</div><div class="el">미입력</div></div>';
+      return '<div class="pl' + (day ? ' day' : '') + '"><div class="k">' + label + '</div><div class="tg">' + (tg || '&nbsp;') + '</div>' +
+        '<div class="gz">' + MEONG.STEM_HAN[pl[0]] + MEONG.BRANCH_HAN[pl[1]] + '</div>' +
+        '<div class="el">' + MEONG.EL[STEM_EL[pl[0]]] + ' · ' + MEONG.EL[BRANCH_EL[pl[1]]] + '</div></div>';
+    };
+    $('#pillars').innerHTML = box('연주', p.year, TG_NAME[tenGod(M.A.dm, p.year[0])]) +
+      box('월주', p.month, TG_NAME[tenGod(M.A.dm, p.month[0])]) +
+      box('일주', p.day, '나', true) +
+      box('인연일', M.dog.adoptDay, '');
+
+    var max = Math.max.apply(null, M.A.cnt.concat([1]));
+    var marks = [0, 0, 0, 0, 0];
+    if (M.dog.adoptDay) { marks[STEM_EL[M.dog.adoptDay[0]]]++; marks[BRANCH_EL[M.dog.adoptDay[1]]]++; }
+    $('#elems').innerHTML = M.A.cnt.map(function (v, i) {
+      var cols = ['#7FA96A', '#E0705F', '#D6B98A', '#C3C8D2', '#6C9CC9'];
+      return '<div class="ebar"><span>' + MEONG.EL[i] + '</span><span class="tr"><span class="fl" style="width:' +
+        Math.max(6, Math.round(v / max * 100)) + '%;background:' + cols[i] + '"></span></span><span class="v">' + v +
+        (marks[i] ? ' <span style="color:#E6C77D">+' + marks[i] + '</span>' : '') + '</span></div>';
+    }).join('');
+
+    /* 스탯 */
+    $('#stats').innerHTML = M.order.map(function (k) {
+      var st = STATS.filter(function (x) { return x.key === k; })[0];
+      var v = M.stats[k], g = MEONG.gauge(v), cells = '';
+      for (var i = 1; i <= 5; i++) cells += '<span class="b' + (i <= g ? ' on' : '') + '"></span>';
+      return '<div class="stat"><span class="lb">' + st.n + '</span><span class="tr">' + cells + '</span><span class="vv">' + v + '</span></div>';
+    }).join('');
+    var topSt = STATS.filter(function (x) { return x.key === M.topStat; })[0];
+    var bd = M.stats[M.topStat] >= 76 ? 'hi' : (M.stats[M.topStat] >= 52 ? 'mid' : 'lo');
+    $('#statLine').textContent = '가장 크게 보이는 건 ' + topSt.n + ' ' + M.stats[M.topStat] + '. ' + topSt[bd];
+
+    /* 케미 */
+    if (M.compat) {
+      $('#cScore').textContent = M.compat.score;
+      $('#cScore2').textContent = M.compat.score;
+      $('#cSub').textContent = (M.owner ? M.owner.name + '님과의 케미 점수' : '케미 점수');
+      $('#bossLock').hidden = false;
+      $('#bossMask').textContent = '○○○';
+    } else {
+      $('#cScore').textContent = '?';
+      $('#cSub').textContent = '보호자 정보를 넣으면 케미 점수가 열려요';
+      $('#bossLock').hidden = true;
+    }
+
+    /* 길일 */
+    var b3 = M.walks.best3, fw = M.walks.first;
+    $('#walkList').innerHTML = b3.map(function (w, i) {
+      if (i === 0) return '<li><span class="d">' + (fw ? fw.m + '월 ' + fw.d + '일' : w.m + '월 ' + w.d + '일') + '</span><span class="t">2027 첫 산책 길일</span></li>';
+      return '<li class="lock"><span class="d masked">' + w.m + '월 ?일</span><span class="t">유료 리포트에서 공개</span></li>';
+    }).join('');
+
+    /* 편지 미리보기 */
+    var lines = LETTER_DOG2[M.A.dmEl];
+    $('#letterPreview').innerHTML = '<p>' + esc(lines[0]) + '</p><p class="blur">' + esc(lines[1]) + '<br>' + esc(lines[4]) + '</p>' +
+      '<p class="sign">— ' + esc(M.dog.name) + ' 드림</p>';
+
+    /* 목차 */
+    var toc = function (arr, el) {
+      $(el).innerHTML = arr.map(function (x) {
+        return '<div class="it' + (x.lock ? ' lock' : '') + '"><span class="n">' + x.n + '</span><span class="t">' + x.t + '</span></div>';
+      }).join('');
+    };
+    toc(TOC12, '#toc12'); toc(TOC20, '#toc20');
+
+    /* 카드 미리보기 (스탯 카드만 무료) */
+    drawCard('stats').then(function (url) {
+      $('#prev1').src = url;
+      state.cards.stats = url;
+    });
+
+    $('#result').hidden = false;
+    $('#pricing').hidden = false;
+    setTimeout(function () { $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- 카드 캔버스 ---------- */
+  var FONT_SANS = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+  var FONT_SERIF = '"Hahmiron","Nanum Myeongjo","AppleMyungjo",serif';
+  var loaded = {};
+  function loadImg(src) {
+    if (loaded[src]) return loaded[src];
+    loaded[src] = new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { res(null); };
+      im.src = src;
+    });
+    return loaded[src];
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrap(ctx, text, maxW) {
+    var out = [], line = '';
+    for (var i = 0; i < text.length; i++) {
+      var t = line + text[i];
+      if (ctx.measureText(t).width > maxW && line) { out.push(line); line = text[i]; }
+      else line = t;
+    }
+    if (line) out.push(line);
+    return out;
+  }
+
+  /* 편지 한 줄 = 한 문장 (PDF 편지와 같은 규칙) —
+     낱말 사이 아무 데서나 끊기지 않게 문장 단위로 줄을 나눈다. */
+  function sentLines(text) {
+    var t = String(text == null ? '' : text);
+    var out = t.match(/[^.?!…]+[.?!…]+["'’”)]*|[^.?!…]+$/g);
+    if (!out) return [t];
+    out = out.map(function (s) { return s.replace(/\s+$/, ''); }).filter(function (s) { return s.trim(); });
+    return out.length ? out : [t];
+  }
+
+  function baseCard(ctx, W, H) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0B0D14'); g.addColorStop(.55, '#10131D'); g.addColorStop(1, '#0A0C12');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(W * .82, H * .04, 10, W * .82, H * .04, W * .9);
+    rg.addColorStop(0, 'rgba(230,199,125,.20)'); rg.addColorStop(1, 'rgba(230,199,125,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    var rg2 = ctx.createRadialGradient(W * .1, H * .95, 10, W * .1, H * .95, W * .8);
+    rg2.addColorStop(0, 'rgba(108,156,201,.13)'); rg2.addColorStop(1, 'rgba(108,156,201,0)');
+    ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(201,166,92,.55)'; ctx.lineWidth = 2;
+    roundRect(ctx, 34, 34, W - 68, H - 68, 26); ctx.stroke();
+    ctx.strokeStyle = 'rgba(230,199,125,.26)'; ctx.lineWidth = 1;
+    roundRect(ctx, 48, 48, W - 96, H - 96, 20); ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#E6C77D';
+    ctx.font = '600 46px ' + FONT_SERIF;
+    ctx.letterSpacing = '10px';
+    ctx.fillText('犬 命 錄', W / 2, 140);
+    ctx.letterSpacing = '0px';
+    ctx.fillStyle = 'rgba(243,235,220,.45)';
+    ctx.font = '500 17px ' + FONT_SANS;
+    ctx.fillText('M E O N G M Y E O N G R O K', W / 2, 176);
+  }
+
+  function footer(ctx, W, H, msg) {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(230,199,125,.85)';
+    ctx.font = '600 24px ' + FONT_SANS;
+    ctx.fillText(ACCOUNT, W / 2, H - 86);
+    ctx.fillStyle = 'rgba(243,235,220,.42)';
+    ctx.font = '400 20px ' + FONT_SANS;
+    ctx.fillText(msg || '우리 애도 뽑아 보기 · 멍명록', W / 2, H - 54);
+  }
+
+  function circleImage(ctx, im, cx, cy, r) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = '#080A10'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    if (im) {
+      // 이미지는 검정 배경의 금박 그림 — 화면처럼 보이도록 그대로 채운다
+      var s = Math.max((r * 2) / im.width, (r * 2) / im.height);
+      ctx.drawImage(im, cx - im.width * s / 2, cy - im.height * s / 2, im.width * s, im.height * s);
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(230,199,125,.5)'; ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  /* ---------- 카드 1 · 견생 스탯 (연속형 바 + 애착 최상단 + 사진 슬롯) ---------- */
+  function cardStats(M) {
+    var W = 1080, H = 1350, cv = $('#cardCanvas'), ctx = cv.getContext('2d');
+    /* 사진이 없으면 견종이 드러나지 않는 금박 엠블럼 — 남의 견종 그림이 붙지 않게 */
+    var portrait = state.photo ? loadImg(state.photo) : loadImg('art/emblem_dog.webp');
+    return portrait.then(function (im) {
+      baseCard(ctx, W, H);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(230,199,125,.9)';
+      ctx.font = '500 22px ' + FONT_SANS;
+      ctx.fillText(M.dog.name + '의 견생 스탯', W / 2, 236);
+
+      ctx.fillStyle = '#F8F1E2';
+      ctx.font = '600 78px ' + FONT_SERIF;
+      ctx.fillText(M.dog.name, W / 2, 330);
+
+      var title = TITLES[M.A.dmEl][M.topStat][0];
+      ctx.fillStyle = '#E6C77D';
+      ctx.font = '500 33px ' + FONT_SANS;
+      ctx.fillText('“' + title + '”', W / 2, 384);
+
+      circleImage(ctx, im, W / 2, 540, 112);
+
+      ctx.fillStyle = 'rgba(243,235,220,.82)';
+      ctx.font = '500 22px ' + FONT_SANS;
+      var cap = M.dog.breed ? M.dog.breed + ' · ' + M.guardian.r : '수호 · ' + M.guardian.n;
+      ctx.fillText(cap, W / 2, 694);
+      ctx.fillStyle = 'rgba(243,235,220,.5)';
+      ctx.font = '400 19px ' + FONT_SANS;
+      ctx.fillText('일주 ' + MEONG.GANJI(M.A.p.day) + ' ' + MEONG.GANJI_KO(M.A.p.day) + ' · ' + M.guardian.n, W / 2, 726);
+
+      /* 애착을 맨 위에, 나머지는 값이 큰 순서로 — 5칸 대신 연속형 바 */
+      var keys = ['attach'].concat(['eat', 'stub', 'charm', 'fear'].sort(function (a, b) { return M.stats[b] - M.stats[a]; }));
+      var y0 = 792, gap = 64, barX = 300, barW = 560, barH = 16;
+      keys.forEach(function (k, i) {
+        var st = STATS.filter(function (x) { return x.key === k; })[0];
+        var v = M.stats[k], y = y0 + i * gap;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = k === 'attach' ? '#F0D89C' : '#EFE7D6';
+        ctx.font = (k === 'attach' ? '600 ' : '500 ') + '25px ' + FONT_SANS;
+        ctx.fillText(st.n, 120, y + 14);
+
+        roundRect(ctx, barX, y, barW, barH, barH / 2);
+        ctx.fillStyle = 'rgba(255,255,255,.09)';
+        ctx.fill();
+        var fw = Math.max(barH, barW * Math.max(0.04, Math.min(1, v / 100)));
+        roundRect(ctx, barX, y, fw, barH, barH / 2);
+        var lg = ctx.createLinearGradient(barX, y, barX + fw, y);
+        if (k === 'attach') { lg.addColorStop(0, '#C9A65C'); lg.addColorStop(.5, '#F0D89C'); lg.addColorStop(1, '#E6C77D'); }
+        else { lg.addColorStop(0, 'rgba(230,199,125,.55)'); lg.addColorStop(1, 'rgba(240,216,156,.95)'); }
+        ctx.fillStyle = lg;
+        ctx.fill();
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = k === 'attach' ? '#F6EEDF' : '#E6C77D';
+        ctx.font = '600 24px ' + FONT_SANS;
+        ctx.fillText(String(v), W - 120, y + 15);
+      });
+
+      ctx.textAlign = 'center';
+      var st0 = STATS.filter(function (x) { return x.key === M.topStat; })[0];
+      var bl = M.stats[M.topStat] >= 76 ? 'hi' : (M.stats[M.topStat] >= 52 ? 'mid' : 'lo');
+      ctx.fillStyle = 'rgba(243,235,220,.72)';
+      ctx.font = '400 22px ' + FONT_SANS;
+      var lines = wrap(ctx, st0[bl], W - 220).slice(0, 2);
+      lines.forEach(function (l, i) { ctx.fillText(l, W / 2, 1150 + i * 32); });
+
+      footer(ctx, W, H);
+      return cv.toDataURL('image/png');
+    });
+  }
+
+  /* ---------- 카드 2 · 이 집의 실세 (공식·본문·PDF와 같은 판정) ---------- */
+  function cardBoss(M) {
+    var W = 1080, H = 1350, cv = $('#cardCanvas'), ctx = cv.getContext('2d');
+    var B = M.boss || { name: M.bossName, dogIsBoss: M.dogIsBoss, idx: 0 };
+    var portrait = state.photo ? loadImg(state.photo) : loadImg('art/emblem_dog.webp');
+    return portrait.then(function (im) {
+      baseCard(ctx, W, H);
+      var C = M.compat;
+      var T = MEONG.chemiTier(C.score), rel = { name: T.name, line: T.line };
+      ctx.textAlign = 'center';
+
+      ctx.fillStyle = 'rgba(243,235,220,.55)';
+      ctx.font = '400 22px ' + FONT_SANS;
+      ctx.fillText('우리 집 케미 ' + C.score + '점 · ' + rel.name, W / 2, 236);
+
+      ctx.fillStyle = 'rgba(243,235,220,.62)';
+      ctx.font = '400 26px ' + FONT_SANS;
+      ctx.fillText('이 집의 실세는', W / 2, 330);
+
+      ctx.fillStyle = '#F8F1E2';
+      ctx.font = '600 96px ' + FONT_SERIF;
+      ctx.fillText(B.name, W / 2, 446);
+
+      ctx.fillStyle = '#E6C77D';
+      ctx.font = '500 34px ' + FONT_SANS;
+      ctx.fillText(MEONG.bossSub(M), W / 2, 510);   /* PDF 15쪽과 같은 함수·같은 문구 */
+
+      circleImage(ctx, im, W / 2, 690, 110);
+
+      ctx.fillStyle = 'rgba(243,235,220,.74)';
+      ctx.font = '400 23px ' + FONT_SANS;
+      var ls = wrap(ctx, rel.line, W - 210).slice(0, 2);
+      ls.forEach(function (l, i) { ctx.fillText(l, W / 2, 880 + i * 34); });
+
+      /* 공식 줄은 PDF 15쪽에만 — 카드는 판정 결과만 (지수·공식은 싣지 않는다) */
+      ctx.fillStyle = '#F6EEDF';
+      ctx.font = '400 30px ' + FONT_SERIF;
+      var tail = B.tail || '오늘도 결정은 ' + B.name;
+      var tl = wrap(ctx, tail, W - 200).slice(0, 2);
+      tl.forEach(function (l, i) { ctx.fillText(l, W / 2, 1000 + i * 42); });
+
+      footer(ctx, W, H, '여러분 집은 누가 실세예요?');
+      return cv.toDataURL('image/png');
+    });
+  }
+
+  /* ---------- 카드 3 · 편지 단독 (길일은 작은 배지로) ---------- */
+  function cardWalk(M) {
+    var W = 1080, H = 1350, cv = $('#cardCanvas'), ctx = cv.getContext('2d');
+    return loadImg(state.photo || 'art/emblem_dog.webp').then(function (im) {
+      baseCard(ctx, W, H);
+      ctx.textAlign = 'center';
+
+      var first = M.walks.first;
+      ctx.fillStyle = 'rgba(230,199,125,.9)';
+      ctx.font = '500 21px ' + FONT_SANS;
+      ctx.fillText('2027 첫 산책 길일 · ' + (first ? first.m + '월 ' + first.d + '일' : '—'), W / 2, 236);
+
+      ctx.fillStyle = 'rgba(243,235,220,.5)';
+      ctx.font = '400 20px ' + FONT_SANS;
+      ctx.fillText('— ' + MEONG.josa(M.dog.name, '이/가') + ' 보내는 편지', W / 2, 292);
+
+      circleImage(ctx, im, W / 2, 420, 84);
+
+      var lines = LETTER_DOG2[M.A.dmEl];
+      ctx.fillStyle = '#F6EEDF';
+      ctx.font = '400 40px ' + FONT_SERIF;
+      var y = 600;
+      lines.forEach(function (l) {
+        sentLines(l).forEach(function (sent) {
+          var ws = wrap(ctx, sent, W - 220);
+          ws.forEach(function (x) {
+            ctx.fillText(x, W / 2, y);
+            y += 56;
+          });
+          y += 18;
+        });
+      });
+
+      ctx.fillStyle = '#E6C77D';
+      ctx.font = '500 34px ' + FONT_SERIF;
+      ctx.fillText('— ' + M.dog.name, W / 2, y + 22);
+
+      /* 길일은 작은 서브배지로 — 편지 감성을 방해하지 않게 */
+      var badgeY = 1146;
+      ctx.strokeStyle = 'rgba(230,199,125,.28)'; ctx.lineWidth = 1;
+      roundRect(ctx, W / 2 - 250, badgeY - 30, 500, 58, 29); ctx.stroke();
+      ctx.fillStyle = 'rgba(230,199,125,.9)';
+      ctx.font = '500 21px ' + FONT_SANS;
+      ctx.fillText('2027 대표 산책 길일  ' + M.walks.best3.map(function (x) { return x.m + '.' + x.d; }).join('  ·  '), W / 2, badgeY + 8);
+
+      footer(ctx, W, H, '우리 애도 뽑아 보기 · 멍명록');
+      return cv.toDataURL('image/png');
+    });
+  }
+
+  function esc0(s) { return s; }
+  function refreshCard() {
+    if (!state.result) return;
+    drawCard('stats').then(function (url) {
+      state.cards.stats = url;
+      var el = $('#prev1');
+      if (el) el.src = url;
+    });
+  }
+  function drawCard(type) {
+    if (!state.result) return Promise.resolve('');
+    var M = state.result;
+    if (type === 'stats') return cardStats(M);
+    if (type === 'boss') return cardBoss(M);
+    return cardWalk(M);
+  }
+
+  /* ---------- 다운로드 / 공유 ---------- */
+  function download(dataUrl, name) {
+    var a = document.createElement('a');
+    a.href = dataUrl; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function saveCard(type, filename) {
+    drawCard(type).then(function (url) {
+      download(url, filename);
+      toast('이미지를 저장했어요 · 사진첩에서 확인해 주세요');
+    });
+  }
+
+  function shareCard() {
+    var url = state.cards.stats;
+    if (!url) return;
+    fetch(url).then(function (r) { return r.blob(); }).then(function (blob) {
+      var file = new File([blob], '멍명록_견생스탯.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: '멍명록 · 견생 스탯', text: '우리 아이 견생 스탯이에요 🐾' }).catch(function () { });
+      } else {
+        download(url, '멍명록_견생스탯.png');
+        toast('이미지를 저장했어요 · 인스타에 올려 보세요');
+      }
+    });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind() {
+    $('#goForm').addEventListener('click', function () { $('#formSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('#noBirth').addEventListener('change', function () {
+      var on = this.checked;
+      $('#dogBirth').disabled = on;
+      $('#birthHint').textContent = on
+        ? '입양일을 태어난 날로 봅니다. 입양일을 꼭 넣어 주세요.'
+        : '강아지는 태어난 시각을 몰라도 괜찮아요. 삼주(三柱)로 봅니다.';
+    });
+    $('#dogForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = collect();
+      var err = $('#errMsg');
+      if (!input.name) { err.textContent = '반려견 이름을 넣어 주세요.'; err.hidden = false; return; }
+      if (!input.birth && !input.adopt) { err.textContent = '생년월일이나 입양일 중 하나는 필요해요.'; err.hidden = false; return; }
+      err.hidden = true;
+      var M = MEONG.build(input);
+      if (M.err) { err.textContent = M.err; err.hidden = false; return; }
+      render(M);
+    });
+    $('#dl1').addEventListener('click', function () { saveCard('stats', '멍명록_견생스탯_' + (state.result ? state.result.dog.name : 'card') + '.png'); });
+    $('#shareBtn').addEventListener('click', shareCard);
+
+    /* 강아지 사진 — 카드 원 안에 넣는다(선택). 없으면 수호 엠블럼. */
+    var ph = $('#dogPhoto'), clr = $('#dogPhotoClear');
+    if (ph) {
+      ph.addEventListener('change', function () {
+        var f = ph.files && ph.files[0];
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { toast('이미지 파일만 넣을 수 있어요'); return; }
+        var fr = new FileReader();
+        fr.onload = function () {
+          state.photo = String(fr.result);
+          delete loaded[state.photo];   /* 같은 파일을 다시 골라도 새로 읽는다 */
+          clr.hidden = false;
+          refreshCard();
+          toast('카드에 사진을 넣었어요');
+        };
+        fr.readAsDataURL(f);
+      });
+      clr.addEventListener('click', function () {
+        state.photo = ''; ph.value = ''; clr.hidden = true;
+        refreshCard();
+      });
+    }
+    $$('[data-plan]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var url = BUY[b.getAttribute('data-plan')] || BUY.home;
+        if (BUY.openNew) window.open(url, '_blank', 'noopener');
+        else location.href = url;
+        toast('스마트스토어로 이동했어요');
+      });
+    });
+  }
+
+  function boot() {
+    initHours(); bindSeg('#dogCal'); bindSeg('#ownerCal'); bind();
+    // 데모 채우기 (주소에 ?demo=1)
+    if (/[?&]demo=1/.test(location.search)) {
+      $('#dogName').value = '콩이';
+      $('#dogBirth').value = '2021-04-12';
+      $('#breed').value = '말티즈';
+      $('#adopt').value = '2021-06-05';
+      $('#ownerName').value = '김서연';
+      if ($('#ownerNick')) $('#ownerNick').value = '서연';
+      $('#ownerBirth').value = '1992-08-22';
+      $('#ownerHour').value = '7';
+      $('#ownerBox').open = true;
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* 빌드 스크립트에서 카드 PNG를 뽑을 때 쓰는 창구 */
+  window.__meong = {
+    run: function (input) { var M = MEONG.build(input); render(M); return M; },
+    card: function (type) { return drawCard(type); },
+    state: state
+  };
+})();

@@ -21,3 +21,11 @@
 - 푸시 후 Pages 반영까지 1분 내외. HTML은 `cache-control: max-age=600`이라 이전 화면이 최대 10분 남을 수 있다.
 - 하단 가격은 1·2·3인 선택 카드(`#packs` 안 `button.pk`, `role="radio"`)이고, 고른 인원에 따라 상단 머리글·CTA 버튼 문구·버튼 아래 안내(`#buyLabel`·`#fineNote`·`#packsHead`·`#packsCap`)가 `TIERS` 객체 값으로 바뀐다. 결제 링크(`TEASER_CONFIG.ctaUrl`)는 세 구성이 같으므로 인원별로 나누지 않았다.
 - 카드 3개는 `.pk-list`(display:grid, `grid-template-rows:repeat(3,1fr)`, gap 6px) 안에 넣어 **높이를 항상 같게** 둔다. 설명이 1줄/2줄/3줄 어느 쪽이어도 행 높이가 가장 긴 카드에 맞춰지고, 짧은 카드는 `justify-content:center`로 내용이 세로 가운데에 온다(폰트·뷰포트 차이로 Safari에서 줄 수가 달라져도 카드 높이는 어긋나지 않음). 설명은 세 카드 모두 `요약(굵게) + <br> + 구성` 2줄 구조를 유지한다.
+
+## 멍명록 맛보기 (`/meongmyeong/`)
+
+- 자매 상품 **멍명록(犬命錄) · 강아지 사주**의 무료 맛보기. 라이브: https://younggyun2609.github.io/cheonmyeong/meongmyeong/
+- 원본은 `work/meongmyeong/web/`(정적 HTML/CSS/JS, 서버 없음). 이 폴더는 그 사본이며, 수정은 원본에서 하고 `cp -r work/meongmyeong/web/. .../deploy/cheonmyeong/meongmyeong/` 로 다시 올린다.
+- `art/*.png` 는 PDF 빌드용이라 웹 배포본에는 넣지 않는다(`.webp` 만 씀).
+- 구매 버튼은 같은 스토어의 멍명록 상품 `13942288672`(구성 옵션에서 12장/20장 선택)으로 연결한다 — `meongmyeong/app.js` 의 `BUY`.
+- 천명록 ↔ 멍명록 교차 배너는 서로의 라이브 주소를 가리킨다.

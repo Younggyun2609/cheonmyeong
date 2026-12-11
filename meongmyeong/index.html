@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="멍명록(犬命錄) — 강아지 사주 삼주(三柱)와 인연일로 읽는 타고난 기질, 견생 스탯, 2027 산책 길일. 무료 맛보기.">
+<meta property="og:title" content="멍명록 · 우리 아이 견생 스탯">
+<meta property="og:description" content="강아지는 삼주(三柱)로 봅니다. 무료로 견생 스탯 카드를 뽑아 보세요.">
+<title>멍명록(犬命錄) · 강아지 사주 무료 맛보기</title>
+<link rel="canonical" href="https://younggyun2609.github.io/cheonmyeong/meongmyeong/">
+<meta property="og:url" content="https://younggyun2609.github.io/cheonmyeong/meongmyeong/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">犬</span>
+      <b>멍명록</b><i>MEONGMYEONGROK</i>
+    </div>
+    <div class="top-actions">
+      <span class="pill-soft">2027 丁未</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ---------- 히어로 ---------- -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="kicker">犬命錄 · 강아지 사주</div>
+        <h1>우리 아이의 <span class="gold">견생 스탯</span>을<br>삼주로 읽어 드려요</h1>
+        <p class="hero-line">태어난 해·달·날 세 기둥과, 이 집에 온 날(<b>인연일</b>)의 기운으로 타고난 기질과 2027년 산책 길일을 봅니다.</p>
+        <div class="hero-badges">
+          <span>🐾 삼주(三柱)</span><span>🏠 인연일</span><span>📊 견생 스탯 5종</span>
+        </div>
+        <button class="btn-primary" id="goForm">무료로 우리 아이 보기</button>
+        <p class="tiny">1분이면 끝나요 · 결제 없이 무료</p>
+      </div>
+    </section>
+
+    <!-- ---------- 입력 ---------- -->
+    <section class="card form-card" id="formSection">
+      <h2 class="sec-title">우리 아이 정보</h2>
+      <form id="dogForm" autocomplete="off">
+        <label class="field">
+          <span class="lb">반려견 이름 <em>필수</em></span>
+          <input type="text" id="dogName" placeholder="예: 콩이" maxlength="12" required>
+        </label>
+
+        <div class="field">
+          <span class="lb">태어난 날 <em>필수</em></span>
+          <div class="row">
+            <input type="date" id="dogBirth" min="2000-01-01" max="2026-12-31">
+            <div class="seg" id="dogCal">
+              <button type="button" class="on" data-cal="s">양력</button>
+              <button type="button" data-cal="l">음력</button>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="noBirth"> 생일을 몰라요 (입양일로 봐 주세요)</label>
+          <p class="hint" id="birthHint">강아지는 태어난 시각을 몰라도 괜찮아요. 삼주(三柱)로 봅니다.</p>
+        </div>
+
+        <label class="field">
+          <span class="lb">견종 <em class="soft">선택</em></span>
+          <input type="text" id="breed" placeholder="예: 말티즈, 믹스" maxlength="20" list="breedList">
+          <datalist id="breedList">
+            <option value="말티즈"><option value="푸들"><option value="포메라니안"><option value="치와와">
+            <option value="시츄"><option value="비숑"><option value="진돗개"><option value="시바">
+            <option value="코기"><option value="리트리버"><option value="비글"><option value="믹스">
+          </datalist>
+          <p class="hint">견종은 계산에 넣지 않아요. 문장의 톤만 맞추는 데 씁니다.</p>
+        </label>
+
+        <label class="field">
+          <span class="lb">우리 집에 온 날 · 인연일 <em class="soft">선택</em></span>
+          <input type="date" id="adopt" min="2000-01-01" max="2026-12-31">
+          <p class="hint">가족이 된 날의 기운을 따로 담아 드려요.</p>
+        </label>
+
+        <details class="more" id="ownerBox">
+          <summary>보호자 정보 넣기 <em class="soft">선택 · 케미 점수가 열려요</em></summary>
+          <div class="more-body">
+            <label class="field">
+              <span class="lb">보호자 이름</span>
+              <input type="text" id="ownerName" placeholder="예: 김서연" maxlength="12">
+            </label>
+            <label class="field">
+              <span class="lb">보호자 애칭 <em class="soft">선택</em></span>
+              <input type="text" id="ownerNick" placeholder="예: 서연" maxlength="12">
+              <p class="hint">카드에는 실명 대신 이 애칭으로 나가요.</p>
+            </label>
+            <div class="field">
+              <span class="lb">보호자 생년월일</span>
+              <div class="row">
+                <input type="date" id="ownerBirth" min="1901-01-01" max="2026-12-31">
+                <div class="seg" id="ownerCal">
+                  <button type="button" class="on" data-cal="s">양력</button>
+                  <button type="button" data-cal="l">음력</button>
+                </div>
+              </div>
+            </div>
+            <label class="field">
+              <span class="lb">태어난 시각 <em class="soft">선택</em></span>
+              <select id="ownerHour"></select>
+            </label>
+          </div>
+        </details>
+
+        <button type="submit" class="btn-primary full" id="submitBtn">내 아이 스탯 뽑기</button>
+        <p class="tiny center">🔒 입력값은 서버에 저장되지 않고 브라우저에서만 계산됩니다.</p>
+        <p class="err" id="errMsg" hidden></p>
+      </form>
+    </section>
+
+    <!-- ---------- 결과 ---------- -->
+    <section id="result" hidden>
+
+      <div class="hero-card result-hero" id="heroCard">
+        <div class="hero-top">
+          <div class="emblem" id="emblem"><img id="emblemImg" alt=""></div>
+          <div class="hero-id">
+            <div class="kicker" id="rKicker">수호 캐릭터</div>
+            <div class="hero-name" id="rName">콩이</div>
+            <div class="hero-arche" id="rArche">새벽의 개척자</div>
+            <div class="hero-tags" id="rTags"></div>
+          </div>
+        </div>
+        <p class="hero-line" id="rLine"></p>
+        <div class="hero-foot">
+          <div class="hf"><span>일주</span><b id="fIlju">庚寅</b></div>
+          <div class="hf"><span>일간</span><b id="fDm">금</b></div>
+          <div class="hf"><span>필요한 기운</span><b id="fYong">화</b></div>
+          <div class="hf"><span>2027</span><b id="fYear">63</b></div>
+        </div>
+      </div>
+
+      <!-- 원국 -->
+      <div class="card">
+        <div class="card-head"><h2>멍명 원국</h2><span class="tag">三柱 + 인연일</span></div>
+        <div class="pillars" id="pillars"></div>
+        <div class="elems" id="elems"></div>
+        <p class="note">강아지는 삼주(三柱)로 봅니다 — 태어난 시각을 몰라도 괜찮아요.</p>
+      </div>
+
+      <!-- 스탯 -->
+      <div class="card">
+        <div class="card-head"><h2>견생 스탯 5종</h2><span class="tag">무료 공개</span></div>
+        <div class="stats" id="stats"></div>
+        <p class="oneline" id="statLine"></p>
+      </div>
+
+      <!-- 케미(잠금) -->
+      <div class="card relative" id="compatCard">
+        <div class="card-head"><h2>이 집의 실세</h2><span class="tag">케미</span></div>
+        <div class="compat-row" id="compatRow">
+          <div class="compat-score"><b id="cScore">88</b><span>점</span></div>
+          <p class="compat-sub" id="cSub">우리 집 케미 점수</p>
+        </div>
+        <div class="locked-block" id="bossLock">
+          <div class="lock-head"><span class="lk-ico">🔒</span> 이 집의 실세는 <b id="bossMask">○○○</b></div>
+          <div class="lock-row"><span>전생 관계 칭호</span><em>유료 리포트</em></div>
+          <div class="lock-row"><span>보호자 집사 역할</span><em>유료 리포트</em></div>
+          <p class="locknote">케미 <b id="cScore2">88</b>점은 지금 무료로 볼 수 있어요. 실세 칭호는 유료 리포트에서 열려요.</p>
+        </div>
+      </div>
+
+      <!-- 길일 + 편지(잠금) -->
+      <div class="card relative">
+        <div class="card-head"><h2>2027 산책 길일</h2><span class="tag">미리보기</span></div>
+        <ul class="walklist" id="walkList"></ul>
+        <div class="letter-preview" id="letterPreview"></div>
+        <div class="locked-block small" id="walkLock">
+          <div class="lock-head"><span class="lk-ico">🔒</span> 길일 2개 더 · 편지 전체</div>
+          <div class="lock-row"><span>2027 월별 산책·교감·컨디션 캘린더</span><em>12장 리포트</em></div>
+          <div class="lock-row"><span>강아지가 보내는 편지 (5줄)</span><em>유료 리포트</em></div>
+        </div>
+      </div>
+
+      <!-- 공유 카드 -->
+      <div class="card">
+        <div class="card-head"><h2>공유 카드</h2><span class="tag">1080×1350</span></div>
+        <div class="photo-row">
+          <label class="photo-btn">
+            <input type="file" id="dogPhoto" accept="image/*" hidden>
+            <span>📷 우리 아이 사진 넣기</span>
+          </label>
+          <button type="button" class="photo-clear" id="dogPhotoClear" hidden>사진 빼기</button>
+          <span class="photo-hint">넣지 않으면 수호 엠블럼으로 나가요.</span>
+        </div>
+        <div class="cards">
+          <div class="cw full" id="cw1">
+            <img id="prev1" alt="견생 스탯 카드 미리보기">
+            <div class="cbtn"><button class="btn-gold" id="dl1">스탯 카드 저장 (무료)</button></div>
+          </div>
+          <div class="cw locked" id="cw2">
+            <div class="locked-card"><span class="biglock">🔒</span><p>이 집의 실세 카드</p><em>유료 리포트 보너스</em></div>
+            <div class="cbtn"><button class="btn-ghost" disabled>잠김</button></div>
+          </div>
+          <div class="cw locked" id="cw3">
+            <div class="locked-card"><span class="biglock">🔒</span><p>편지 카드</p><em>유료 리포트 보너스</em></div>
+            <div class="cbtn"><button class="btn-ghost" disabled>잠김</button></div>
+          </div>
+        </div>
+        <p class="hint">스탯 카드 1장은 무료로 저장할 수 있어요. 실세 카드와 편지 카드는 유료 리포트를 받으시면 함께 드려요.</p>
+        <button class="btn-ghost wide" id="shareBtn">공유하기</button>
+      </div>
+
+      <!-- 잠긴 목차 -->
+      <div class="card">
+        <div class="card-head"><h2>리포트 목차</h2><span class="tag">12장 / 20장</span></div>
+        <div class="toc" id="toc12"></div>
+        <p class="hint">🔒 표시된 장은 유료 리포트에만 들어 있어요.</p>
+        <div class="toc" id="toc20"></div>
+      </div>
+
+      <!-- 가격 -->
+      <div class="pricing" id="pricing">
+        <h2 class="sec-title center">리포트 받기</h2>
+        <div class="price-card">
+          <div class="pc-head"><b>1견 기본 · 12장</b><span class="sale">런칭 특가</span></div>
+          <div class="pc-price"><b>5,000원</b></div>
+          <p>우리 아이 리포트 12장 + 공유 카드</p>
+          <button class="btn-ghost full" data-plan="12">우리 아이 리포트 12장 + 공유 카드 5,000원으로 받기</button>
+        </div>
+        <div class="price-card best">
+          <div class="badge">추천 · 대표 상품</div>
+          <div class="pc-head"><b>보호자 궁합 합본 · 20장</b></div>
+          <div class="pc-price"><b>9,000원</b></div>
+          <p>보호자 궁합 합본 20장 + 공유 카드 3장</p>
+          <button class="btn-primary full" data-plan="20">보호자 궁합 합본 20장 받기</button>
+        </div>
+        <div class="price-add">가족·반려견 추가 <b>+3,000원</b> <span>· 12장이면 4장, 20장이면 6장이 늘어나요</span></div>
+        <p class="tiny center" id="buyNote">버튼을 누르면 스마트스토어 상품으로 이동해요. 상품 안 ‘구성’에서 12장·20장을 고르면 돼요.</p>
+      </div>
+
+      <div class="notice">
+        <p>재미·교감용 콘텐츠이며 건강 관련 이상 증상은 반드시 수의사와 상담하세요.</p>
+        <p>이 리포트는 전통 명리(사주) 규칙을 계산해 만든 참고용 콘텐츠입니다. 건강이나 앞날을 단정하지 않습니다.</p>
+      </div>
+    </section>
+
+    <!-- ---------- 안내 ---------- -->
+    <section class="card howto">
+      <h2 class="sec-title">멍명록은 이렇게 봐요</h2>
+      <div class="howto-grid">
+        <div><b>1</b><span>삼주(三柱)</span><em>태어난 해·달·날 세 기둥</em></div>
+        <div><b>2</b><span>인연일</span><em>이 집에 온 날의 기운</em></div>
+        <div><b>3</b><span>2027 丁未</span><em>불과 흙의 해</em></div>
+      </div>
+      <p class="hint">강아지는 태어난 시각을 모르는 경우가 많아 삼주로 봅니다. 인연일은 생일이 아니라 가족이 된 날의 기운으로 따로 담아요.</p>
+    </section>
+
+    <!-- ---------- 천명록 교차 배너 ---------- -->
+    <a class="cross" href="https://younggyun2609.github.io/cheonmyeong/" id="crossBanner" target="_blank" rel="noopener">
+      <div class="cross-in">
+        <span class="cross-k">사람 사주도 보고 싶다면</span>
+        <b>천명록 · 2027 신년운세</b>
+        <em>A5 리포트 · 1인 5,000원</em>
+      </div>
+      <span class="cross-arrow">→</span>
+    </a>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-brand">犬 命 錄</div>
+    <p>입력값은 서버에 저장되지 않고 브라우저에서만 계산됩니다.</p>
+    <p>재미·교감용 콘텐츠이며 건강 관련 이상 증상은 반드시 수의사와 상담하세요.</p>
+    <p class="mute">© 2027 멍명록 · MEONGMYEONGROK</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<canvas id="cardCanvas" width="1080" height="1350" style="display:none"></canvas>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="meong.js"></script>
+<script src="content.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="content4.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
