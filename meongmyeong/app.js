@@ -51,7 +51,7 @@
 
   function collect() {
     var noBirth = $('#noBirth').checked;
-    var ownerName = $('#ownerName').value.trim();
+    var ownerNick = $('#ownerNick') ? $('#ownerNick').value.trim() : '';
     var ownerBirth = $('#ownerBirth').value;
     return {
       name: $('#dogName').value.trim(),
@@ -60,8 +60,9 @@
       useAdopt: noBirth,
       breed: $('#breed').value.trim(),
       adopt: $('#adopt').value,
-      owner: (ownerName || ownerBirth) ? {
-        name: ownerName, nick: ($('#ownerNick') ? $('#ownerNick').value.trim() : ''),
+      /* 보호자 실명은 받지 않는다 — 애칭(호칭)을 이름 자리에 넣고, 비어 있으면 엔진이 '보호자'로 받는다 */
+      owner: (ownerNick || ownerBirth) ? {
+        name: ownerNick, nick: ownerNick,
         birth: ownerBirth, cal: state.ownerCal, hour: $('#ownerHour').value
       } : null
     };
@@ -121,7 +122,7 @@
     if (M.compat) {
       $('#cScore').textContent = M.compat.score;
       $('#cScore2').textContent = M.compat.score;
-      $('#cSub').textContent = (M.owner ? M.owner.name + '님과의 케미 점수' : '케미 점수');
+      $('#cSub').textContent = (M.owner ? (M.owner.nick || M.owner.name) + '님과의 케미 점수' : '케미 점수');
       $('#bossLock').hidden = false;
       $('#bossMask').textContent = '○○○';
     } else {
@@ -158,6 +159,7 @@
 
     $('#result').hidden = false;
     $('#pricing').hidden = false;
+    document.body.classList.add('has-result');   /* 하단 고정 가격표는 결과 화면 가격표와 중복되므로 숨긴다 */
     setTimeout(function () { $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   }
 
@@ -535,7 +537,6 @@
       $('#dogBirth').value = '2021-04-12';
       $('#breed').value = '말티즈';
       $('#adopt').value = '2021-06-05';
-      $('#ownerName').value = '김서연';
       if ($('#ownerNick')) $('#ownerNick').value = '서연';
       $('#ownerBirth').value = '1992-08-22';
       $('#ownerHour').value = '7';

@@ -363,6 +363,21 @@ form.card{padding:18px 16px 16px}
 footer{margin-top:34px;padding:18px 0 6px;border-top:1px solid var(--line2);text-align:center}
 footer p{font-size:10.5px;line-height:1.75;color:var(--mu)}
 footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:var(--gold3);margin-top:12px}
+
+/* 멍명록 교차 배너 — 자매 상품 무료 맛보기로 */
+.mcross{display:flex;align-items:center;gap:12px;margin-top:26px;padding:15px 16px;border-radius:18px;
+  border:1px solid rgba(230,199,125,.3);text-decoration:none;color:inherit;
+  background:radial-gradient(120% 90% at 100% 0,rgba(230,199,125,.15),transparent 62%),
+    linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:0 16px 40px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+.mcross:active{transform:translateY(1px)}
+.mcross-em{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;background:rgba(230,199,125,.1);border:1px solid rgba(230,199,125,.32)}
+.mcross-tx{min-width:0;flex:1}
+.mcross-tx b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.mcross-tx i{display:block;font-style:normal;font-size:10.5px;color:var(--mu);margin-top:3px}
+.mcross-tx i em{font-style:normal;color:var(--gold2)}
+.mcross-ar{flex:none;color:var(--gold);font-size:17px}
 @media (min-width:420px){
   .intro h1{font-size:30px}
   .r-name{font-size:23px}
@@ -488,6 +503,16 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
     <a class="buy2" id="buy2" href="#" target="_blank" rel="noopener" hidden>재능넷에서 주문하기 · 5,000원</a>
     <p class="fine" id="fineNote">네이버 스마트스토어에서 인원 옵션을 1인(16장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.</p>
   </section>
+
+  <!-- 자매 상품 · 멍명록(강아지 사주) 무료 맛보기 -->
+  <a class="mcross" href="./meongmyeong/" id="meongBanner">
+    <span class="mcross-em" aria-hidden="true">🐶</span>
+    <span class="mcross-tx">
+      <b>우리 강아지 사주도 보기</b>
+      <i>멍명록 · 견생 스탯 <em>무료 맛보기</em></i>
+    </span>
+    <span class="mcross-ar" aria-hidden="true">→</span>
+  </a>
 
   <footer>
     <p>이 페이지의 계산은 전통 명리학의 절기·60갑자 규칙을 프로그램으로 계산한 참고용이에요. 사람의 하루를 정해 주는 답은 아니니 재미와 생각할 거리로만 봐 주세요.</p>

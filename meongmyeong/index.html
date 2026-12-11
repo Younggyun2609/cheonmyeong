@@ -5,11 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="멍명록(犬命錄) — 강아지 사주 삼주(三柱)와 인연일로 읽는 타고난 기질, 견생 스탯, 2027 산책 길일. 무료 맛보기.">
+<meta name="theme-color" content="#0B0D14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="멍명록(犬命錄)">
 <meta property="og:title" content="멍명록 · 우리 아이 견생 스탯">
 <meta property="og:description" content="강아지는 삼주(三柱)로 봅니다. 무료로 견생 스탯 카드를 뽑아 보세요.">
+<meta property="og:locale" content="ko_KR">
 <title>멍명록(犬命錄) · 강아지 사주 무료 맛보기</title>
 <link rel="canonical" href="https://younggyun2609.github.io/cheonmyeong/meongmyeong/">
 <meta property="og:url" content="https://younggyun2609.github.io/cheonmyeong/meongmyeong/">
+<meta property="og:image" content="https://younggyun2609.github.io/cheonmyeong/meongmyeong/og-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="멍명록 — 우리 강아지 견생 스탯 무료 맛보기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="멍명록 · 우리 아이 견생 스탯">
+<meta name="twitter:description" content="강아지는 삼주(三柱)로 봅니다. 무료로 견생 스탯 카드를 뽑아 보세요.">
+<meta name="twitter:image" content="https://younggyun2609.github.io/cheonmyeong/meongmyeong/og-preview.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -80,16 +93,12 @@
         </label>
 
         <details class="more" id="ownerBox">
-          <summary>보호자 정보 넣기 <em class="soft">선택 · 케미 점수가 열려요</em></summary>
+          <summary>우리 집 케미 보기 <em class="soft">선택 · 보호자 생년월일만 있으면 열려요</em></summary>
           <div class="more-body">
             <label class="field">
-              <span class="lb">보호자 이름</span>
-              <input type="text" id="ownerName" placeholder="예: 김서연" maxlength="12">
-            </label>
-            <label class="field">
-              <span class="lb">보호자 애칭 <em class="soft">선택</em></span>
-              <input type="text" id="ownerNick" placeholder="예: 서연" maxlength="12">
-              <p class="hint">카드에는 실명 대신 이 애칭으로 나가요.</p>
+              <span class="lb">보호자 애칭(호칭) <em class="soft">선택</em></span>
+              <input type="text" id="ownerNick" placeholder="예: 엄마, 서연" maxlength="12">
+              <p class="hint">카드에는 이 호칭으로 나가요. 실명은 받지 않아요.</p>
             </label>
             <div class="field">
               <span class="lb">보호자 생년월일</span>
@@ -100,6 +109,7 @@
                   <button type="button" data-cal="l">음력</button>
                 </div>
               </div>
+              <p class="hint">보호자 생년월일을 넣으면 우리 집 케미 점수까지 무료로 보여 드려요.</p>
             </div>
             <label class="field">
               <span class="lb">태어난 시각 <em class="soft">선택</em></span>
@@ -269,6 +279,17 @@
     <p>재미·교감용 콘텐츠이며 건강 관련 이상 증상은 반드시 수의사와 상담하세요.</p>
     <p class="mute">© 2027 멍명록 · MEONGMYEONGROK</p>
   </footer>
+
+  <!-- ---------- 첫 화면 고정 가격표 (결과 화면에서는 숨김) ---------- -->
+  <div class="pricebar" id="priceBar" role="region" aria-label="멍명록 리포트 가격">
+    <div class="pb-in">
+      <div class="pb-txt">
+        <span class="pb-l"><i>1견 기본</i> 12장 · <b>5,000원</b></span>
+        <span class="pb-l"><i>보호자 궁합 합본</i> 20장 · <b>9,000원</b></span>
+      </div>
+      <a class="pb-btn" href="https://smartstore.naver.com/cheonmyeongrok/products/13942288672" target="_blank" rel="noopener">스마트스토어<em>→</em></a>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
