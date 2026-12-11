@@ -527,7 +527,56 @@
         refreshCard();
       });
     }
+    /* ---------- 리포트 구성(12·20·30장) 선택 → 노란 버튼 문구 갱신 ---------- */
+    var PLANS = {
+      '12': { head: '얼리버드 5,000원', cap: '1견 · PDF 12장 기준',
+              cta: '내 아이 12장 5,000원으로 받기',
+              fine: '상품 페이지 ‘구성’ 옵션에서 12장 구성을 고르면 돼요. 모바일에 맞춘 A5 PDF로 보내드려요.' },
+      '20': { head: '얼리버드 9,000원', cap: '1견+보호자 · A5 20장 기준',
+              cta: '보호자 궁합 합본 20장 9,000원으로 받기',
+              fine: '상품 페이지 ‘구성’ 옵션에서 20장 구성을 고르면 돼요. 보호자 궁합까지 담은 A5 PDF로 보내드려요.' },
+      '30': { head: '얼리버드 12,000원', cap: '1견+가족 한 명 · A5 26~30장 기준',
+              cta: '다견·가족 합본 12,000원으로 받기',
+              fine: '상품 페이지 ‘구성’ 옵션에서 26~30장 구성을 고르면 돼요. 같은 집 아이를 나란히 담은 A5 PDF로 보내드려요.' }
+    };
+    var pkBtns = $$('.pk[data-plan]');
+    var packsHead = $('#packsHead'), packsCap = $('#packsCap');
+    var buyLabel = $('#buyLabel'), fineNote = $('#fineNote'), buyTop = $('#buyTop');
+
+    function pickPlan(p) {
+      var d = PLANS[p];
+      if (!d) return;
+      pkBtns.forEach(function (b) {
+        var on = b.getAttribute('data-plan') === p;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (packsHead) packsHead.textContent = d.head;
+      if (packsCap) packsCap.textContent = d.cap;
+      if (buyLabel) buyLabel.textContent = d.cta;
+      if (fineNote) fineNote.textContent = d.fine;
+      if (buyTop) buyTop.setAttribute('data-plan', p);
+    }
+
+    pkBtns.forEach(function (b, i) {
+      /* 카드 클릭은 선택만 한다 — 스마트스토어는 아래 노란 버튼을 눌렀을 때만 이동 */
+      b.addEventListener('click', function () { pickPlan(b.getAttribute('data-plan')); });
+      b.addEventListener('keydown', function (e) {
+        var j = -1, n = pkBtns.length;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % n;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + n) % n;
+        if (j < 0) return;
+        e.preventDefault();
+        pickPlan(pkBtns[j].getAttribute('data-plan'));
+        pkBtns[j].focus();
+      });
+    });
+    if (pkBtns.length) pickPlan('12');
+
+    /* ---------- 구매 버튼 — 노란 버튼(#buyTop)과 결과 안 구성 카드 버튼만 스마트스토어로 이동 ---------- */
     $$('[data-plan]').forEach(function (b) {
+      if (b.classList.contains('pk')) return;   /* 구성 카드는 선택용 */
       b.addEventListener('click', function () {
         var url = BUY[b.getAttribute('data-plan')] || BUY.home;
         if (BUY.openNew) window.open(url, '_blank', 'noopener');

@@ -281,18 +281,18 @@
       <h2>무료 맛보기 다음은,<br><span class="gold">12장 리포트</span>로 이어져요</h2>
       <p class="ph-desc">삼주 원국부터 2027 산책 캘린더까지 A5 PDF <b>12장</b>. 보호자 생년월일을 넣으면 <b>궁합 합본 20장</b>, 한 명 더 넣으면 <b>26~30장</b>으로 넓어져요.</p>
       <div class="eb"><span class="eb-b">~12/31 얼리버드 50%</span><span class="eb-t">12/31 23:59까지 · 이후 정가로 돌아갑니다</span></div>
-      <div class="packs" id="packs" aria-label="리포트 구성">
-        <div class="packs-h"><b>얼리버드 5,000원</b><i>1견 · PDF 12장 기준</i></div>
+      <div class="packs" id="packs" role="radiogroup" aria-label="리포트 구성">
+        <div class="packs-h"><b id="packsHead">얼리버드 5,000원</b><i id="packsCap">1견 · PDF 12장 기준</i></div>
         <div class="pk-list">
-          <button type="button" class="pk on" data-plan="12">
+          <button type="button" class="pk on" role="radio" aria-checked="true" data-plan="12">
             <span class="pk-h"><span class="pk-n">1견 기본 <em>12장</em></span><span class="pk-old">10,000원</span><span class="pk-p">5,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
             <span class="pk-c"><b>우리 아이 리포트 12장 + 공유 카드</b><br>원국 · 기질 · 인연일 · 2027 총운 · 산책 캘린더 · 편지</span>
           </button>
-          <button type="button" class="pk" data-plan="20">
+          <button type="button" class="pk" role="radio" aria-checked="false" data-plan="20">
             <span class="pk-h"><span class="pk-n">보호자 궁합 합본 <em>20장 추천</em></span><span class="pk-old">14,000원</span><span class="pk-p">9,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
             <span class="pk-c"><b>A5 20장 · 가장 많이 골라 주신 구성</b><br>+ 보호자 원국 · 오행 궁합 · 이 집의 실세 · 함께하는 달력</span>
           </button>
-          <button type="button" class="pk" data-plan="30">
+          <button type="button" class="pk" role="radio" aria-checked="false" data-plan="30">
             <span class="pk-h"><span class="pk-n">다견·가족 합본 <em>26~30장</em></span><span class="pk-old">17,000원</span><span class="pk-p">12,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
             <span class="pk-c"><b>A5 26~30장 · 20장 합본 + 한 명 더 6장</b><br>같은 집 아이를 한 리포트에 나란히, 맨 앞 비교 1장</span>
           </button>
@@ -300,10 +300,10 @@
         <p class="pk-note">세 구성 모두 스마트스토어 상품 <b>13942288672</b> ‘구성’ 옵션에서 바로 고를 수 있어요.<br>12/31 23:59가 지나면 정가 10,000 · 14,000 · 17,000원으로 돌아갑니다.</p>
       </div>
       <button class="buy" id="buyTop" data-plan="12">
-        <span>스마트스토어에서 바로 받기</span>
+        <span id="buyLabel">내 아이 12장 5,000원으로 받기</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </button>
-      <p class="fine">상품 페이지 ‘구성’ 옵션에서 12장·20장·26~30장 중 하나를 고르면 돼요. 모바일에 맞춘 A5 PDF로 보내드려요.</p>
+      <p class="fine" id="fineNote">상품 페이지 ‘구성’ 옵션에서 12장 구성을 고르면 돼요. 모바일에 맞춘 A5 PDF로 보내드려요.</p>
     </section>
 
     <!-- ---------- 안내 ---------- -->

@@ -326,6 +326,7 @@ input:focus,select:focus{outline:none;border-color:rgba(230,199,125,.55)}
   background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);
   box-shadow:0 14px 30px -14px rgba(230,199,125,.75),inset 0 1px 0 rgba(255,255,255,.5)}
 .buy svg{width:17px;height:17px;flex:none}
+.buy span{white-space:normal;line-height:1.42;text-align:center}
 .buy:active{transform:translateY(1px)}
 @media (max-width:359px){
   .price-hero{padding:17px 13px 15px}
@@ -333,6 +334,7 @@ input:focus,select:focus{outline:none;border-color:rgba(230,199,125,.55)}
   .pk-h{gap:7px}
   .pk-p{font-size:15px}
   .price-hero h2{font-size:18px}
+  .buy{font-size:13.5px;padding:13px 12px}
 }
 
 /* ---------- 생년월일 년·월·일 3단 select (2026-12-11, 천명록과 동일 방식) ---------- */
