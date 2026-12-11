@@ -264,32 +264,64 @@ input:focus,select:focus{outline:none;border-color:rgba(230,199,125,.55)}
 .photo-clear{border:0;background:rgba(255,255,255,.06);color:rgba(243,235,220,.7);border-radius:10px;padding:9px 12px;font-size:13px}
 .photo-hint{font-size:12px;color:rgba(243,235,220,.45)}
 
-/* ---------- 첫 화면 고정 가격표 ----------
-   결과를 열기 전 첫 화면에서도 스크롤 없이 가격과 구매 경로가 보이게 하단에 고정한다.
-   결과 화면에는 가격표(.pricing)가 따로 있으므로 body.has-result 일 때 숨긴다. */
-body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-body.has-result{padding-bottom:28px}
-.pricebar{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none;
-  padding:0 12px calc(10px + env(safe-area-inset-bottom))}
-.pb-in{pointer-events:auto;max-width:496px;margin:0 auto;display:flex;align-items:center;gap:10px;
-  padding:9px 10px 9px 14px;border-radius:16px;border:1px solid rgba(230,199,125,.42);
-  background:linear-gradient(160deg,rgba(23,27,39,.97),rgba(11,13,20,.97));
-  box-shadow:0 18px 40px -14px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.pb-txt{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.5}
-.pb-l{font-size:11px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pb-l i{font-style:normal;color:var(--mu)}
-.pb-l b{font-family:var(--serif);font-size:12px;font-weight:600;color:var(--gold)}
-.pb-btn{flex:none;display:inline-flex;align-items:center;gap:4px;padding:9px 11px;border-radius:11px;
-  font-size:12px;font-weight:700;color:#241B08;text-decoration:none;letter-spacing:-.01em;white-space:nowrap;
-  background:linear-gradient(100deg,#F0D89C,#E6C77D 42%,#C9A65C);box-shadow:0 8px 18px -8px rgba(230,199,125,.6)}
-.pb-btn em{font-style:normal}
-.pb-btn:active{transform:translateY(1px)}
-body.has-result .pricebar{display:none}
-body:not(.has-result) .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+/* ---------- 가격 (첫 화면) ----------
+   천명록(.cta · .packs · .pk · .buy)과 같은 결의 큼직한 가격표.
+   하단 고정 바(.pricebar)를 없애고, 히어로 바로 아래에서 바로 보이게 둔다. */
+.price-hero{margin-top:14px;text-align:center;position:relative;
+  border:1px solid rgba(230,199,125,.3);border-radius:22px;padding:20px 16px 18px;
+  background:radial-gradient(120% 90% at 50% -20%,rgba(230,199,125,.16),transparent 62%),
+    linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:0 22px 54px -28px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07)}
+.price-hero .ph-tag{display:inline-block;font-family:var(--serif);font-size:10px;letter-spacing:.2em;color:var(--gold);
+  border:1px solid rgba(230,199,125,.3);border-radius:40px;padding:3px 10px;background:rgba(230,199,125,.08)}
+.price-hero h2{font-family:var(--serif);font-size:19px;line-height:1.5;font-weight:600;letter-spacing:-.01em;
+  margin-top:12px;text-wrap:balance}
+.price-hero h2 .gold{color:var(--gold)}
+.price-hero .ph-desc{font-size:12.5px;line-height:1.8;color:var(--tx2);margin-top:10px}
+.price-hero .ph-desc b{color:var(--gold);font-weight:600}
+.price-hero .fine{font-size:10.5px;line-height:1.7;color:var(--mu);margin-top:11px}
+
+/* 패키지 — 1견 12장 · 20장 · 추가 옵션 */
+.packs{margin-top:14px;text-align:left}
+.packs-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 12px 7px}
+.packs-h b{font-family:var(--serif);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
+.packs-h i{font-style:normal;font-size:10.5px;color:var(--mu);white-space:nowrap}
+/* 세 카드는 항상 같은 높이 — 설명이 1줄/2줄 어느 쪽이어도 행 높이가 맞춰진다 */
+.pk-list{display:grid;grid-template-rows:repeat(3,1fr);gap:6px}
+.pk{display:flex;flex-direction:column;justify-content:center;width:100%;text-align:left;font:inherit;color:inherit;
+  cursor:pointer;position:relative;-webkit-appearance:none;appearance:none;
+  border:1px solid var(--line2);border-radius:12px;padding:9px 12px 8px;background:rgba(255,255,255,.022);
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .12s ease}
+.pk:hover{border-color:rgba(230,199,125,.3);background:rgba(255,255,255,.045)}
+.pk:active{transform:scale(.994)}
+.pk:focus-visible{outline:2px solid rgba(230,199,125,.75);outline-offset:2px}
+.pk.on{border-color:rgba(230,199,125,.42);background:linear-gradient(160deg,rgba(230,199,125,.13),rgba(255,255,255,.02))}
+.pk.on:hover{border-color:rgba(230,199,125,.55)}
+.pk-h{display:flex;align-items:baseline;justify-content:flex-start;gap:10px}
+.pk-n{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--tx)}
+.pk-n em{font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--mu);margin-left:5px}
+.pk-p{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold);white-space:nowrap;margin-left:auto}
+.pk-c{display:block;margin:2px 0 0;font-size:10.5px;line-height:1.6;color:var(--tx2)}
+.pk-c b{font-weight:600;color:var(--gold)}
+.pk-ck{flex:none;align-self:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(230,199,125,.36);
+  display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03)}
+.pk-ck svg{width:9px;height:9px;opacity:0;fill:none;stroke:#0B0D14;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pk.on .pk-ck{border-color:transparent;background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C)}
+.pk.on .pk-ck svg{opacity:1}
+.pk-note{font-size:10.5px;line-height:1.65;color:var(--mu);margin-top:9px;text-align:center}
+.pk-note b{color:var(--gold);font-weight:600}
+
+/* 스마트스토어 바로가기 — 천명록 .buy 와 같은 금색 버튼 */
+.buy{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;width:100%;padding:14px;
+  border-radius:13px;font-family:var(--serif);font-size:15px;font-weight:600;color:#0B0D14;
+  background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);
+  box-shadow:0 14px 30px -14px rgba(230,199,125,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+.buy svg{width:17px;height:17px;flex:none}
+.buy:active{transform:translateY(1px)}
 @media (max-width:359px){
-  .pb-in{gap:8px;padding:8px 9px 8px 12px}
-  .pb-l{font-size:10.5px}
-  .pb-l b{font-size:11.5px}
-  .pb-btn{font-size:11.5px;padding:8px 10px}
+  .price-hero{padding:17px 13px 15px}
+  .pk{padding:8px 10px 7px}
+  .pk-h{gap:7px}
+  .pk-p{font-size:15px}
+  .price-hero h2{font-size:18px}
 }

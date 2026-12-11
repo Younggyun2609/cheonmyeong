@@ -13,6 +13,7 @@
     home: 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     '12': 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     '20': 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
+    add: 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     openNew: true
   };
   var state = { cal: 's', ownerCal: 's', result: null, cards: {}, photo: '' };
@@ -163,7 +164,6 @@
 
     $('#result').hidden = false;
     $('#pricing').hidden = false;
-    document.body.classList.add('has-result');   /* 하단 고정 가격표는 결과 화면 가격표와 중복되므로 숨긴다 */
     setTimeout(function () { $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   }
 

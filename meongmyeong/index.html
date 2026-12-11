@@ -54,6 +54,38 @@
       </div>
     </section>
 
+    <!-- ---------- 가격 (첫 화면) ----------
+         천명록(.cta · .packs · .pk · .buy)과 같은 결의 큼직한 가격표.
+         첫 화면에서 바로 보이도록 히어로 바로 아래에 둔다. -->
+    <section class="price-hero" id="priceHero" aria-label="멍명록 리포트 가격">
+      <span class="ph-tag">犬 命 錄 리포트</span>
+      <h2>무료 맛보기 다음은,<br><span class="gold">12장 리포트</span>로 이어져요</h2>
+      <p class="ph-desc">삼주 원국부터 2027 산책 캘린더까지 A5 PDF <b>12장</b>. 보호자 생년월일을 넣으면 <b>보호자 궁합 합본 20장</b>으로 넓어져요.</p>
+      <div class="packs" id="packs" aria-label="리포트 구성">
+        <div class="packs-h"><b>런칭 특가 5,000원</b><i>1견 · PDF 12장 기준</i></div>
+        <div class="pk-list">
+          <button type="button" class="pk on" data-plan="12">
+            <span class="pk-h"><span class="pk-n">1견 기본 <em>12장</em></span><span class="pk-p">5,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+            <span class="pk-c"><b>우리 아이 리포트 12장 + 공유 카드</b><br>원국 · 기질 · 인연일 · 2027 총운 · 산책 캘린더 · 편지</span>
+          </button>
+          <button type="button" class="pk" data-plan="20">
+            <span class="pk-h"><span class="pk-n">보호자 궁합 합본 <em>20장 · 추천</em></span><span class="pk-p">9,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+            <span class="pk-c"><b>A5 20장 · 가장 많이 골라 주신 구성</b><br>+ 보호자 원국 · 오행 궁합 · 이 집의 실세 · 함께하는 달력</span>
+          </button>
+          <button type="button" class="pk" data-plan="add">
+            <span class="pk-h"><span class="pk-n">다견·가족 추가 <em>옵션</em></span><span class="pk-p">+3,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+            <span class="pk-c"><b>12장이면 4장, 20장이면 6장이 늘어나요</b><br>같은 집 아이를 한 리포트에 나란히</span>
+          </button>
+        </div>
+        <p class="pk-note">세 구성 모두 스마트스토어 상품 <b>13942288672</b> 안 ‘구성’ 옵션에서 고르면 돼요.</p>
+      </div>
+      <button class="buy" id="buyTop" data-plan="12">
+        <span>스마트스토어에서 바로 받기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="fine">상품 페이지에서 12장·20장 구성을 고르고 주문하시면 모바일에 맞춘 A5 PDF로 보내드려요.</p>
+    </section>
+
     <!-- ---------- 입력 ---------- -->
     <section class="card form-card" id="formSection">
       <h2 class="sec-title">우리 아이 정보</h2>
@@ -281,16 +313,7 @@
     <p class="mute">© 2027 멍명록 · MEONGMYEONGROK</p>
   </footer>
 
-  <!-- ---------- 첫 화면 고정 가격표 (결과 화면에서는 숨김) ---------- -->
-  <div class="pricebar" id="priceBar" role="region" aria-label="멍명록 리포트 가격">
-    <div class="pb-in">
-      <div class="pb-txt">
-        <span class="pb-l"><i>1견 기본</i> 12장 · <b>5,000원</b></span>
-        <span class="pb-l"><i>보호자 궁합 합본</i> 20장 · <b>9,000원</b></span>
-      </div>
-      <a class="pb-btn" href="https://smartstore.naver.com/cheonmyeongrok/products/13942288672" target="_blank" rel="noopener">스마트스토어<em>→</em></a>
-    </div>
-  </div>
+  <!-- ---------- 첫 화면 가격표는 히어로 아래 .price-hero 섹션이 맡는다 ---------- -->
 </div>
 
 <div class="toast" id="toast" hidden></div>
