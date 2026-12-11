@@ -383,6 +383,11 @@ var MEONG = (function () {
     var adoptSolar = adoptRaw ? toSolar(adoptRaw, 's', false) : null;
     var adoptP = adoptSolar ? calcPillars(adoptSolar.y, adoptSolar.m, adoptSolar.d, null, 0, { jaNext: true }) : null;
     var adoptDay = adoptP ? adoptP.day : null;
+    /* 생일과 인연일이 같은 날 — 보호소에서 생일을 몰라 입양일을 생일 자리에 넣은 아이도
+       여기에 들어온다. 이때 인연일 기둥을 한 번 더 세면 같은 기둥이 두 번 더해지므로,
+       원국·오행·9쪽 풀이가 모두 이 한 값(adoptSame)만 보고 분기한다. */
+    var adoptSame = !!(adoptSolar && effective &&
+      adoptSolar.y === effective.y && adoptSolar.m === effective.m && adoptSolar.d === effective.d);
 
     var stats = statsOf(A);
     var order = ['eat', 'stub', 'charm', 'fear', 'attach'];
@@ -430,7 +435,7 @@ var MEONG = (function () {
       dog: {
         name: dogName, breed: (input.breed || '').trim(), gender: input.gender || '',
         birthSolar: effective, birthInput: birthRaw, cal: input.cal || 's', leap: !!input.leap,
-        useAdopt: useAdopt, adoptSolar: adoptSolar, adoptDay: adoptDay
+        useAdopt: useAdopt, adoptSolar: adoptSolar, adoptDay: adoptDay, adoptSame: adoptSame
       },
       owner: own,
       A: A, stats: stats, topStat: top[0], order: top,

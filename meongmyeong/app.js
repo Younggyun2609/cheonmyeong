@@ -92,14 +92,18 @@
         '<div class="gz">' + MEONG.STEM_HAN[pl[0]] + MEONG.BRANCH_HAN[pl[1]] + '</div>' +
         '<div class="el">' + MEONG.EL[STEM_EL[pl[0]]] + ' · ' + MEONG.EL[BRANCH_EL[pl[1]]] + '</div></div>';
     };
+    var sameAdopt = !!M.dog.adoptSame;
+    $('#pillars').style.gridTemplateColumns = sameAdopt ? 'repeat(3,1fr)' : '';
     $('#pillars').innerHTML = box('연주', p.year, TG_NAME[tenGod(M.A.dm, p.year[0])]) +
       box('월주', p.month, TG_NAME[tenGod(M.A.dm, p.month[0])]) +
       box('일주', p.day, '나', true) +
-      box('인연일', M.dog.adoptDay, '');
+      (sameAdopt ? '' : box('인연일', M.dog.adoptDay, ''));
+    /* 생일 = 인연일이면 일주가 그 기둥이라 +인연일을 더하지 않는다 */
+    if ($('#elemsTag')) $('#elemsTag').textContent = sameAdopt ? '三柱 · 인연일 = 생일' : '三柱 + 인연일';
 
     var max = Math.max.apply(null, M.A.cnt.concat([1]));
     var marks = [0, 0, 0, 0, 0];
-    if (M.dog.adoptDay) { marks[STEM_EL[M.dog.adoptDay[0]]]++; marks[BRANCH_EL[M.dog.adoptDay[1]]]++; }
+    if (M.dog.adoptDay && !sameAdopt) { marks[STEM_EL[M.dog.adoptDay[0]]]++; marks[BRANCH_EL[M.dog.adoptDay[1]]]++; }
     $('#elems').innerHTML = M.A.cnt.map(function (v, i) {
       var cols = ['#7FA96A', '#E0705F', '#D6B98A', '#C3C8D2', '#6C9CC9'];
       return '<div class="ebar"><span>' + MEONG.EL[i] + '</span><span class="tr"><span class="fl" style="width:' +

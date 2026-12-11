@@ -26,8 +26,9 @@
 
 - 자매 상품 **멍명록(犬命錄) · 강아지 사주**의 무료 맛보기. 라이브: https://younggyun2609.github.io/cheonmyeong/meongmyeong/
 - 원본은 `work/meongmyeong/web/`(정적 HTML/CSS/JS, 서버 없음). 이 폴더는 그 사본이며, 수정은 원본에서 하고 `cp -r work/meongmyeong/web/. .../deploy/cheonmyeong/meongmyeong/` 로 다시 올린다.
-- `art/*.png` 는 PDF 빌드용이라 웹 배포본에는 넣지 않는다(`.webp` 만 씀).
+- `art/*.png` 는 PDF 빌드용이라 웹 배포본에는 넣지 않는다(`.webp` 만 씀). `cp -r` 로 올린 뒤 `meongmyeong/art/*.png` 가 딸려 왔는지 확인하고 지운다.
 - 구매 버튼은 같은 스토어의 멍명록 상품 `13942288672`(구성 옵션에서 12장/20장 선택)으로 연결한다 — `meongmyeong/app.js` 의 `BUY`.
+- **생일 = 입양일** 인 아이(보호소·유기견, 생일을 몰라 입양일을 생일 자리에 넣은 경우)는 `meong.js` 의 `dog.adoptSame` 으로 분기한다. 원국은 3기둥, 태그는 `三柱 · 인연일 = 생일`, 오행에 `+인연일` 을 더하지 않는다(2026-12-11).
 - 천명록 ↔ 멍명록 교차 배너는 서로의 라이브 주소를 가리킨다. 천명록 쪽은 본문 맨 아래 `.mcross`(`href="./meongmyeong/"`, `id="meongBanner"`)이다(2026-12-11).
 - **첫 화면 하단 고정 가격표**(`#priceBar`, `.pricebar`)가 스크롤과 같이 남아 1견 12장 5,000원 / 보호자 궁합 합본 20장 9,000원과 스마트스토어 링크를 보여 준다. 결과를 열면 `body.has-result` 가 붙어 숨는다(결과 화면의 `.pricing` 과 중복 방지). `body` padding-bottom 96px 로 가림을 막는다.
 - **보호자 입력은 애칭(호칭)·생년월일·시각만** 받는다(2026-12-11 실명 간 제거). `ownerName` 은 없고 `app.js collect()` 가 애칭을 `owner.name`·`owner.nick` 두 자리에 넣으며, 비면 엔진(`meong.js`)이 '보호자'로 받는다.
