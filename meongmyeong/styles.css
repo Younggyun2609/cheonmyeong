@@ -334,3 +334,24 @@ input:focus,select:focus{outline:none;border-color:rgba(230,199,125,.55)}
   .pk-p{font-size:15px}
   .price-hero h2{font-size:18px}
 }
+
+/* ---------- 생년월일 년·월·일 3단 select (2026-12-11, 천명록과 동일 방식) ---------- */
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.fhead .lb{margin-bottom:0}
+.dsel{display:grid;grid-template-columns:1.16fr 1fr 1fr;align-items:stretch;
+  border:1px solid var(--line2);border-radius:11px;background:rgba(255,255,255,.025);
+  transition:border-color .2s,background .2s,box-shadow .2s}
+.dsel:focus-within{border-color:rgba(230,199,125,.5);background:rgba(230,199,125,.045);box-shadow:0 0 0 3px rgba(230,199,125,.07)}
+.dpart{position:relative;display:block;min-width:0}
+.dpart+.dpart{border-left:1px solid rgba(230,199,125,.13)}
+.dpart select{display:block;width:100%;min-width:0;height:44px;padding:0 26px 0 12px;border:0;outline:0;
+  background:transparent;appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  font-family:var(--sans);font-size:16px;font-weight:600;color:var(--tx);letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.dpart select:disabled{color:var(--mu);cursor:default}
+.dpart select.empty{color:rgba(243,235,220,.34);font-weight:500}
+.dpart select option{background:#141824;color:#F3EBDC}
+.dpart::after{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;margin-top:-4px;pointer-events:none;
+  border-right:1.2px solid var(--mu);border-bottom:1.2px solid var(--mu);transform:rotate(45deg);opacity:.75}
+.dsel.is-off{opacity:.55}
+@media (max-width:359px){.dpart select{font-size:15.5px;padding:0 22px 0 9px}.dpart::after{right:7px}}
