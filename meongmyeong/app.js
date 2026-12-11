@@ -4,7 +4,10 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var ACCOUNT = '@meongmyeong.2027';
+  /* 카드·화면 하단에 찍히는 인스타 핸들. 멍명록은 아직 별도 계정이 없어
+     실제 운영 계정(@cheonmyeong.2027)으로 찍는다. 별도 계정을 만들면
+     window.__MM_ACCOUNT 로 넘기거나 이 한 줄만 바꾸면 된다. */
+  var ACCOUNT = (window.__MM_ACCOUNT || '@cheonmyeong.2027');
   /* ---------- 구매 링크 ----------
      멍명록 스마트스토어 상품은 이미 판매 중이다(상품번호 13942288672, 천명록 스토어 안).
      1견 12장 5,000원 / 보호자 궁합 합본 20장 9,000원은 상품 페이지의 '구성' 옵션에서 고르므로

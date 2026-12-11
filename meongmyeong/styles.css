@@ -280,6 +280,11 @@ input:focus,select:focus{outline:none;border-color:rgba(230,199,125,.55)}
 .price-hero .ph-desc{font-size:12.5px;line-height:1.8;color:var(--tx2);margin-top:10px}
 .price-hero .ph-desc b{color:var(--gold);font-weight:600}
 .price-hero .fine{font-size:10.5px;line-height:1.7;color:var(--mu);margin-top:11px}
+/* 오픈 기념 얼리버드 50% (~12/31) */
+.eb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;margin-top:13px}
+.eb-b{font-family:var(--serif);font-size:11px;font-weight:600;letter-spacing:.06em;color:#241B08;
+  background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);border-radius:40px;padding:4px 12px}
+.eb-t{font-size:10.5px;color:var(--mu);letter-spacing:.02em}
 
 /* 패키지 — 1견 12장 · 20장 · 추가 옵션 */
 .packs{margin-top:14px;text-align:left}
@@ -301,6 +306,8 @@ input:focus,select:focus{outline:none;border-color:rgba(230,199,125,.55)}
 .pk-n{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--tx)}
 .pk-n em{font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--mu);margin-left:5px}
 .pk-p{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold);white-space:nowrap;margin-left:auto}
+.pk-old{font-size:11.5px;color:var(--mu);text-decoration:line-through;white-space:nowrap;margin-left:auto;padding-right:6px}
+.pk-h .pk-old~.pk-p{margin-left:0}
 .pk-c{display:block;margin:2px 0 0;font-size:10.5px;line-height:1.6;color:var(--tx2)}
 .pk-c b{font-weight:600;color:var(--gold)}
 .pk-ck{flex:none;align-self:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(230,199,125,.36);

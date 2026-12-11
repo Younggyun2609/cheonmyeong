@@ -202,6 +202,11 @@ form.card{padding:18px 16px 16px}
 .packs-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 12px 7px}
 .packs-h b{font-family:var(--serif);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
 .packs-h i{font-style:normal;font-size:10.5px;color:var(--mu);white-space:nowrap}
+/* 오픈 기념 얼리버드 50% (~12/31) */
+.eb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;margin-top:14px}
+.eb-b{font-family:var(--serif);font-size:11px;font-weight:600;letter-spacing:.06em;color:#0B0D14;
+  background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);border-radius:40px;padding:4px 12px}
+.eb-t{font-size:10.5px;color:var(--mu);letter-spacing:.02em}
 /* 1·2·3인 카드 3개는 항상 같은 높이 — 1fr 행이라 설명이 1줄/2줄/3줄 어느 쪽이어도 높이가 맞춰집니다 */
 .pk-list{display:grid;grid-template-rows:repeat(3,1fr);gap:6px}
 .pk{display:flex;flex-direction:column;justify-content:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative;
@@ -217,6 +222,8 @@ form.card{padding:18px 16px 16px}
 .pk-n{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--tx)}
 .pk-n em{font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--mu);margin-left:5px}
 .pk-p{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold);white-space:nowrap;margin-left:auto}
+.pk-old{font-size:11.5px;color:var(--mu);text-decoration:line-through;white-space:nowrap;margin-left:auto;padding-right:6px}
+.pk-h .pk-old~.pk-p{margin-left:0}
 .pk-c{display:block;margin:2px 0 0;font-size:10.5px;line-height:1.6;color:var(--tx2)}
 .pk-c b{font-weight:600;color:var(--gold2)}
 .pk-ck{flex:none;align-self:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(230,199,125,.36);
@@ -478,23 +485,24 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
     <span class="tag">천명록 리포트</span>
     <h2>여기까지가 무료 맛보기예요.<br>전체 16페이지 리포트에서 이어집니다.</h2>
     <p class="desc">사주 원국 8자와 오행의 균형, 10년 <b>대운 지도</b>, <b>2027 신년운세</b>, 월별 흐름, 이사·계약·면접에 좋은 <b>길일</b>까지 한 번에 PDF로 받아보세요.</p>
+    <div class="eb"><span class="eb-b">~12/31 얼리버드 50%</span><span class="eb-t">12/31 23:59까지 · 이후 정가로 돌아갑니다</span></div>
     <div class="packs" id="packs" role="radiogroup" aria-label="리포트 인원 구성">
-      <div class="packs-h"><b id="packsHead">런칭 특가 5,000원</b><i id="packsCap">1인 · PDF 16페이지 기준</i></div>
+      <div class="packs-h"><b id="packsHead">얼리버드 5,000원</b><i id="packsCap">1인 · PDF 16페이지 기준</i></div>
       <div class="pk-list">
       <button type="button" class="pk on" role="radio" aria-checked="true" data-tier="1">
-        <span class="pk-h"><span class="pk-n">1인 <em>기본</em></span><span class="pk-p">5,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+        <span class="pk-h"><span class="pk-n">1인 <em>기본</em></span><span class="pk-old">10,000원</span><span class="pk-p">5,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
         <span class="pk-c"><b>A5 16장 · 기본 구성</b><br>평생사주 8 + 신년 3 + 개운·지정일 3 + 표지·부록 2</span>
       </button>
       <button type="button" class="pk" role="radio" aria-checked="false" data-tier="2">
-        <span class="pk-h"><span class="pk-n">2인 <em>커플·부부 합본</em></span><span class="pk-p">9,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+        <span class="pk-h"><span class="pk-n">2인 <em>커플·부부 합본</em></span><span class="pk-old">14,000원</span><span class="pk-p">9,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
         <span class="pk-c"><b>A5 24~25장 · 1인당 4,500원</b><br>본인 16장 + 커플 궁합 2장 + 상대 리포트 6~7장</span>
       </button>
       <button type="button" class="pk" role="radio" aria-checked="false" data-tier="3">
-        <span class="pk-h"><span class="pk-n">3인 <em>가족·지인 합본</em></span><span class="pk-p">12,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+        <span class="pk-h"><span class="pk-n">3인 <em>가족·지인 합본</em></span><span class="pk-old">17,000원</span><span class="pk-p">12,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
         <span class="pk-c"><b>A5 49장 · 1인당 4,000원</b><br>세 분 각자 16장 전체 리포트 3부 + 맨 앞 '한눈에 비교' 1장</span>
       </button>
       </div>
-      <p class="pk-note">함께 볼수록 1인당 5,000 → 4,500 → 4,000원. 세 구성 모두 A5 PDF 한 파일로 보내드려요.</p>
+      <p class="pk-note">함께 볼수록 1인당 5,000 → 4,500 → 4,000원. 세 구성 모두 A5 PDF 한 파일로 보내드려요.<br>12/31 23:59가 지나면 정가 10,000 · 14,000 · 17,000원으로 돌아갑니다.</p>
     </div>
     <a class="buy" id="buy" href="#" target="_blank" rel="noopener">
       <span id="buyLabel">내 사주 16장 5,000원으로 받기</span>
@@ -1879,13 +1887,13 @@ const HOURS = [
 
   /* ---------- 인원 구성 선택 (1·2·3인) ---------- */
   var TIERS = {
-    '1': { head: '런칭 특가 5,000원', cap: '1인 · PDF 16페이지 기준', price: '5,000',
+    '1': { head: '얼리버드 5,000원', cap: '1인 · PDF 16페이지 기준 · 정가 10,000원', price: '5,000',
            cta: '내 사주 16장 5,000원으로 받기',
            fine: '네이버 스마트스토어에서 인원 옵션을 1인(16장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.' },
-    '2': { head: '런칭 특가 9,000원', cap: '2인 · A5 24~25장 기준', price: '9,000',
+    '2': { head: '얼리버드 9,000원', cap: '2인 · A5 24~25장 기준 · 정가 14,000원', price: '9,000',
            cta: '커플·부부 2인 합본 9,000원으로 받기',
            fine: '네이버 스마트스토어에서 인원 옵션을 2인(25장)으로 고르고 주문하시면 두 분 리포트를 A5 PDF 한 파일로 합본해 보내드려요. 함께 보실 분의 생년월일과 태어난 시각도 알려주세요.' },
-    '3': { head: '런칭 특가 12,000원', cap: '3인 · A5 49장 기준', price: '12,000',
+    '3': { head: '얼리버드 12,000원', cap: '3인 · A5 49장 기준 · 정가 17,000원', price: '12,000',
            cta: '가족·지인 3인 합본(49장) 12,000원으로 받기',
            fine: '네이버 스마트스토어에서 인원 옵션을 3인(49장)으로 고르고 주문하시면 세 분 리포트 3부를 맨 앞 ‘한눈에 비교’ 1장과 함께 A5 PDF 한 파일로 보내드려요. 세 분의 생년월일과 태어난 시각을 알려주세요.' }
   };
