@@ -20,9 +20,10 @@
     add: 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     openNew: true
   };
-  /* 냥명록 구매 링크 — 스마트스토어에 냥명록 상품이 아직 등록 전이라 우선 스토어 홈으로 보낸다.
-     상품을 등록하면 이 한 줄만 상품 주소로 바꾸면 된다. */
-  var NYANG_BUY_URL = 'https://smartstore.naver.com/cheonmyeongrok';
+  /* 냥명록 구매 링크 — 2026-12-11 스마트스토어에 냥명록 상품을 등록했다(상품번호 13943186492).
+     1묘 12장 5,000원 / 집사 궁합 합본 20장 9,000원 / 다묘·가족 합본 12,000원은 상품 페이지의
+     '구성' 옵션에서 고르므로 세 버튼 다 이 상품으로 보낸다. 상품 주소가 바뀌면 이 한 줄만 고친다. */
+  var NYANG_BUY_URL = 'https://smartstore.naver.com/cheonmyeongrok/products/13943186492';
   function buyUrl(plan) {
     if (NYANG.isCat()) return NYANG_BUY_URL;
     return BUY[plan] || BUY.home;
