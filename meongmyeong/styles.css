@@ -34,13 +34,14 @@ input,select{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:
 
 /* topbar */
 .topbar{display:flex;align-items:center;gap:8px;padding:16px 0 6px}
-.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;overflow:hidden}
+.brand i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seal{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;
   border:1px solid var(--line);border-radius:5px;font-family:var(--serif);font-size:13px;color:var(--gold);
   background:linear-gradient(160deg,rgba(230,199,125,.16),rgba(230,199,125,.02))}
 .brand b{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.12em}
 .brand i{font-style:normal;font-size:8px;letter-spacing:.26em;color:var(--mu);margin-left:2px}
-.pill-soft{margin-left:auto;font-size:10.5px;letter-spacing:.14em;color:var(--gold);
+.pill-soft{margin-left:auto;flex:none;white-space:nowrap;font-size:10.5px;letter-spacing:.14em;color:var(--gold);
   border:1px solid var(--line);border-radius:40px;padding:4px 10px;background:rgba(230,199,125,.07)}
 
 /* hero */
@@ -362,3 +363,23 @@ input:focus,select:focus{outline:none;border-color:rgba(230,199,125,.55)}
   border-right:1.2px solid var(--mu);border-bottom:1.2px solid var(--mu);transform:rotate(45deg);opacity:.75}
 .dsel.is-off{opacity:.55}
 @media (max-width:359px){.dpart select{font-size:15.5px;padding:0 22px 0 9px}.dpart::after{right:7px}}
+
+/* ---------- 강아지 · 고양이 토글 (2026-12-11) ----------
+   계산은 하나, 화면 문장만 두 벌. 페이지 맨 위에서 한 번 누르면 통째로 바뀐다. */
+.pet-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 2px;padding:4px;
+  border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
+.ps{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;
+  padding:10px 4px;border-radius:11px;font-size:13px;font-weight:600;color:var(--tx2);
+  letter-spacing:-.01em;transition:background .18s ease,color .18s ease}
+.ps .pi{font-size:15px;line-height:1;filter:grayscale(.35) opacity(.75);transition:filter .18s ease}
+.ps.on{color:#241B08;background:linear-gradient(100deg,#F0D89C,#E6C77D 42%,#C9A65C);
+  box-shadow:0 8px 18px -12px rgba(230,199,125,.85)}
+.ps.on .pi{filter:none}
+.ps:active{transform:translateY(1px)}
+@media (max-width:359px){.ps{font-size:12px;padding:9px 2px}.ps .pi{font-size:14px}}
+
+/* 결과 히어로의 칭호 줄 — 스탯 카드에 들어가는 그 칭호를 화면에도 보여 준다 */
+.hero-title{font-family:var(--serif);font-size:12.5px;color:var(--gold);line-height:1.4;margin-top:4px}
+
+/* 2027 한 줄 — 카드 머리 바로 아래에 붙는 문장이라 위쪽 실선을 뺀다 */
+.card-head + .oneline{border-top:0;padding-top:0;margin-top:-4px;margin-bottom:8px}

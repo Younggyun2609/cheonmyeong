@@ -20,7 +20,33 @@
     add: 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     openNew: true
   };
-  var state = { cal: 's', ownerCal: 's', gender: '', result: null, cards: {}, photo: '' };
+  /* 냥명록 구매 링크 — 스마트스토어에 냥명록 상품이 아직 등록 전이라 우선 스토어 홈으로 보낸다.
+     상품을 등록하면 이 한 줄만 상품 주소로 바꾸면 된다. */
+  var NYANG_BUY_URL = 'https://smartstore.naver.com/cheonmyeongrok';
+  function buyUrl(plan) {
+    if (NYANG.isCat()) return NYANG_BUY_URL;
+    return BUY[plan] || BUY.home;
+  }
+  var state = { cal: 's', ownerCal: 's', gender: '', result: null, input: null, plan: '12', cards: {}, photo: '' };
+
+  /* ---------- 모드별 문장·데이터 (강아지 ↔ 고양이) ----------
+     계산은 MEONG 하나만 쓰고, 화면에 찍히는 이름표와 문장만 여기서 갈라진다. */
+  function petName() { return NYANG.isCat() ? '고양이' : '강아지'; }
+  function statsList() { return NYANG.isCat() ? NYANG.stats : STATS; }
+  function titleList() { return NYANG.isCat() ? NYANG.titles : TITLES; }
+  function letterList() { return NYANG.isCat() ? NYANG.letter : LETTER_DOG2; }
+  function tocList(n) { return NYANG.isCat() ? (n === 12 ? NYANG.toc12 : NYANG.toc20) : (n === 12 ? TOC12 : TOC20); }
+  function L(s) { return NYANG.localize(s); }
+  /* 수호 캐릭터 이름 — 고양이 모드에서는 '개'로 끝나는 12지 이름을 '고양이'로 바꾼다 */
+  function gName(G) {
+    var n = String(G && G.n || '');
+    if (NYANG.isCat()) n = n.replace(/개$/, '고양이');
+    return L(n);
+  }
+  function yearOneLine(M) {
+    var arr = NYANG.isCat() ? NYANG.yearLineCat : NYANG.yearLineDog;
+    return arr[M.year.stemEl] || arr[0];
+  }
   var ART = 'art/zi_%s.webp';
   /* 개(戌)는 특정 견종 그림 대신 견종이 드러나지 않는 금박 엠블럼을 쓴다 */
   function artUrl(b) { return b === 10 ? 'art/emblem_dog.webp' : ART.replace('%s', (b < 10 ? '0' : '') + b); }
@@ -92,16 +118,17 @@
   }
 
   /* ---------- 렌더 ---------- */
-  function render(M) {
+  function render(M, noScroll) {
     state.result = M;
     var G = M.guardian;
     $('#emblemImg').src = artUrl(G.art);
-    $('#emblemImg').alt = G.n;
+    $('#emblemImg').alt = gName(G);
     $('#rName').textContent = M.dog.name;
-    $('#rArche').textContent = G.r + (M.dog.meta ? ' · ' + M.dog.meta : '');
-    $('#rKicker').textContent = '수호 캐릭터 · ' + G.n;
-    $('#rTags').innerHTML = G.g.map(function (t) { return '<span>#' + t + '</span>'; }).join('');
-    $('#rLine').textContent = G.l;
+    $('#rTitle').textContent = '“' + titleList()[M.A.dmEl][M.topStat][0] + '”';
+    $('#rArche').textContent = L(G.r + (M.dog.meta ? ' · ' + M.dog.meta : ''));
+    $('#rKicker').textContent = '수호 캐릭터 · ' + gName(G);
+    $('#rTags').innerHTML = G.g.map(function (t) { return '<span>#' + L(t) + '</span>'; }).join('');
+    $('#rLine').textContent = L(G.l);
     $('#fIlju').textContent = MEONG.GANJI(M.A.p.day);
     $('#fDm').textContent = MEONG.EL[M.A.dmEl] + ' ' + MEONG.STEM_HAN[M.A.dm];
     $('#fYong').textContent = MEONG.EL[M.A.yong];
@@ -120,9 +147,11 @@
     $('#pillars').innerHTML = box('연주', p.year, TG_NAME[tenGod(M.A.dm, p.year[0])]) +
       box('월주', p.month, TG_NAME[tenGod(M.A.dm, p.month[0])]) +
       box('일주', p.day, '나', true) +
-      (sameAdopt ? '' : box('인연일', M.dog.adoptDay, ''));
+      (sameAdopt ? '' : box(NYANG.isCat() ? '묘연일' : '인연일', M.dog.adoptDay, ''));
     /* 생일 = 인연일이면 일주가 그 기둥이라 +인연일을 더하지 않는다 */
-    if ($('#elemsTag')) $('#elemsTag').textContent = sameAdopt ? '三柱 · 인연일 = 생일' : '三柱 + 인연일';
+    $('[data-tag="elems"]').textContent = sameAdopt
+      ? '三柱 · ' + (NYANG.isCat() ? '묘연일' : '인연일') + ' = 생일'
+      : '三柱 + ' + (NYANG.isCat() ? '묘연일' : '인연일');
 
     var max = Math.max.apply(null, M.A.cnt.concat([1]));
     var marks = [0, 0, 0, 0, 0];
@@ -136,14 +165,17 @@
 
     /* 스탯 */
     $('#stats').innerHTML = M.order.map(function (k) {
-      var st = STATS.filter(function (x) { return x.key === k; })[0];
+      var st = statsList().filter(function (x) { return x.key === k; })[0];
       var v = M.stats[k], g = MEONG.gauge(v), cells = '';
       for (var i = 1; i <= 5; i++) cells += '<span class="b' + (i <= g ? ' on' : '') + '"></span>';
       return '<div class="stat"><span class="lb">' + st.n + '</span><span class="tr">' + cells + '</span><span class="vv">' + v + '</span></div>';
     }).join('');
-    var topSt = STATS.filter(function (x) { return x.key === M.topStat; })[0];
+    var topSt = statsList().filter(function (x) { return x.key === M.topStat; })[0];
     var bd = M.stats[M.topStat] >= 76 ? 'hi' : (M.stats[M.topStat] >= 52 ? 'mid' : 'lo');
-    $('#statLine').textContent = '가장 크게 보이는 건 ' + topSt.n + ' ' + M.stats[M.topStat] + '. ' + topSt[bd];
+    $('#statLine').textContent = '가장 크게 보이는 건 ' + topSt.n + ' ' + M.stats[M.topStat] + '. ' + L(topSt[bd]);
+
+    /* 2027 한 줄 — 무료 결과에 늘 한 줄은 보이게 */
+    if ($('#yearLine')) $('#yearLine').textContent = '2027 정미년 총운 ' + M.year.score + '점 — ' + yearOneLine(M);
 
     /* 케미 */
     if (M.compat) {
@@ -154,19 +186,20 @@
       $('#bossMask').textContent = '○○○';
     } else {
       $('#cScore').textContent = '?';
-      $('#cSub').textContent = '보호자 정보를 넣으면 케미 점수가 열려요';
+      $('#cSub').textContent = (NYANG.isCat() ? '집사' : '보호자') + ' 정보를 넣으면 케미 점수가 열려요';
       $('#bossLock').hidden = true;
     }
 
     /* 길일 */
     var b3 = M.walks.best3, fw = M.walks.first;
+    var firstLabel = NYANG.isCat() ? '2027 첫 교감 길일' : '2027 첫 산책 길일';
     $('#walkList').innerHTML = b3.map(function (w, i) {
-      if (i === 0) return '<li><span class="d">' + (fw ? fw.m + '월 ' + fw.d + '일' : w.m + '월 ' + w.d + '일') + '</span><span class="t">2027 첫 산책 길일</span></li>';
+      if (i === 0) return '<li><span class="d">' + (fw ? fw.m + '월 ' + fw.d + '일' : w.m + '월 ' + w.d + '일') + '</span><span class="t">' + firstLabel + '</span></li>';
       return '<li class="lock"><span class="d masked">' + w.m + '월 ?일</span><span class="t">유료 리포트에서 공개</span></li>';
     }).join('');
 
     /* 편지 미리보기 */
-    var lines = LETTER_DOG2[M.A.dmEl];
+    var lines = letterList()[M.A.dmEl];
     $('#letterPreview').innerHTML = '<p>' + esc(lines[0]) + '</p><p class="blur">' + esc(lines[1]) + '<br>' + esc(lines[4]) + '</p>' +
       '<p class="sign">— ' + esc(M.dog.name) + ' 드림</p>';
 
@@ -176,7 +209,7 @@
         return '<div class="it' + (x.lock ? ' lock' : '') + '"><span class="n">' + x.n + '</span><span class="t">' + x.t + '</span></div>';
       }).join('');
     };
-    toc(TOC12, '#toc12'); toc(TOC20, '#toc20');
+    toc(tocList(12), '#toc12'); toc(tocList(20), '#toc20');
 
     /* 카드 미리보기 (스탯 카드만 무료) */
     drawCard('stats').then(function (url) {
@@ -186,7 +219,7 @@
 
     $('#result').hidden = false;
     $('#pricing').hidden = false;
-    setTimeout(function () { $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    if (!noScroll) setTimeout(function () { $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -255,11 +288,11 @@
     ctx.fillStyle = '#E6C77D';
     ctx.font = '600 46px ' + FONT_SERIF;
     ctx.letterSpacing = '10px';
-    ctx.fillText('犬 命 錄', W / 2, 140);
+    ctx.fillText(NYANG.isCat() ? '猫 命 錄' : '犬 命 錄', W / 2, 140);
     ctx.letterSpacing = '0px';
     ctx.fillStyle = 'rgba(243,235,220,.45)';
     ctx.font = '500 17px ' + FONT_SANS;
-    ctx.fillText('M E O N G M Y E O N G R O K', W / 2, 176);
+    ctx.fillText(NYANG.isCat() ? 'N Y A N G M Y E O N G R O K' : 'M E O N G M Y E O N G R O K', W / 2, 176);
   }
 
   function footer(ctx, W, H, msg) {
@@ -269,7 +302,7 @@
     ctx.fillText(ACCOUNT, W / 2, H - 86);
     ctx.fillStyle = 'rgba(243,235,220,.42)';
     ctx.font = '400 20px ' + FONT_SANS;
-    ctx.fillText(msg || '우리 애도 뽑아 보기 · 멍명록', W / 2, H - 54);
+    ctx.fillText(msg || (NYANG.isCat() ? '우리 애도 뽑아 보기 · 냥명록' : '우리 애도 뽑아 보기 · 멍명록'), W / 2, H - 54);
   }
 
   function circleImage(ctx, im, cx, cy, r) {
@@ -290,19 +323,19 @@
   function cardStats(M) {
     var W = 1080, H = 1350, cv = $('#cardCanvas'), ctx = cv.getContext('2d');
     /* 사진이 없으면 견종이 드러나지 않는 금박 엠블럼 — 남의 견종 그림이 붙지 않게 */
-    var portrait = state.photo ? loadImg(state.photo) : loadImg('art/emblem_dog.webp');
+    var portrait = state.photo ? loadImg(state.photo) : loadImg(artUrl(10));
     return portrait.then(function (im) {
       baseCard(ctx, W, H);
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(230,199,125,.9)';
       ctx.font = '500 22px ' + FONT_SANS;
-      ctx.fillText(M.dog.name + '의 견생 스탯', W / 2, 236);
+      ctx.fillText(M.dog.name + (NYANG.isCat() ? '의 묘생 스탯' : '의 견생 스탯'), W / 2, 236);
 
       ctx.fillStyle = '#F8F1E2';
       ctx.font = '600 78px ' + FONT_SERIF;
       ctx.fillText(M.dog.name, W / 2, 330);
 
-      var title = TITLES[M.A.dmEl][M.topStat][0];
+      var title = titleList()[M.A.dmEl][M.topStat][0];
       ctx.fillStyle = '#E6C77D';
       ctx.font = '500 33px ' + FONT_SANS;
       ctx.fillText('“' + title + '”', W / 2, 384);
@@ -311,17 +344,17 @@
 
       ctx.fillStyle = 'rgba(243,235,220,.82)';
       ctx.font = '500 22px ' + FONT_SANS;
-      var cap = M.dog.meta ? M.dog.meta + ' · ' + M.guardian.r : '수호 · ' + M.guardian.n;
+      var cap = M.dog.meta ? M.dog.meta + ' · ' + L(M.guardian.r) : '수호 · ' + gName(M.guardian);
       ctx.fillText(cap, W / 2, 694);
       ctx.fillStyle = 'rgba(243,235,220,.5)';
       ctx.font = '400 19px ' + FONT_SANS;
-      ctx.fillText('일주 ' + MEONG.GANJI(M.A.p.day) + ' ' + MEONG.GANJI_KO(M.A.p.day) + ' · ' + M.guardian.n, W / 2, 726);
+      ctx.fillText('일주 ' + MEONG.GANJI(M.A.p.day) + ' ' + MEONG.GANJI_KO(M.A.p.day) + ' · ' + gName(M.guardian), W / 2, 726);
 
       /* 애착을 맨 위에, 나머지는 값이 큰 순서로 — 5칸 대신 연속형 바 */
       var keys = ['attach'].concat(['eat', 'stub', 'charm', 'fear'].sort(function (a, b) { return M.stats[b] - M.stats[a]; }));
       var y0 = 792, gap = 64, barX = 300, barW = 560, barH = 16;
       keys.forEach(function (k, i) {
-        var st = STATS.filter(function (x) { return x.key === k; })[0];
+        var st = statsList().filter(function (x) { return x.key === k; })[0];
         var v = M.stats[k], y = y0 + i * gap;
         ctx.textAlign = 'left';
         ctx.fillStyle = k === 'attach' ? '#F0D89C' : '#EFE7D6';
@@ -346,7 +379,7 @@
       });
 
       ctx.textAlign = 'center';
-      var st0 = STATS.filter(function (x) { return x.key === M.topStat; })[0];
+      var st0 = statsList().filter(function (x) { return x.key === M.topStat; })[0];
       var bl = M.stats[M.topStat] >= 76 ? 'hi' : (M.stats[M.topStat] >= 52 ? 'mid' : 'lo');
       ctx.fillStyle = 'rgba(243,235,220,.72)';
       ctx.font = '400 22px ' + FONT_SANS;
@@ -362,7 +395,7 @@
   function cardBoss(M) {
     var W = 1080, H = 1350, cv = $('#cardCanvas'), ctx = cv.getContext('2d');
     var B = M.boss || { name: M.bossName, dogIsBoss: M.dogIsBoss, idx: 0 };
-    var portrait = state.photo ? loadImg(state.photo) : loadImg('art/emblem_dog.webp');
+    var portrait = state.photo ? loadImg(state.photo) : loadImg(artUrl(10));
     return portrait.then(function (im) {
       baseCard(ctx, W, H);
       var C = M.compat;
@@ -383,7 +416,7 @@
 
       ctx.fillStyle = '#E6C77D';
       ctx.font = '500 34px ' + FONT_SANS;
-      ctx.fillText(MEONG.bossSub(M), W / 2, 510);   /* PDF 15쪽과 같은 함수·같은 문구 */
+      ctx.fillText(L(MEONG.bossSub(M)), W / 2, 510);   /* PDF 15쪽과 같은 함수·같은 문구 */
 
       circleImage(ctx, im, W / 2, 690, 110);
 
@@ -407,14 +440,14 @@
   /* ---------- 카드 3 · 편지 단독 (길일은 작은 배지로) ---------- */
   function cardWalk(M) {
     var W = 1080, H = 1350, cv = $('#cardCanvas'), ctx = cv.getContext('2d');
-    return loadImg(state.photo || 'art/emblem_dog.webp').then(function (im) {
+    return loadImg(state.photo || artUrl(10)).then(function (im) {
       baseCard(ctx, W, H);
       ctx.textAlign = 'center';
 
       var first = M.walks.first;
       ctx.fillStyle = 'rgba(230,199,125,.9)';
       ctx.font = '500 21px ' + FONT_SANS;
-      ctx.fillText('2027 첫 산책 길일 · ' + (first ? first.m + '월 ' + first.d + '일' : '—'), W / 2, 236);
+      ctx.fillText((NYANG.isCat() ? '2027 첫 교감 길일 · ' : '2027 첫 산책 길일 · ') + (first ? first.m + '월 ' + first.d + '일' : '—'), W / 2, 236);
 
       ctx.fillStyle = 'rgba(243,235,220,.5)';
       ctx.font = '400 20px ' + FONT_SANS;
@@ -422,7 +455,7 @@
 
       circleImage(ctx, im, W / 2, 420, 84);
 
-      var lines = LETTER_DOG2[M.A.dmEl];
+      var lines = letterList()[M.A.dmEl];
       ctx.fillStyle = '#F6EEDF';
       ctx.font = '400 40px ' + FONT_SERIF;
       var y = 600;
@@ -447,9 +480,9 @@
       roundRect(ctx, W / 2 - 250, badgeY - 30, 500, 58, 29); ctx.stroke();
       ctx.fillStyle = 'rgba(230,199,125,.9)';
       ctx.font = '500 21px ' + FONT_SANS;
-      ctx.fillText('2027 대표 산책 길일  ' + M.walks.best3.map(function (x) { return x.m + '.' + x.d; }).join('  ·  '), W / 2, badgeY + 8);
+      ctx.fillText((NYANG.isCat() ? '2027 대표 교감 길일  ' : '2027 대표 산책 길일  ') + M.walks.best3.map(function (x) { return x.m + '.' + x.d; }).join('  ·  '), W / 2, badgeY + 8);
 
-      footer(ctx, W, H, '우리 애도 뽑아 보기 · 멍명록');
+      footer(ctx, W, H, NYANG.isCat() ? '우리 애도 뽑아 보기 · 냥명록' : '우리 애도 뽑아 보기 · 멍명록');
       return cv.toDataURL('image/png');
     });
   }
@@ -489,13 +522,82 @@
     var url = state.cards.stats;
     if (!url) return;
     fetch(url).then(function (r) { return r.blob(); }).then(function (blob) {
-      var file = new File([blob], '멍명록_견생스탯.png', { type: 'image/png' });
+      var cat = NYANG.isCat();
+      var file = new File([blob], (cat ? '냥명록_묘생스탯' : '멍명록_견생스탯') + '.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: '멍명록 · 견생 스탯', text: '우리 아이 견생 스탯이에요 🐾' }).catch(function () { });
+        navigator.share({ files: [file], title: cat ? '냥명록 · 묘생 스탯' : '멍명록 · 견생 스탯', text: '우리 아이 ' + (cat ? '묘생' : '견생') + ' 스탯이에요 🐾' }).catch(function () { });
       } else {
-        download(url, '멍명록_견생스탯.png');
+        download(url, cat ? '냥명록_묘생스탯.png' : '멍명록_견생스탯.png');
         toast('이미지를 저장했어요 · 인스타에 올려 보세요');
       }
+    });
+  }
+
+  /* ---------- 강아지 ↔ 고양이 토글 ----------
+     계산은 그대로 두고, 페이지에 찍힌 글자(data-dog/data-cat)와 스탯·칭호·목차·가격표만 바꾼다. */
+  var pickPlanFn = null;
+  var DOC = {
+    dog: { t: '멍명록(犬命錄) · 강아지 사주 무료 맛보기',
+           d: '멍명록(犬命錄) — 강아지 사주 삼주(三柱)와 인연일로 읽는 타고난 기질, 견생 스탯 5종, 2027 산책 길일. 무료 맛보기.' },
+    cat: { t: '냥명록(猫命錄) · 고양이 사주 무료 맛보기',
+           d: '냥명록(猫命錄) — 고양이 사주 삼주(三柱)와 묘연일로 읽는 타고난 기질, 묘생 스탯 5종, 2027 교감 길일. 무료 맛보기.' }
+  };
+  var BREEDS = {
+    dog: ['말티즈', '푸들', '포메라니안', '치와와', '시츄', '비숑', '진돗개', '시바', '코기', '리트리버', '비글', '믹스'],
+    cat: ['코리안숏헤어', '러시안블루', '스코티시폴드', '샴', '페르시안', '브리티시숏헤어', '먼치킨', '아비시니안', '랙돌', '노르웨이숲', '터키시앙고라', '믹스']
+  };
+
+  function applyCopy() {
+    var m = NYANG.get();
+    $$('[data-dog], [data-html-dog]').forEach(function (el) {
+      var isHtml = el.hasAttribute('data-html-dog');
+      var v = el.getAttribute(isHtml ? 'data-html-' + m : 'data-' + m);
+      if (v == null) return;
+      if (isHtml) el.innerHTML = v; else el.textContent = v;
+    });
+    $$('[data-ph-dog]').forEach(function (el) {
+      var v = el.getAttribute('data-ph-' + m);
+      if (v != null) el.setAttribute('placeholder', v);
+    });
+    $$('[data-al-dog]').forEach(function (el) {
+      var v = el.getAttribute('data-al-' + m);
+      if (v != null) el.setAttribute('aria-label', v);
+    });
+    var dl = $('#breedList');
+    if (dl) dl.innerHTML = BREEDS[m].map(function (b) { return '<option value="' + b + '">'; }).join('');
+    document.body.classList.toggle('is-cat', m === 'cat');
+    document.title = DOC[m].t;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', DOC[m].d);
+    if (pickPlanFn) pickPlanFn(state.plan || '12');
+  }
+
+  function syncSwitch() {
+    $$('#petSwitch button').forEach(function (x) {
+      var on = x.getAttribute('data-pet') === NYANG.get();
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function setMode(m) {
+    if (m === NYANG.get()) return;
+    NYANG.set(m);
+    syncSwitch();
+    applyCopy();
+    /* 이미 결과가 떠 있으면 같은 입력으로 다시 계산해 화면도 같이 바꿔 준다(계산값은 동일) */
+    if (state.input && state.result) {
+      var M = MEONG.build(state.input);
+      if (!M.err) render(M, true);
+    }
+  }
+
+  function bindPetSwitch() {
+    var box = $('#petSwitch');
+    syncSwitch();
+    if (!box) return;
+    $$('button', box).forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.getAttribute('data-pet')); });
     });
   }
 
@@ -507,7 +609,7 @@
       $('#dogBirth').disabled = on;
       $('#birthHint').textContent = on
         ? '입양일을 태어난 날로 봅니다. 입양일을 꼭 넣어 주세요.'
-        : '강아지는 태어난 시각을 몰라도 괜찮아요. 삼주(三柱)로 봅니다.';
+        : petName() + '는 태어난 시각을 몰라도 괜찮아요. 삼주(三柱)로 봅니다.';
     });
     $('#dogForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -516,11 +618,12 @@
       if (!input.name) { err.textContent = '반려견 이름을 넣어 주세요.'; err.hidden = false; return; }
       if (!input.birth && !input.adopt) { err.textContent = '생년월일이나 입양일 중 하나는 필요해요.'; err.hidden = false; return; }
       err.hidden = true;
+      state.input = input;
       var M = MEONG.build(input);
       if (M.err) { err.textContent = M.err; err.hidden = false; return; }
       render(M);
     });
-    $('#dl1').addEventListener('click', function () { saveCard('stats', '멍명록_견생스탯_' + (state.result ? state.result.dog.name : 'card') + '.png'); });
+    $('#dl1').addEventListener('click', function () { saveCard('stats', (NYANG.isCat() ? '냥명록_묘생스탯_' : '멍명록_견생스탯_') + (state.result ? state.result.dog.name : 'card') + '.png'); });
     $('#shareBtn').addEventListener('click', shareCard);
 
     /* 강아지 사진 — 카드 원 안에 넣는다(선택). 없으면 수호 엠블럼. */
@@ -557,13 +660,26 @@
               cta: '다견·가족 합본 12,000원으로 받기',
               fine: '상품 페이지에서 정보 5칸을 적으면 ‘구성’이 열려요. ‘다견·가족 합본(26~30장)’을 고르면 두 번째 아이 정보는 주문 후 톡톡으로 받아요.' }
     };
+    var CAT_PLANS = {
+      '12': { head: '얼리버드 5,000원', cap: '1묘 · PDF 12장 기준',
+              cta: '내 아이 12장 5,000원으로 받기',
+              fine: '상품 페이지에서 아이 정보 5칸을 적으면 ‘구성’이 열려요. ‘1묘 기본(12장)’을 고르면 A5 PDF로 보내드려요.' },
+      '20': { head: '얼리버드 9,000원', cap: '1묘+집사 · A5 20장 기준',
+              cta: '집사 궁합 합본 20장 9,000원으로 받기',
+              fine: '상품 페이지에서 정보 5칸을 적으면 ‘구성’이 열려요. ‘집사 궁합 합본(20장)’을 고르면 집사 정보는 주문 후 톡톡으로 받아요.' },
+      '30': { head: '얼리버드 12,000원', cap: '1묘+가족 한 명 · A5 26~30장 기준',
+              cta: '다묘·가족 합본 12,000원으로 받기',
+              fine: '상품 페이지에서 정보 5칸을 적으면 ‘구성’이 열려요. ‘다묘·가족 합본(26~30장)’을 고르면 두 번째 아이 정보는 주문 후 톡톡으로 받아요.' }
+    };
+    function plansFor() { return NYANG.isCat() ? CAT_PLANS : PLANS; }
     var pkBtns = $$('.pk[data-plan]');
     var packsHead = $('#packsHead'), packsCap = $('#packsCap');
     var buyLabel = $('#buyLabel'), fineNote = $('#fineNote'), buyTop = $('#buyTop');
 
     function pickPlan(p) {
-      var d = PLANS[p];
+      var d = plansFor()[p];
       if (!d) return;
+      state.plan = p;
       pkBtns.forEach(function (b) {
         var on = b.getAttribute('data-plan') === p;
         b.classList.toggle('on', on);
@@ -576,6 +692,7 @@
       if (fineNote) fineNote.textContent = d.fine;
       if (buyTop) buyTop.setAttribute('data-plan', p);
     }
+    pickPlanFn = pickPlan;
 
     pkBtns.forEach(function (b, i) {
       /* 카드 클릭은 선택만 한다 — 스마트스토어는 아래 노란 버튼을 눌렀을 때만 이동 */
@@ -596,7 +713,7 @@
     $$('[data-plan]').forEach(function (b) {
       if (b.classList.contains('pk')) return;   /* 구성 카드는 선택용 */
       b.addEventListener('click', function () {
-        var url = BUY[b.getAttribute('data-plan')] || BUY.home;
+        var url = buyUrl(b.getAttribute('data-plan'));
         if (BUY.openNew) window.open(url, '_blank', 'noopener');
         else location.href = url;
         toast('스마트스토어로 이동했어요');
@@ -606,6 +723,7 @@
 
   function boot() {
     initHours(); bindSeg('#dogCal'); bindSeg('#ownerCal'); bindGender(); bind();
+    applyCopy(); bindPetSwitch();
     // 데모 채우기 (주소에 ?demo=1)
     if (/[?&]demo=1/.test(location.search)) {
       $('#dogName').value = '콩이';
