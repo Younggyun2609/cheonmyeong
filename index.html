@@ -835,6 +835,64 @@ function seunInteract(p, st, sb) {
   if ((st === 3 && ns.indexOf(8) >= 0) || (st === 8 && ns.indexOf(3) >= 0)) out.push('丁壬 합');
   return out;
 }
+/* ========== 원국 ↔ 세운·일진 관계 (2027 정미년·길일 공용) ==========
+   같은 지지는 복음, 두 글자는 육합·삼합·충·형·해·파로 본다.
+   자리(년·월·일·시)마다 무게를 달리 두어 같은 일간이라도 원국에 따라 점수가 갈린다. */
+const POSW = { year: 1.0, month: 1.15, day: 1.3, hour: 0.9 };
+const POS_KO = { year: '년지', month: '월지', day: '일지', hour: '시지' };
+const POS_S_KO = { year: '년간', month: '월간', day: '일간', hour: '시간' };
+function natalList(p) {
+  const out = [
+    { k: 'year', s: p.year[0], b: p.year[1] },
+    { k: 'month', s: p.month[0], b: p.month[1] },
+    { k: 'day', s: p.day[0], b: p.day[1] }
+  ];
+  if (p.hour) out.push({ k: 'hour', s: p.hour[0], b: p.hour[1] });
+  return out;
+}
+function pairTxt(a, b, t) {
+  if (a === b) return BRANCH_A[a] + BRANCH_A[b] + (t ? ' ' + t : '');
+  return BRANCH_A[Math.min(a, b)] + BRANCH_A[Math.max(a, b)] + (t ? ' ' + t : '');
+}
+function relOf(a, b) {
+  if (a === b) return { t: '복음', s: -0.9 };
+  if (hasPair(YUKHAP, a, b)) return { t: '육합', s: 1 };
+  if (hasPair(CHUNG, a, b)) return { t: '충', s: -1 };
+  if (hasPair(HYEONG_SETS, a, b)) return { t: '형', s: -0.7 };
+  if (hasPair(HAE, a, b)) return { t: '해', s: -0.45 };
+  if (hasPair(PA, a, b)) return { t: '파', s: -0.35 };
+  for (let i = 0; i < 4; i++) if (SAMHAP[i].indexOf(a) >= 0 && SAMHAP[i].indexOf(b) >= 0) return { t: '반합', s: 0.85 };
+  return { t: '무', s: 0 };
+}
+/* 세운(丁未)과 원국 4지지·4천간 — 점수와 근거 문구를 함께 돌려준다 */
+function seunRel(p, st, sb) {
+  const list = [], chung = [], hap = [];
+  let pts = 0;
+  natalList(p).forEach(function (x) {
+    const r = relOf(x.b, sb), w = POSW[x.k] || 1;
+    if (r.t === '무') return;
+    const v = r.s * w * (r.t === '육합' || r.t === '반합' ? 3.8 : 4.4);
+    pts += v;
+    const txt = pairTxt(x.b, sb, r.t);
+    list.push({ pos: x.k, t: r.t, txt: txt, s: r.s, pts: v });
+    if (r.t === '충') chung.push({ pos: x.k, txt: txt });
+    if (r.t === '육합' || r.t === '반합') hap.push({ pos: x.k, txt: txt });
+  });
+  natalList(p).forEach(function (x) {
+    const w = POSW[x.k] || 1;
+    if (x.s === st) return;                     /* 같은 천간(비견)은 십신·신강도에서 따로 본다 */
+    if (hasPair(TIANHE, x.s, st)) {
+      const v = 0.9 * w * 3.4;
+      pts += v;
+      list.push({ pos: x.k, t: '천간합', txt: STEM_A[x.s] + STEM_A[st] + ' 합', s: 0.9, pts: v });
+    } else if (hasPair(TGCHUNG, x.s, st)) {
+      const v = -0.9 * w * 3.4;
+      pts += v;
+      list.push({ pos: x.k, t: '천간충', txt: STEM_A[x.s] + STEM_A[st] + ' 충', s: -0.9, pts: v });
+    }
+  });
+  return { list: list, pts: Math.max(-11, Math.min(8, pts)), chung: chung, hap: hap };
+}
 </script>
 <script>/* ================= 천명록 해설 문장 라이브러리 ================= */
 /* 일간 10종 */
