@@ -1,7 +1,9 @@
 /* ================= 멍명록(犬命錄) — 강아지 삼주 + 인연일 엔진 ================= */
 /* engine.js 의 만세력 계산(calcPillars·십신·관계)을 그대로 쓰고,
    강아지용 모델(스탯·칭호·2027 산책 길일·케미)을 얹는다.
-   ※ 견종은 계산에 넣지 않는다 — 문장 톤만 바꾼다. */
+   ※ 견종·성별은 계산에 넣지 않는다 — 표기(메타)와 문장 톤만 바꾼다.
+     성별은 사주(삼주·인연일)·스탯·대운·길일 어디에도 더하거나 빼지 않는다.
+     중성화 여부와도 무관하다 — 남아/여아는 이름표와 호칭에만 쓰인다. */
 
 var MEONG = (function () {
   var ANIMAL_KO = ['쥐수호', '소수호', '호랑이수호', '토끼수호', '용수호', '뱀수호', '말수호', '양수호', '원숭이수호', '닭수호', '개수호', '돼지수호'];
@@ -367,10 +369,22 @@ var MEONG = (function () {
   }
   var PALETTE_TIP = ['ㄱ·ㅋ 소리로 시작하는 이름이 이 기운을 살려요.', 'ㄴ·ㄷ·ㄹ·ㅌ 소리로 시작하는 이름이 이 기운을 살려요.', 'ㅇ·ㅎ 소리로 시작하는 이름이 이 기운을 살려요.', 'ㅅ·ㅈ·ㅊ 소리로 시작하는 이름이 이 기운을 살려요.', 'ㅁ·ㅂ·ㅍ 소리로 시작하는 이름이 이 기운을 살려요.']
 
+  /* ---- 성별 — 표기와 문장 톤에만 쓴다 ----
+     '남아'/'여아' 두 값만 남기고, '남'·'여'·'수컷'·'암컷' 으로 들어와도 같은 값으로 받는다.
+     비어 있으면 ''(선택 안 함) — 표지·머리글에서 성별 칸 자체를 만들지 않는다. */
+  var GENDER = { '남아': '남아', '여아': '여아', '남': '남아', '여': '여아',
+                 '수컷': '남아', '암컷': '여아', 'male': '남아', 'female': '여아' };
+  function normGender(v) {
+    var s = String(v == null ? '' : v).trim();
+    return GENDER[s] || GENDER[s.toLowerCase()] || '';
+  }
+
   /* ---- 전체 모델 ---- */
   function build(input) {
     input = input || {};
     var dogName = (input.name || '').trim() || '이름 없는 강아지';
+    var dogBreed = (input.breed || '').trim();
+    var dogGender = normGender(input.gender);
     var birthRaw = parseYmd(input.birth);
     var adoptRaw = parseYmd(input.adopt);
     var useAdopt = !!input.useAdopt;   /* 생일 모름 → 입양일을 생일 자리에 */
@@ -433,7 +447,9 @@ var MEONG = (function () {
 
     var model = {
       dog: {
-        name: dogName, breed: (input.breed || '').trim(), gender: input.gender || '',
+        name: dogName, breed: dogBreed, gender: dogGender,
+        /* 표지·프로필에 그대로 찍는 한 줄 — '말티즈 · 여아' / 견종만 있으면 '말티즈' / 성별만 있으면 '여아' */
+        meta: [dogBreed, dogGender].filter(Boolean).join(' · '),
         birthSolar: effective, birthInput: birthRaw, cal: input.cal || 's', leap: !!input.leap,
         useAdopt: useAdopt, adoptSolar: adoptSolar, adoptDay: adoptDay, adoptSame: adoptSame
       },
@@ -689,7 +705,7 @@ var MEONG = (function () {
     build: build, statsOf: statsOf, gauge: gauge, analyzeThree: analyzeThree,
     guardianOf: guardianOf, nameElement: nameElement, yearOf: yearOf, monthsOf: monthsOf,
     walkDays: walkDays, coupleWalks: coupleWalks, compatOf: compatOf, bossOf: bossOf, bossSub: bossSub,
-    nameTone: nameTone, monthMeta: monthMeta, josa: josa, jpart: jpart, jongOf: jongOf,
+    nameTone: nameTone, monthMeta: monthMeta, josa: josa, jpart: jpart, jongOf: jongOf, normGender: normGender,
     chemiTier: chemiTier, chemiTone: chemiTone, fillGift: fillGift, manualRows: manualRows, NAME_BASIS: NAME_BASIS, NAME_BASIS_SHORT: NAME_BASIS_SHORT,
     EL: EL, EL_HAN: EL_HAN, ANIMAL: ANIMAL,
     GANJI: GANJI, GANJI_KO: GANJI_KO, STEM_HAN: STEM_HAN, BRANCH_HAN: BRANCH_HAN,

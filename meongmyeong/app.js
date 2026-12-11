@@ -20,7 +20,7 @@
     add: 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     openNew: true
   };
-  var state = { cal: 's', ownerCal: 's', result: null, cards: {}, photo: '' };
+  var state = { cal: 's', ownerCal: 's', gender: '', result: null, cards: {}, photo: '' };
   var ART = 'art/zi_%s.webp';
   /* 개(戌)는 특정 견종 그림 대신 견종이 드러나지 않는 금박 엠블럼을 쓴다 */
   function artUrl(b) { return b === 10 ? 'art/emblem_dog.webp' : ART.replace('%s', (b < 10 ? '0' : '') + b); }
@@ -47,6 +47,23 @@
     });
   }
 
+  /* 성별 — 선택 사항. 한 번 누르면 선택, 선택된 걸 한 번 더 누르면 '선택 안 함'으로 돌아간다. */
+  function bindGender() {
+    var box = $('#dogGender');
+    if (!box) return;
+    var btns = $$('button', box);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.gender = state.gender === b.dataset.g ? '' : b.dataset.g;
+        btns.forEach(function (x) {
+          var on = x.dataset.g === state.gender;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
   function toast(msg) {
     var t = $('#toast');
     t.textContent = msg; t.hidden = false;
@@ -64,6 +81,7 @@
       cal: state.cal,
       useAdopt: noBirth,
       breed: $('#breed').value.trim(),
+      gender: state.gender,
       adopt: $('#adopt').value,
       /* 보호자 실명은 받지 않는다 — 애칭(호칭)을 이름 자리에 넣고, 비어 있으면 엔진이 '보호자'로 받는다 */
       owner: (ownerNick || ownerBirth) ? {
@@ -80,7 +98,7 @@
     $('#emblemImg').src = artUrl(G.art);
     $('#emblemImg').alt = G.n;
     $('#rName').textContent = M.dog.name;
-    $('#rArche').textContent = G.r + (M.dog.breed ? ' · ' + M.dog.breed : '');
+    $('#rArche').textContent = G.r + (M.dog.meta ? ' · ' + M.dog.meta : '');
     $('#rKicker').textContent = '수호 캐릭터 · ' + G.n;
     $('#rTags').innerHTML = G.g.map(function (t) { return '<span>#' + t + '</span>'; }).join('');
     $('#rLine').textContent = G.l;
@@ -293,7 +311,7 @@
 
       ctx.fillStyle = 'rgba(243,235,220,.82)';
       ctx.font = '500 22px ' + FONT_SANS;
-      var cap = M.dog.breed ? M.dog.breed + ' · ' + M.guardian.r : '수호 · ' + M.guardian.n;
+      var cap = M.dog.meta ? M.dog.meta + ' · ' + M.guardian.r : '수호 · ' + M.guardian.n;
       ctx.fillText(cap, W / 2, 694);
       ctx.fillStyle = 'rgba(243,235,220,.5)';
       ctx.font = '400 19px ' + FONT_SANS;
@@ -587,12 +605,18 @@
   }
 
   function boot() {
-    initHours(); bindSeg('#dogCal'); bindSeg('#ownerCal'); bind();
+    initHours(); bindSeg('#dogCal'); bindSeg('#ownerCal'); bindGender(); bind();
     // 데모 채우기 (주소에 ?demo=1)
     if (/[?&]demo=1/.test(location.search)) {
       $('#dogName').value = '콩이';
       $('#dogBirth').value = '2021-04-12';
       $('#breed').value = '말티즈';
+      state.gender = '여아';
+      $$('#dogGender button').forEach(function (b) {
+        var on = b.dataset.g === state.gender;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       $('#adopt').value = '2021-06-05';
       if ($('#ownerNick')) $('#ownerNick').value = '서연';
       $('#ownerBirth').value = '1992-08-22';
