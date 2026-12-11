@@ -54,39 +54,6 @@
       </div>
     </section>
 
-    <!-- ---------- 가격 (첫 화면) ----------
-         천명록(.cta · .packs · .pk · .buy)과 같은 결의 큼직한 가격표.
-         첫 화면에서 바로 보이도록 히어로 바로 아래에 둔다. -->
-    <section class="price-hero" id="priceHero" aria-label="멍명록 리포트 가격">
-      <span class="ph-tag">犬 命 錄 리포트</span>
-      <h2>무료 맛보기 다음은,<br><span class="gold">12장 리포트</span>로 이어져요</h2>
-      <p class="ph-desc">삼주 원국부터 2027 산책 캘린더까지 A5 PDF <b>12장</b>. 보호자 생년월일을 넣으면 <b>보호자 궁합 합본 20장</b>으로 넓어져요.</p>
-      <div class="eb"><span class="eb-b">~12/31 얼리버드 50%</span><span class="eb-t">12/31 23:59까지 · 이후 정가로 돌아갑니다</span></div>
-      <div class="packs" id="packs" aria-label="리포트 구성">
-        <div class="packs-h"><b>얼리버드 5,000원</b><i>1견 · PDF 12장 기준</i></div>
-        <div class="pk-list">
-          <button type="button" class="pk on" data-plan="12">
-            <span class="pk-h"><span class="pk-n">1견 기본 <em>12장</em></span><span class="pk-old">10,000원</span><span class="pk-p">5,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
-            <span class="pk-c"><b>우리 아이 리포트 12장 + 공유 카드</b><br>원국 · 기질 · 인연일 · 2027 총운 · 산책 캘린더 · 편지</span>
-          </button>
-          <button type="button" class="pk" data-plan="20">
-            <span class="pk-h"><span class="pk-n">보호자 궁합 합본 <em>20장 추천</em></span><span class="pk-old">14,000원</span><span class="pk-p">9,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
-            <span class="pk-c"><b>A5 20장 · 가장 많이 골라 주신 구성</b><br>+ 보호자 원국 · 오행 궁합 · 이 집의 실세 · 함께하는 달력</span>
-          </button>
-          <button type="button" class="pk" data-plan="add">
-            <span class="pk-h"><span class="pk-n">다견·가족 추가 <em>옵션</em></span><span class="pk-p">+3,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
-            <span class="pk-c"><b>12장이면 4장, 20장이면 6장이 늘어나요</b><br>같은 집 아이를 한 리포트에 나란히</span>
-          </button>
-        </div>
-        <p class="pk-note">세 구성 모두 스마트스토어 상품 <b>13942288672</b> 안 ‘구성’ 옵션에서 고르면 돼요.<br>12/31 23:59가 지나면 정가 10,000 · 14,000원(+추가 3,000원)으로 돌아갑니다.</p>
-      </div>
-      <button class="buy" id="buyTop" data-plan="12">
-        <span>스마트스토어에서 바로 받기</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-      </button>
-      <p class="fine">상품 페이지에서 12장·20장 구성을 고르고 주문하시면 모바일에 맞춘 A5 PDF로 보내드려요.</p>
-    </section>
-
     <!-- ---------- 입력 ---------- -->
     <section class="card form-card" id="formSection">
       <h2 class="sec-title">우리 아이 정보</h2>
@@ -276,14 +243,52 @@
           <p>보호자 궁합 합본 20장 + 공유 카드 3장</p>
           <button class="btn-primary full" data-plan="20">보호자 궁합 합본 20장 받기</button>
         </div>
-        <div class="price-add">가족·반려견 추가 <b>+3,000원</b> <span>· 12장이면 4장, 20장이면 6장이 늘어나요</span></div>
-        <p class="tiny center" id="buyNote">버튼을 누르면 스마트스토어 상품으로 이동해요. 상품 안 ‘구성’에서 12장·20장을 고르면 돼요.</p>
+        <div class="price-card">
+          <div class="pc-head"><b>다견·가족 합본 · 26~30장</b></div>
+          <div class="pc-price"><s>17,000원</s> <b>12,000원</b></div>
+          <p>20장 합본 + 강아지·가족 한 명 6장 + 공유 카드 3장</p>
+          <button class="btn-ghost full" data-plan="30">다견·가족 합본 26~30장 12,000원으로 받기</button>
+        </div>
+        <p class="tiny center" id="buyNote">버튼을 누르면 스마트스토어 상품으로 이동해요. 상품 안 ‘구성’에서 12장·20장·26~30장을 고르면 돼요.</p>
       </div>
 
       <div class="notice">
         <p>재미·교감용 콘텐츠이며 건강 관련 이상 증상은 반드시 수의사와 상담하세요.</p>
         <p>이 리포트는 전통 명리(사주) 규칙을 계산해 만든 참고용 콘텐츠입니다. 건강이나 앞날을 단정하지 않습니다.</p>
       </div>
+    </section>
+
+    <!-- ---------- 가격 (무료 체험 다음) ----------
+         천명록(.cta · .packs · .pk · .buy)과 같은 결의 큼직한 가격표.
+         무료 맛보기(입력·결과)가 먼저 오고, 가격표는 그 아래에 둔다(2026-12-11). -->
+    <section class="price-hero" id="priceHero" aria-label="멍명록 리포트 가격">
+      <span class="ph-tag">犬 命 錄 리포트</span>
+      <h2>무료 맛보기 다음은,<br><span class="gold">12장 리포트</span>로 이어져요</h2>
+      <p class="ph-desc">삼주 원국부터 2027 산책 캘린더까지 A5 PDF <b>12장</b>. 보호자 생년월일을 넣으면 <b>궁합 합본 20장</b>, 한 명 더 넣으면 <b>26~30장</b>으로 넓어져요.</p>
+      <div class="eb"><span class="eb-b">~12/31 얼리버드 50%</span><span class="eb-t">12/31 23:59까지 · 이후 정가로 돌아갑니다</span></div>
+      <div class="packs" id="packs" aria-label="리포트 구성">
+        <div class="packs-h"><b>얼리버드 5,000원</b><i>1견 · PDF 12장 기준</i></div>
+        <div class="pk-list">
+          <button type="button" class="pk on" data-plan="12">
+            <span class="pk-h"><span class="pk-n">1견 기본 <em>12장</em></span><span class="pk-old">10,000원</span><span class="pk-p">5,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+            <span class="pk-c"><b>우리 아이 리포트 12장 + 공유 카드</b><br>원국 · 기질 · 인연일 · 2027 총운 · 산책 캘린더 · 편지</span>
+          </button>
+          <button type="button" class="pk" data-plan="20">
+            <span class="pk-h"><span class="pk-n">보호자 궁합 합본 <em>20장 추천</em></span><span class="pk-old">14,000원</span><span class="pk-p">9,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+            <span class="pk-c"><b>A5 20장 · 가장 많이 골라 주신 구성</b><br>+ 보호자 원국 · 오행 궁합 · 이 집의 실세 · 함께하는 달력</span>
+          </button>
+          <button type="button" class="pk" data-plan="30">
+            <span class="pk-h"><span class="pk-n">다견·가족 합본 <em>26~30장</em></span><span class="pk-old">17,000원</span><span class="pk-p">12,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
+            <span class="pk-c"><b>A5 26~30장 · 20장 합본 + 한 명 더 6장</b><br>같은 집 아이를 한 리포트에 나란히, 맨 앞 비교 1장</span>
+          </button>
+        </div>
+        <p class="pk-note">세 구성 모두 스마트스토어 상품 <b>13942288672</b> 안 ‘구성’ 옵션에서 고르면 돼요.<br>12/31 23:59가 지나면 정가 10,000 · 14,000 · 17,000원으로 돌아갑니다.</p>
+      </div>
+      <button class="buy" id="buyTop" data-plan="12">
+        <span>스마트스토어에서 바로 받기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="fine">상품 페이지에서 12장·20장·26~30장 구성을 고르고 주문하시면 모바일에 맞춘 A5 PDF로 보내드려요.</p>
     </section>
 
     <!-- ---------- 안내 ---------- -->

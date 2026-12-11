@@ -267,6 +267,8 @@ input:focus,select:focus{outline:none;border-color:rgba(230,199,125,.55)}
 /* ---------- 가격 (첫 화면) ----------
    천명록(.cta · .packs · .pk · .buy)과 같은 결의 큼직한 가격표.
    하단 고정 바(.pricebar)를 없애고, 히어로 바로 아래에서 바로 보이게 둔다. */
+/* 가격표는 무료 맛보기(입력·결과) 아래에 둔다. 결과 화면에는 자체 #pricing이 있어 중복을 피한다 */
+#result:not([hidden])~#priceHero{display:none}
 .price-hero{margin-top:14px;text-align:center;position:relative;
   border:1px solid rgba(230,199,125,.3);border-radius:22px;padding:20px 16px 18px;
   background:radial-gradient(120% 90% at 50% -20%,rgba(230,199,125,.16),transparent 62%),

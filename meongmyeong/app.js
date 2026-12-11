@@ -16,6 +16,7 @@
     home: 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     '12': 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     '20': 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
+    '30': 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     add: 'https://smartstore.naver.com/cheonmyeongrok/products/13942288672',
     openNew: true
   };
