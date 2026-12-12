@@ -29,11 +29,12 @@
 <body>
 <div class="app">
 
-  <!-- ---------- 강아지 · 고양이 토글 ---------- -->
-  <div class="pet-switch" id="petSwitch" role="group" aria-label="강아지 · 고양이 선택">
-    <button type="button" class="ps on" data-pet="dog" aria-pressed="true"><span class="pi" aria-hidden="true">🐶</span>강아지</button>
-    <button type="button" class="ps" data-pet="cat" aria-pressed="false"><span class="pi" aria-hidden="true">🐱</span>고양이</button>
-  </div>
+  <!-- ---------- 천명록(사람) · 멍명록(강아지) · 냥명록(고양이) 3종 스위처 ---------- -->
+  <nav class="pet-switch" id="petSwitch" role="group" aria-label="천명록 · 멍명록 · 냥명록 사주 선택">
+    <a class="ps" href="../" aria-label="천명록 · 사람 사주로 이동"><span class="pi" aria-hidden="true">✨</span><span class="pt">사람 사주</span><em>천명록</em></a>
+    <button type="button" class="ps on" data-pet="dog" aria-pressed="true"><span class="pi" aria-hidden="true">🐶</span><span class="pt">강아지</span><em>멍명록</em></button>
+    <button type="button" class="ps" data-pet="cat" aria-pressed="false"><span class="pi" aria-hidden="true">🐱</span><span class="pt">고양이</span><em>냥명록</em></button>
+  </nav>
 
   <header class="topbar">
     <div class="brand">

@@ -399,6 +399,27 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
 .mcross-tx i{display:block;font-style:normal;font-size:10.5px;color:var(--mu);margin-top:3px}
 .mcross-tx i em{font-style:normal;color:var(--gold2)}
 .mcross-ar{flex:none;color:var(--gold);font-size:17px}
+
+/* 3종 스위처 — 천명록(사람) · 멍명록(강아지) · 냥명록(고양이). 멍명록·냥명록 상단 #petSwitch 와 같은 톤 */
+.psw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 12px;padding:4px;
+  border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
+.psw a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;
+  padding:8px 2px 7px;border-radius:11px;text-decoration:none;color:var(--tx2);
+  font-size:12.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
+  transition:background .18s ease,color .18s ease}
+.psw a .pi{font-size:14px;line-height:1;filter:grayscale(.35) opacity(.75);transition:filter .18s ease}
+.psw a .pt{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psw a em{font-style:normal;font-family:var(--serif);font-size:8px;letter-spacing:.12em;color:var(--mu);font-weight:400}
+.psw a.on{color:#241B08;background:linear-gradient(100deg,#F0D89C,#E6C77D 42%,#C9A65C);
+  box-shadow:0 8px 18px -12px rgba(230,199,125,.85)}
+.psw a.on .pi{filter:none}
+.psw a.on em{color:rgba(36,27,8,.6)}
+.psw a:active{transform:translateY(1px)}
+@media (max-width:359px){
+  .psw a{font-size:11.5px;padding:7px 1px 6px}
+  .psw a .pi{font-size:13px}
+  .psw a em{font-size:7.5px;letter-spacing:.08em}
+}
 @media (min-width:420px){
   .intro h1{font-size:30px}
   .r-name{font-size:23px}
@@ -407,6 +428,13 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
 </head>
 <body>
 <div class="wrap">
+
+  <!-- ---------- 천명록 · 멍명록 · 냥명록 3종 스위처 ---------- -->
+  <nav class="psw" id="productSwitch" role="group" aria-label="천명록 · 멍명록 · 냥명록 사주 선택">
+    <a class="on" href="./" aria-current="page" aria-label="천명록 · 사람 사주"><span class="pi" aria-hidden="true">✨</span><span class="pt">사람 사주</span><em>천명록</em></a>
+    <a href="./meongmyeong/" aria-label="멍명록 · 강아지 사주"><span class="pi" aria-hidden="true">🐶</span><span class="pt">강아지</span><em>멍명록</em></a>
+    <a href="./nyangmyeong/" aria-label="냥명록 · 고양이 사주"><span class="pi" aria-hidden="true">🐱</span><span class="pt">고양이</span><em>냥명록</em></a>
+  </nav>
 
   <header class="hd">
     <span class="seal">天</span>

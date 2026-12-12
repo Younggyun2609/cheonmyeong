@@ -45,7 +45,7 @@
 - 정가는 스마트스토어·크몽·재능넷 등록가(`10,000 / 14,000 / 17,000`)와 같다. 크몽은 사주 카테고리 최소 1만원 규정 때문에 정가로만 등록한다.
 - 표기: 두 페이지 모두 가격표 위에 `.eb` 배지(`~12/31 얼리버드 50%` + `12/31 23:59까지 · 이후 정가로 돌아갑니다`)를 두고, 각 카드에 `.pk-old`(취소선 정가) + `.pk-p`(할인가)를 함께 보여 준다. 멍명록 결과 화면 `#pricing` 은 `.pc-price` 안 `<s>` 취소선을 쓴다.
 - 기간이 끝나면 `.eb` 배지·`.pk-old`·`<s>` 를 지우고 `TIERS` 문구(천명록 `#packsHead`/`#packsCap`)를 정가로 되돌린다.
-- 멍명록 `app.js` 의 `ACCOUNT` 를 `@cheonmyeong.2027` 로 통일한 최신본을 배포 폴더에 동기화했다(이전 배포본은 `@meongmyeong.2027`).
+- 멍명록 `app.js` 의 `ACCOUNT` 를 `@cheonmyeong.studio` 로 통일한 최신본을 배포 폴더에 동기화했다(이전 배포본은 `@meongmyeong.2027`).
 
 ### 2026-12-11 추가: 가격표 위치·구성 변경 (멍명록)
 
@@ -67,3 +67,13 @@
 - **공유 미리보기**: `meongmyeong/og-preview.jpg`(강아지 먼저) · `nyangmyeong/og-preview.jpg`(고양이 먼저) · 루트 `og-preview.jpg`(천명록 메인용)를 `work/meongmyeong/build/og_pair.py` 가 두 아이가 함께 든 금박 카드로 굽는다. 천명록 `index.html` 에도 `og:image`·`twitter:image` 를 새로 넣었다.
 - **천명록 메인 배너**: `.mcross` 문구를 `우리 강아지·고양이 사주도 보기` / `멍명록 · 냥명록 무료 맛보기` 로 바꿨다(엔진은 손대지 않음).
 - 원본은 여전히 `work/meongmyeong/web/` 이다 — 이 배포본과 같은 내용으로 맞춰 두었다.
+
+## 3종 스위처(천명록 · 멍명록 · 냥명록) + 인스타 계정명 교체 — 2026-12-12
+
+- **세 페이지 모두 맨 위에 같은 3칸 스위처**를 둔다. 왼쪽부터 `✨ 사람 사주 / 천명록` · `🐶 강아지 / 멍명록` · `🐱 고양이 / 냥명록`, 두 번째 줄 이탤릭 자리에 작은 상품명을 넣는다.
+  - 천명록 `index.html`: `.psw`(`#productSwitch`). 세 칸 모두 `<a>` 이고 현재 페이지 칸만 `.on` + `aria-current="page"`.
+    - `./` · `./meongmyeong/` · `./nyangmyeong/`
+  - 멍명록 `meongmyeong/index.html`: 기존 `#petSwitch` 를 3칸으로 넓혔다. 사람 사주는 `<a href="../">`, 강아지·고양이는 예전처럼 `<button data-pet>` 이라 **페이지 이동 없이 그 자리에서 모드가 바뀐다**(`app.js bindPetSwitch`·`syncSwitch` 는 `#petSwitch button` 만 잡으므로 링크가 섞여도 그대로 동작한다).
+  - 냥명록 `nyangmyeong/index.html` 은 `build/nyangmyeong-gen.py` 로 다시 뽑으므로 따로 고치지 않는다. `<base href="../meongmyeong/">` 때문에 `../` 가 `/cheonmyeong/` 로, `./` 가 `/cheonmyeong/meongmyeong/` 로 풀려 세 페이지 링크가 모두 맞는다.
+- **모바일 한 줄 보장**: `grid-template-columns:repeat(3,1fr)`, 라벨은 `사람 사주`/`강아지`/`고양이`(한 줄, 넘치면 말줄임), 상품명은 `em` 8px. 320·390px 에서 `scrollWidth == innerWidth`, 칸 높이 61~66px, 줄바꿈·겹침 없음(2026-12-12 확인).
+- **인스타 계정명**: 옛 핸들(`cheonmyeong.2027`) → **`@cheonmyeong.studio`**. 멍명록·냥명록 결과 카드에 찍히는 핸들은 `meongmyeong/app.js` 의 `ACCOUNT` 한 줄(또는 `window.__MM_ACCOUNT`)이다. 원본 `work/meongmyeong/web/app.js` 도 같이 바꿨다.
