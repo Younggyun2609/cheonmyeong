@@ -45,6 +45,7 @@
   --gold:#E6C77D;--gold2:#C9A65C;--gold3:#8E7434;
   --tx:#F3EBDC;--tx2:rgba(243,235,220,.74);--mu:rgba(243,235,220,.48);
   --serif:"Hahmlet","AppleMyungjo","Nanum Myeongjo","Noto Serif KR",serif;
+  --shareline:rgba(230,199,125,.20);
   --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -424,6 +425,21 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
   .intro h1{font-size:30px}
   .r-name{font-size:23px}
 }
+
+/* ── 결과 공유 ───────────────────────────────────────────── */
+.shareRow{display:flex;gap:8px;margin:16px 0 0}
+.shareRow button{flex:1;padding:13px 8px;border:1px solid var(--line);border-radius:10px;
+  font-family:var(--serif);font-size:13.5px;letter-spacing:.04em;color:var(--gold);
+  background:rgba(230,199,125,.06);transition:background .15s}
+.shareRow button:active{background:rgba(230,199,125,.16)}
+.shareRow button[disabled]{opacity:.45}
+.shareNote{font-size:11.5px;color:var(--mu);text-align:center;margin-top:9px;line-height:1.65}
+.fromShare{display:none;margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:12px;background:rgba(230,199,125,.05);font-size:13.5px;line-height:1.7;color:var(--tx2)}
+.fromShare.on{display:block}
+.fromShare b{color:var(--gold);font-family:var(--serif);font-weight:600}
+.fromShare button{display:block;margin-top:10px;color:var(--gold);font-size:13.5px;
+  font-family:var(--serif);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -487,6 +503,10 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
   </form>
 
   <section class="result" id="result" hidden aria-live="polite">
+    <div class="fromShare" id="fromShare">
+      <b>공유받은 결과예요.</b> 아래는 이 결과를 보낸 분의 수호 캐릭터입니다.
+      <button type="button" id="goMine">내 수호 캐릭터도 무료로 보기 →</button>
+    </div>
     <div class="rcard">
       <p class="r-kick" id="rKick">丁卯日主 · 음화</p>
       <div class="emb" id="rEmb" aria-hidden="true"></div>
@@ -501,6 +521,11 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
         <div class="hf"><span>강약</span><b id="hfCls">—</b></div>
         <div class="hf"><span>用神</span><b id="hfYong">—</b></div>
       </div>
+      <div class="shareRow">
+        <button type="button" id="shSave">결과 이미지 저장</button>
+        <button type="button" id="shLink">링크 복사</button>
+      </div>
+      <p class="shareNote" id="shNote">저장한 이미지를 인스타 스토리나 카톡에 올려 보세요.</p>
       <button type="button" class="again" id="again">다른 생년월일로 다시 보기</button>
     </div>
 
@@ -1698,8 +1723,10 @@ const HOURS = [
     $('#hfIlju').textContent = STEM_A[P.day[0]] + BRANCH_A[P.day[1]];
     $('#hfCls').textContent = ['신약', '중화', '신강'][A.cls];
     $('#hfYong').textContent = EL_HAN[A.yong] + ' ' + EL_NAME[A.yong];
-    renderLife(lifeMetrics(P, A), P, A);
+    var L = lifeMetrics(P, A);
+    renderLife(L, P, A);
     renderPreview(P, A, ch, tg);
+    LAST = { P: P, A: A, ch: ch, idx: idx, el: el, tg: tg, L: L, name: nm };
     return true;
   }
 
@@ -1715,6 +1742,8 @@ const HOURS = [
         hour_known: form.time === '' ? 'unknown' : 'known'
       });
     }
+    try { history.replaceState(null, '', shareURL()); } catch (e) { }
+    $('#fromShare').classList.remove('on');
     var r = $('#result');
     r.querySelector('.rcard').style.animation = 'none';
     void r.offsetWidth;
@@ -1728,6 +1757,311 @@ const HOURS = [
     window.scrollTo({ top: $('#f').getBoundingClientRect().top + window.pageYOffset - 16, behavior: 'smooth' });
     $('#dY').focus();
   });
+
+  /* ================= 결과 공유 ================= */
+  var LAST = null;              /* render() 가 채우는 마지막 결과 */
+  var SHARE_READY = false;
+
+  /* --- 결과를 주소로 --- */
+  function shareURL() {
+    if (!form.date) return location.href;
+    var q = ['d=' + form.date.replace(/-/g, '')];
+    if (form.cal === 'l') { q.push('c=l'); if (form.leap) q.push('p=1'); }
+    if (form.time !== '') q.push('t=' + form.time);
+    return location.origin + location.pathname + '?' + q.join('&');
+  }
+
+  /* --- 주소로 받은 결과를 화면에 --- */
+  function applyShared() {
+    var qs, d;
+    try { qs = new URLSearchParams(location.search); } catch (e) { return; }
+    d = qs.get('d');
+    if (!d || !/^\d{8}$/.test(d)) return;
+    var y = +d.slice(0, 4), m = +d.slice(4, 6), dd = +d.slice(6, 8);
+    if (y < 1901 || y > 2034 || m < 1 || m > 12 || dd < 1 || dd > 31) return;
+
+    if (qs.get('c') === 'l') { form.cal = 'l'; setSeg('#cal', 'l'); }
+    if (qs.get('p') === '1') { form.leap = true; setSeg('#leap', '1'); }
+
+    $('#dY').value = String(y); markEmpty($('#dY'));
+    $('#dM').value = String(m); markEmpty($('#dM'));
+    buildDays();
+    $('#dD').value = String(dd); markEmpty($('#dD'));
+    if (!$('#dD').value) return;            /* 그 달에 없는 날이면 조용히 포기 */
+    syncDate();
+
+    var t = qs.get('t');
+    if (t !== null && /^\d{1,2}$/.test(t)) {
+      var ok = false;
+      Array.prototype.forEach.call($('#time').options, function (o) { if (o.value === t) ok = true; });
+      if (ok) { $('#time').value = t; form.time = t; }
+    }
+
+    if (!render()) { $('#result').hidden = true; return; }
+    $('#result').hidden = false;
+    $('#fromShare').classList.add('on');
+    $('#rLabel').textContent = '이 결과를 보낸 분의 수호 캐릭터';
+    if (window.gtagEvent) window.gtagEvent('saju_shared_open', { hour_known: form.time === '' ? 'unknown' : 'known' });
+    setTimeout(function () {
+      var y2 = $('#result').getBoundingClientRect().top + window.pageYOffset - 14;
+      window.scrollTo({ top: y2, behavior: 'auto' });
+    }, 60);
+  }
+
+  /* --- 캔버스 카드 --- */
+  function loadImg(src) {
+    return new Promise(function (res, rej) {
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { rej(new Error('img')); };
+      im.src = src;
+    });
+  }
+
+  function spaced(g, text, cx, y, track) {
+    /* 자간을 준 가운데 정렬 (canvas letterSpacing 미지원 브라우저 대비) */
+    var w = 0, i;
+    for (i = 0; i < text.length; i++) w += g.measureText(text[i]).width + track;
+    w -= track;
+    var x = cx - w / 2;
+    for (i = 0; i < text.length; i++) {
+      g.fillText(text[i], x, y);
+      x += g.measureText(text[i]).width + track;
+    }
+  }
+
+  function wrapLines(g, text, maxW) {
+    var out = [], line = '';
+    for (var i = 0; i < text.length; i++) {
+      var t = line + text[i];
+      if (g.measureText(t).width > maxW && line) { out.push(line); line = text[i]; }
+      else line = t;
+    }
+    if (line) out.push(line);
+    return out;
+  }
+
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function drawCard() {
+    var W = 1080, H = 1350, CX = W / 2;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var g = cv.getContext('2d');
+    var L = LAST.L, ch = LAST.ch, P = LAST.P;
+    var col = EL_COLORS[LAST.el];
+    var SERIF = '"Hahmlet","Nanum Myeongjo","Noto Serif KR",serif';
+    var SANS = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+    var MY = 430;   /* 메달 중심 y */
+    var MR = 176;   /* 메달 반지름 */
+
+    g.fillStyle = '#0B0D14';
+    g.fillRect(0, 0, W, H);
+
+    var halo = g.createRadialGradient(CX, MY, 10, CX, MY, 460);
+    halo.addColorStop(0, rgba(col, .20));
+    halo.addColorStop(1, rgba(col, 0));
+    g.fillStyle = halo;
+    g.fillRect(0, 0, W, H);
+
+    g.strokeStyle = 'rgba(230,199,125,.26)';
+    g.lineWidth = 2;
+    roundRect(g, 34, 34, W - 68, H - 68, 26);
+    g.stroke();
+
+    g.textAlign = 'left';
+    g.textBaseline = 'alphabetic';
+
+    g.fillStyle = '#E6C77D';
+    g.font = '600 46px ' + SERIF;
+    spaced(g, '天命錄', CX, 132, 14);
+
+    g.fillStyle = 'rgba(230,199,125,.62)';
+    g.font = '500 16px ' + SANS;
+    spaced(g, 'SAJU REPORT', CX, 170, 7);
+
+    return loadImg(ANIMAL_ART[(CHAR_ART_WORD[LAST.idx] !== undefined) ? CHAR_ART_WORD[LAST.idx] : P.day[1]])
+      .catch(function () { return null; })
+      .then(function (im) {
+        if (im) {
+          g.save();
+          g.beginPath();
+          g.arc(CX, MY, MR, 0, Math.PI * 2);
+          g.clip();
+          var s = Math.max((MR * 2) / im.width, (MR * 2) / im.height);
+          var dw = im.width * s, dh = im.height * s;
+          g.drawImage(im, CX - dw / 2, MY - dh / 2, dw, dh);
+          var tint = g.createRadialGradient(CX, MY + 10, 10, CX, MY, MR);
+          tint.addColorStop(0, rgba(col, .20));
+          tint.addColorStop(1, rgba(col, 0));
+          g.fillStyle = tint;
+          g.fillRect(CX - MR, MY - MR, MR * 2, MR * 2);
+          g.restore();
+        }
+        g.strokeStyle = '#C9A65C'; g.lineWidth = 4;
+        g.beginPath(); g.arc(CX, MY, MR, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = 'rgba(230,199,125,.40)'; g.lineWidth = 1.5;
+        g.beginPath(); g.arc(CX, MY, MR - 13, 0, Math.PI * 2); g.stroke();
+
+        /* 일주 */
+        g.fillStyle = 'rgba(230,199,125,.70)';
+        g.font = '500 23px ' + SANS;
+        spaced(g, STEM_A[P.day[0]] + BRANCH_A[P.day[1]] + '日主 · 60갑자 ' + (LAST.idx + 1) + '번째', CX, MY + MR + 68, 2);
+
+        /* 캐릭터 이름 */
+        g.fillStyle = '#E6C77D';
+        g.font = '600 46px ' + SERIF;
+        g.textAlign = 'center';
+        var lines = wrapLines(g, ch.n, W - 170);
+        var ny = MY + MR + 140;
+        lines.slice(0, 2).forEach(function (ln, i) { g.fillText(ln, CX, ny + i * 58); });
+        var after = ny + (Math.min(lines.length, 2) - 1) * 58;
+
+        /* 한 마디 + 태그 */
+        g.fillStyle = 'rgba(243,235,220,.72)';
+        g.font = '400 27px ' + SANS;
+        g.fillText(ch.r, CX, after + 52);
+
+        g.fillStyle = 'rgba(230,199,125,.66)';
+        g.font = '500 23px ' + SANS;
+        g.fillText(ch.g.map(function (t) { return '#' + t; }).join('   '), CX, after + 97);
+
+        /* 구분선 */
+        var dy = after + 140;
+        g.strokeStyle = 'rgba(230,199,125,.20)'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(150, dy); g.lineTo(W - 150, dy); g.stroke();
+
+        /* 타고난 그릇 */
+        g.textAlign = 'center';
+        g.fillStyle = 'rgba(230,199,125,.72)';
+        g.font = '500 22px ' + SANS;
+        spaced(g, '타고난 그릇', CX, dy + 48, 5);
+
+        g.fillStyle = '#E6C77D';
+        g.font = '600 76px ' + SERIF;
+        g.fillText(String(L.total), CX, dy + 130);
+
+        /* 4개 막대 (2×2) */
+        var items = [['재물', L.money], ['직장', L.work], ['연애', L.love], ['건강', L.health]];
+        var colX = [112, 580], colW = 388;
+        var rowY = [dy + 196, dy + 272];
+        items.forEach(function (it, i) {
+          var x = colX[i % 2], y = rowY[Math.floor(i / 2)];
+          g.textAlign = 'left';
+          g.fillStyle = 'rgba(243,235,220,.70)';
+          g.font = '500 24px ' + SANS;
+          g.fillText(it[0], x, y);
+          g.textAlign = 'right';
+          g.fillStyle = '#E6C77D';
+          g.font = '600 25px ' + SANS;
+          g.fillText(String(it[1]), x + colW, y);
+          g.fillStyle = 'rgba(255,255,255,.10)';
+          roundRect(g, x, y + 14, colW, 9, 4.5); g.fill();
+          var grad = g.createLinearGradient(x, 0, x + colW, 0);
+          grad.addColorStop(0, '#A98A42'); grad.addColorStop(1, '#E6C77D');
+          g.fillStyle = grad;
+          roundRect(g, x, y + 14, Math.max(14, colW * it[1] / 100), 9, 4.5); g.fill();
+        });
+
+        /* 바닥 */
+        g.textAlign = 'center';
+        g.fillStyle = 'rgba(230,199,125,.80)';
+        g.font = '500 25px ' + SANS;
+        g.fillText('내 수호 캐릭터 무료로 보기', CX, H - 108);
+        g.fillStyle = 'rgba(243,235,220,.42)';
+        g.font = '400 21px ' + SANS;
+        g.fillText(location.host + location.pathname.replace(/\/$/, ''), CX, H - 66);
+
+        return new Promise(function (res) { cv.toBlob(res, 'image/png'); });
+      });
+  }
+
+  function note(msg) {
+    var n = $('#shNote');
+    if (!n) return;
+    n.textContent = msg;
+    clearTimeout(note._t);
+    note._t = setTimeout(function () {
+      n.textContent = '저장한 이미지를 인스타 스토리나 카톡에 올려 보세요.';
+    }, 4000);
+  }
+
+  function saveCard() {
+    if (!LAST) return;
+    var btn = $('#shSave');
+    btn.disabled = true;
+    var was = btn.textContent;
+    btn.textContent = '만드는 중…';
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(drawCard).then(function (blob) {
+      if (!blob) throw new Error('blob');
+      var fname = '천명록_' + (LAST.name || '수호캐릭터') + '.png';
+      var file = null;
+      try { file = new File([blob], fname, { type: 'image/png' }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: '내 60갑자 수호 캐릭터' })
+          .catch(function () { /* 사용자가 닫은 경우 */ });
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      note('이미지를 저장했어요.');
+    }).catch(function () {
+      note('이미지를 만들지 못했어요. 화면을 캡처해 주세요.');
+    }).then(function () {
+      btn.disabled = false; btn.textContent = was;
+      if (window.gtagEvent) window.gtagEvent('saju_share_image', {});
+    });
+  }
+
+  function copyLink() {
+    var url = shareURL();
+    function done() {
+      note('링크를 복사했어요. 붙여넣기 하면 이 결과가 그대로 열려요.');
+      if (window.gtagEvent) window.gtagEvent('saju_share_link', {});
+    }
+    if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      navigator.share({ title: '천명록 · 내 수호 캐릭터', url: url }).then(done).catch(function () { });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () { note('복사에 실패했어요. 주소창을 복사해 주세요.'); });
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { note('복사에 실패했어요.'); }
+    ta.remove();
+  }
+
+  $('#shSave').addEventListener('click', saveCard);
+  $('#shLink').addEventListener('click', copyLink);
+  $('#goMine').addEventListener('click', function () {
+    $('#fromShare').classList.remove('on');
+    history.replaceState(null, '', location.pathname);
+    window.scrollTo({ top: $('#f').getBoundingClientRect().top + window.pageYOffset - 16, behavior: 'smooth' });
+    $('#dY').focus();
+  });
+
+  /* 이 스크립트 전체가 끝난 뒤에 실행한다 — 뒤쪽에서 정의되는 값들이 준비되어야 한다 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(applyShared, 0); });
+  } else {
+    setTimeout(applyShared, 0);
+  }
+  SHARE_READY = true;
+
 
   /* ---------- 03 타고난 그릇 (미니앱 saju-2027 과 같은 계산식) ---------- */
   var YANGIN = [3, 2, 6, 5, 6, 5, 9, 8, 0, 11];
