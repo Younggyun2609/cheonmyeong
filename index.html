@@ -2006,7 +2006,10 @@ const HOURS = [
       var fname = '천명록_' + (LAST.name || '수호캐릭터') + '.png';
       var file = null;
       try { file = new File([blob], fname, { type: 'image/png' }); } catch (e) { file = null; }
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      /* 공유 시트는 휴대폰에서만. 데스크톱은 항상 파일로 저장한다.
+         (데스크톱에서 시트를 띄우면 사용자가 닫았을 때 아무것도 안 남는다) */
+      var onPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (onPhone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
         return navigator.share({ files: [file], title: '내 60갑자 수호 캐릭터' })
           .catch(function () { /* 사용자가 닫은 경우 */ });
       }
