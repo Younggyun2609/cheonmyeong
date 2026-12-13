@@ -114,6 +114,9 @@ form.card{padding:18px 16px 16px}
 .lbl{font-family:var(--serif);font-size:10px;letter-spacing:.18em;color:var(--mu)}
 .field{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line2);padding:5px 0 7px;min-height:38px;transition:border-color .2s}
 .field:focus-within{border-bottom-color:var(--gold)}
+.field.is-off{opacity:.5}
+.field.is-off:focus-within{border-bottom-color:var(--line2)}
+.field input:disabled{opacity:.7;-webkit-text-fill-color:var(--mu);cursor:not-allowed}
 .field input,.field select{width:100%;border:0;outline:0;background:transparent;font-size:16px;font-weight:500;color:var(--tx);min-width:0}
 .field input::placeholder{color:rgba(243,235,220,.3);font-weight:400}
 .field select{appearance:none;height:23px}
@@ -209,6 +212,9 @@ form.card{padding:18px 16px 16px}
 .cta h2{font-family:var(--serif);font-size:19px;line-height:1.5;font-weight:600;letter-spacing:-.01em;margin-top:12px;text-wrap:balance}
 .cta .desc{font-size:12.5px;line-height:1.8;color:var(--tx2);margin-top:10px}
 .cta .desc b{color:var(--gold);font-weight:600}
+.cta .upd{margin-top:11px;padding:9px 12px;border-radius:11px;border:1px solid rgba(230,199,125,.22);background:rgba(230,199,125,.06);font-size:11.5px;line-height:1.75;color:var(--tx2);text-align:left}
+.cta .upd b{color:var(--gold);font-weight:600}
+.cta .upd em{font-style:normal;color:var(--mu)}
 .price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:14px}
 .price .old{font-size:12px;color:var(--mu);text-decoration:line-through}
 .price .now{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--gold);white-space:nowrap}
@@ -514,7 +520,7 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
     <p class="sexnote">시각을 분까지 넣으면 출생 지역의 <b>지역시(지방평균태양시)·서머타임</b> 보정이 분 단위로 반영돼요. 시진만 알면 그 시진 그대로 계산해요. 성별은 10년 대운의 순행·역행을 가르는 값이에요.</p>
     <button type="submit" class="go">무료로 내 수호 캐릭터 보기</button>
     <p class="err" id="err" role="alert"></p>
-    <p class="note">시각을 모르면 <b>시간 미상</b>으로 두세요. 태어난 지역과 시각(분까지)을 넣으면 당시 표준시와 경도 차이만큼 <b>지역시(지방평균태양시)</b>로 보정해요(서울 -32분, 1954~61년생은 당시 표준시 127.5°까지 반영). 입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산해요.</p>
+    <p class="note">시각을 모르면 <b>시간 미상</b>으로 두세요(정할 때까지 '정확한 시각' 칸은 잠깨요). 태어난 지역과 시각(분까지)을 넣으면 당시 표준시와 경도 차이만큼 <b>지역시(지방평균태양시)</b>로 보정해요(서울 -32분, 1954~61년생은 당시 표준시 127.5°까지 반영). 지역을 모르면 <b>모름 (국내)</b>를 고르세요 — 동경 127.5°로 가정해 -30분, 해외 출생은 <b>해외</b>를 고르면 보정하지 않아요. 입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산해요.</p>
   </form>
 
   <section class="result" id="result" hidden aria-live="polite">
@@ -556,7 +562,7 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
         <div class="rp-cut">
           <div class="rp-blur" id="rpBlur" aria-hidden="true"></div>
           <div class="rp-fade"></div>
-          <p class="rp-lock"><b>이 아래 13장</b>은 전체 리포트 PDF에서 이어집니다</p>
+          <p class="rp-lock"><b>이 아래 15장</b>은 전체 리포트 PDF에서 이어집니다</p>
         </div>
       </div>
     </section>
@@ -573,33 +579,34 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
 
   <section class="cta">
     <span class="tag">천명록 리포트</span>
-    <h2>여기까지가 무료 맛보기예요.<br>전체 16페이지 리포트에서 이어집니다.</h2>
+    <h2>여기까지가 무료 맛보기예요.<br>전체 18장 리포트에서 이어집니다.</h2>
     <p class="desc">사주 원국 8자와 오행의 균형, 10년 <b>대운 지도</b>, <b>2027 신년운세</b>, 월별 흐름, 이사·계약·면접에 좋은 <b>길일</b>까지 한 번에 PDF로 받아보세요.</p>
+    <div class="upd">🕐 <b>같은 시각에 태어나도, 서울과 부산의 해는 8분 다르게 뜹니다</b><br><em>출생 지역·서머타임 보정 업데이트 — 서울 -32분, 부산 -24분, 제주 -34분. 지역을 모르면 동경 127.5°(-30분)로, 1954~61년생은 당시 표준시까지 반영해요.</em></div>
     <div class="eb"><span class="eb-b">~12/31 얼리버드 50%</span><span class="eb-t">12/31 23:59까지 · 이후 정가로 돌아갑니다</span></div>
     <div class="packs" id="packs" role="radiogroup" aria-label="리포트 인원 구성">
-      <div class="packs-h"><b id="packsHead">얼리버드 5,000원</b><i id="packsCap">1인 · PDF 16페이지 기준</i></div>
+      <div class="packs-h"><b id="packsHead">얼리버드 5,000원</b><i id="packsCap">1인 · PDF 18장 기준</i></div>
       <div class="pk-list">
       <button type="button" class="pk on" role="radio" aria-checked="true" data-tier="1">
         <span class="pk-h"><span class="pk-n">1인 <em>기본</em></span><span class="pk-old">10,000원</span><span class="pk-p">5,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
-        <span class="pk-c"><b>A5 16장 · 기본 구성</b><br>평생사주 8 + 신년 3 + 개운·지정일 3 + 표지·부록 2</span>
+        <span class="pk-c"><b>A5 18장 · 기본 구성</b><br>총운 2 + 평생사주 8 + 신년 3 + 개운·지정일 3 + 표지·부록 2</span>
       </button>
       <button type="button" class="pk" role="radio" aria-checked="false" data-tier="2">
         <span class="pk-h"><span class="pk-n">2인 <em>커플·부부 합본</em></span><span class="pk-old">14,000원</span><span class="pk-p">9,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
-        <span class="pk-c"><b>A5 24~25장 · 1인당 4,500원</b><br>본인 16장 + 커플 궁합 2장 + 상대 리포트 6~7장</span>
+        <span class="pk-c"><b>A5 26~27장 · 1인당 4,500원</b><br>본인 18장 + 커플 궁합 2장 + 상대 리포트 6~7장</span>
       </button>
       <button type="button" class="pk" role="radio" aria-checked="false" data-tier="3">
         <span class="pk-h"><span class="pk-n">3인 <em>가족·지인 합본</em></span><span class="pk-old">17,000원</span><span class="pk-p">12,000원</span><span class="pk-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.4l4.4 4.6L19 7.6"/></svg></span></span>
-        <span class="pk-c"><b>A5 49장 · 1인당 4,000원</b><br>세 분 각자 16장 전체 리포트 3부 + 맨 앞 '한눈에 비교' 1장</span>
+        <span class="pk-c"><b>A5 55장 · 1인당 4,000원</b><br>세 분 각자 18장 전체 리포트 3부 + 맨 앞 '한눈에 비교' 1장</span>
       </button>
       </div>
       <p class="pk-note">함께 볼수록 1인당 5,000 → 4,500 → 4,000원. 세 구성 모두 A5 PDF 한 파일로 보내드려요.<br>12/31 23:59가 지나면 정가 10,000 · 14,000 · 17,000원으로 돌아갑니다.</p>
     </div>
     <a class="buy" id="buy" href="#" target="_blank" rel="noopener">
-      <span id="buyLabel">내 사주 16장 5,000원으로 받기</span>
+      <span id="buyLabel">내 사주 18장 5,000원으로 받기</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </a>
     <a class="buy2" id="buy2" href="#" target="_blank" rel="noopener" hidden>재능넷에서 주문하기 · 5,000원</a>
-    <p class="fine" id="fineNote">네이버 스마트스토어에서 인원 옵션을 1인(16장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.</p>
+    <p class="fine" id="fineNote">네이버 스마트스토어에서 인원 옵션을 1인(18장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.</p>
   </section>
 
   <!-- 자매 상품 · 강아지·고양이 사주 무료 맛보기 (한 페이지에서 토글로 전환) -->
@@ -673,7 +680,9 @@ const REGIONS = [
   { k: 'pohang', n: '포항', lon: 129.37 },
   { k: 'changwon', n: '경남(창원)', lon: 128.68 },
   { k: 'jeju', n: '제주', lon: 126.53 },
-  { k: 'other', n: '해외·모름', lon: 135.00, kr: false }
+  /* 국내인데 지역을 모르면 한국 표준자오선(동경 127.5°)으로 가정 — 국내는 -13~-42분 사이라 중앙값 */
+  { k: 'unknown', n: '모름 (국내)', lon: 127.50 },
+  { k: 'other', n: '해외 · 표준시 그대로', lon: 135.00, kr: false }
 ];
 /* 한국 서머타임 12회 — 한국표준연력(KISTI) 기준. 시작일부터 종료일 전날까지 -60분 */
 const KDST = [
@@ -728,6 +737,7 @@ function regionNote(t) {
   const why = [];
   if (t.dst) why.push('서머타임');
   if (t.std === 510) why.push('표준시 127.5°');
+  else if (t.region.k === 'unknown') why.push('동경 127.5° 가정');
   return t.region.n + ' 기준 · 지역시 ' + sign + t.off + '분' + (why.length ? ' (' + why.join('·') + ' 포함)' : '');
 }
 
@@ -1786,15 +1796,26 @@ const HOURS = [
     var op = document.createElement('option');
     op.value = r.k;
     var off = meridianMinutes(r.lon);
-    op.textContent = r.n + (r.k === 'other' ? ' (보정 없음)' : ' (' + (off > 0 ? '+' : '') + off + '분)');
+    op.textContent = r.n + (r.kr === false ? ' (보정 없음)' : ' (' + (off > 0 ? '+' : '') + off + '분)');
     $('#city').appendChild(op);
   });
   $('#city').value = form.city;
-  $('#time').addEventListener('change', function (e) { form.time = e.target.value; });
+  /* 태어난 시각이 '시간 미상'이면 정확한 시각 칸을 잠그고 값을 비운다 */
+  function syncExact() {
+    var el = $('#exact'), off = (form.time === '' || form.time === null || form.time === undefined);
+    el.disabled = off;
+    el.setAttribute('aria-disabled', off ? 'true' : 'false');
+    el.title = off ? '태어난 시각을 시진으로 고르면 분까지 적을 수 있어요' : '';
+    var lab = el.closest ? el.closest('.field') : el.parentNode;
+    if (lab && lab.classList) { if (off) lab.classList.add('is-off'); else lab.classList.remove('is-off'); }
+    if (off) { el.value = ''; form.exact = ''; }
+  }
+  $('#time').addEventListener('change', function (e) { form.time = e.target.value; syncExact(); });
   $('#exact').addEventListener('change', function (e) { form.exact = e.target.value || ''; });
   $('#exact').addEventListener('input', function (e) { form.exact = e.target.value || ''; });
   $('#city').addEventListener('change', function (e) { form.city = e.target.value || 'seoul'; });
   $('#name').addEventListener('input', function (e) { form.name = e.target.value; });
+  syncExact();
 
   function showError(msg) { $('#err').textContent = msg; }
 
@@ -1808,8 +1829,8 @@ const HOURS = [
       if (!sol) { showError('그 음력 날짜는 없어요. 생년월일을 다시 확인해 주세요.'); return false; }
       sy = sol.y; sm = sol.m; sd = sol.d;
     }
-    /* 정확한 시각을 넣었으면 그 시각, 아니면 시진 그대로 */
-    var ex = /^(\d{1,2}):(\d{2})$/.exec(String(form.exact || '').trim());
+    /* 정확한 시각을 넣었으면 그 시각, 아니면 시진 그대로 — 시간 미상이면 정확한 시각은 쓰지 않는다 */
+    var ex = form.time === '' ? null : /^(\d{1,2}):(\d{2})$/.exec(String(form.exact || '').trim());
     var exH = ex ? +ex[1] : null, exM = ex ? +ex[2] : 0;
     if (exH !== null && (exH > 23 || exM > 59)) { exH = null; exM = 0; }
     var hh = exH !== null ? exH : (form.time === '' ? null : +form.time);
@@ -1915,6 +1936,7 @@ const HOURS = [
     }
     var hsh = qs.get('h');
     if (hsh && /^\d{1,2}:\d{2}$/.test(hsh)) { $('#exact').value = hsh; form.exact = hsh; }
+    syncExact();
     var g = qs.get('g');
     if (g) {
       var gok = false;
@@ -2385,7 +2407,8 @@ const HOURS = [
       + (t ? '<span class="rp-reg">' + t.region.n + ' 출생 · 지역시 '
         + (t.off > 0 ? '+' : '') + t.off + '분'
         + ((t.dst || t.std === 510) ? ' (' + (t.dst ? '서머타임' : '') + (t.dst && t.std === 510 ? '·' : '')
-          + (t.std === 510 ? '표준시 127.5°' : '') + ' 포함)' : '')
+          + (t.std === 510 ? '표준시 127.5°' : '') + ' 포함)'
+          : (t.region.k === 'unknown' ? ' (동경 127.5° 가정)' : ''))
         + (ex ? ' · ' + String(ex.hh < 10 ? '0' + ex.hh : ex.hh) + ':'
           + String(ex.mi < 10 ? '0' + ex.mi : ex.mi) : '') + '</span>' : '');
     function ps(list) {
@@ -2406,15 +2429,15 @@ const HOURS = [
 
   /* ---------- 인원 구성 선택 (1·2·3인) ---------- */
   var TIERS = {
-    '1': { head: '얼리버드 5,000원', cap: '1인 · PDF 16페이지 기준 · 정가 10,000원', price: '5,000',
-           cta: '내 사주 16장 5,000원으로 받기',
-           fine: '네이버 스마트스토어에서 인원 옵션을 1인(16장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.' },
-    '2': { head: '얼리버드 9,000원', cap: '2인 · A5 24~25장 기준 · 정가 14,000원', price: '9,000',
+    '1': { head: '얼리버드 5,000원', cap: '1인 · PDF 18장 기준 · 정가 10,000원', price: '5,000',
+           cta: '내 사주 18장 5,000원으로 받기',
+           fine: '네이버 스마트스토어에서 인원 옵션을 1인(18장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.' },
+    '2': { head: '얼리버드 9,000원', cap: '2인 · A5 26~27장 기준 · 정가 14,000원', price: '9,000',
            cta: '커플·부부 2인 합본 9,000원으로 받기',
-           fine: '네이버 스마트스토어에서 인원 옵션을 2인(25장)으로 고르고 주문하시면 두 분 리포트를 A5 PDF 한 파일로 합본해 보내드려요. 함께 보실 분의 생년월일과 태어난 시각도 알려주세요.' },
-    '3': { head: '얼리버드 12,000원', cap: '3인 · A5 49장 기준 · 정가 17,000원', price: '12,000',
-           cta: '가족·지인 3인 합본(49장) 12,000원으로 받기',
-           fine: '네이버 스마트스토어에서 인원 옵션을 3인(49장)으로 고르고 주문하시면 세 분 리포트 3부를 맨 앞 ‘한눈에 비교’ 1장과 함께 A5 PDF 한 파일로 보내드려요. 세 분의 생년월일과 태어난 시각을 알려주세요.' }
+           fine: '네이버 스마트스토어에서 인원 옵션을 2인(27장)으로 고르고 주문하시면 두 분 리포트를 A5 PDF 한 파일로 합본해 보내드려요. 함께 보실 분의 생년월일과 태어난 시각도 알려주세요.' },
+    '3': { head: '얼리버드 12,000원', cap: '3인 · A5 55장 기준 · 정가 17,000원', price: '12,000',
+           cta: '가족·지인 3인 합본(55장) 12,000원으로 받기',
+           fine: '네이버 스마트스토어에서 인원 옵션을 3인(55장)으로 고르고 주문하시면 세 분 리포트 3부를 맨 앞 ‘한눈에 비교’ 1장과 함께 A5 PDF 한 파일로 보내드려요. 세 분의 생년월일과 태어난 시각, 출생 지역을 알려주세요.' }
   };
   var pkWrap = $('#packs');
   var pkBtns = pkWrap ? Array.prototype.slice.call(pkWrap.querySelectorAll('.pk')) : [];
