@@ -108,6 +108,8 @@ form.card{padding:18px 16px 16px}
 .frow{display:grid;gap:5px;margin-bottom:14px}
 .frow[hidden]{display:none!important}
 .frow.two{grid-template-columns:1fr 1fr;gap:11px}
+.frow.two > .frow{margin-bottom:0}
+.field input[type=time]{font-size:14.5px}
 .frow:last-of-type{margin-bottom:0}
 .lbl{font-family:var(--serif);font-size:10px;letter-spacing:.18em;color:var(--mu)}
 .field{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line2);padding:5px 0 7px;min-height:38px;transition:border-color .2s}
@@ -335,6 +337,7 @@ form.card{padding:18px 16px 16px}
 .rprev .rh b{font-family:var(--serif);font-size:12.5px;font-weight:600;color:var(--tx)}
 .rprev .rh .han{margin-left:auto;font-family:var(--serif);font-size:8.5px;letter-spacing:.24em;color:rgba(230,199,125,.55)}
 .rp-meta{font-size:9.8px;line-height:1.5;color:var(--mu);margin-top:4px;font-variant-numeric:tabular-nums}
+  .rp-reg{display:block;margin-top:5px;font-size:9.4px;letter-spacing:.02em;color:rgba(230,199,125,.72)}
 .rp-meta b{color:var(--gold2);font-weight:600}
 .rp-lines{margin-top:8px}
 .rp-l{font-size:12.6px;line-height:1.8;color:var(--tx);letter-spacing:-.004em}
@@ -485,21 +488,33 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <span class="lbl">윤달</span>
       <div class="seg" id="leap" style="max-width:170px"><button type="button" data-v="0" aria-pressed="true">평달</button><button type="button" data-v="1" aria-pressed="false">윤달</button></div>
     </div>
-    <div class="frow">
-      <span class="lbl">태어난 시각</span>
-      <label class="field"><select id="time"></select><i class="chev"></i></label>
-    </div>
-    <div class="frow">
-      <span class="lbl">성별</span>
-      <div class="seg full" id="sex" role="group" aria-label="성별">
-        <button type="button" data-v="m" aria-pressed="true">남</button>
-        <button type="button" data-v="f" aria-pressed="false">여</button>
+    <div class="frow two">
+      <div class="frow">
+        <span class="lbl">태어난 시각</span>
+        <label class="field"><select id="time"></select><i class="chev"></i></label>
       </div>
-      <p class="sexnote">10년 대운의 순행·역행을 가르는 값이에요. 무료로 보는 일주·그릇 점수는 성별과 상관없이 같아요.</p>
+      <div class="frow">
+        <span class="lbl">정확한 시각 (선택)</span>
+        <label class="field"><input id="exact" type="time" step="60" autocomplete="off"></label>
+      </div>
     </div>
+    <div class="frow two">
+      <div class="frow">
+        <span class="lbl">출생 지역</span>
+        <label class="field"><select id="city"></select><i class="chev"></i></label>
+      </div>
+      <div class="frow">
+        <span class="lbl">성별</span>
+        <div class="seg full" id="sex" role="group" aria-label="성별">
+          <button type="button" data-v="m" aria-pressed="true">남</button>
+          <button type="button" data-v="f" aria-pressed="false">여</button>
+        </div>
+      </div>
+    </div>
+    <p class="sexnote">시각을 분까지 넣으면 출생 지역의 <b>진태양시(지역시)·서머타임</b> 보정이 분 단위로 반영돼요. 시진만 알면 그 시진 그대로 계산해요. 성별은 10년 대운의 순행·역행을 가르는 값이에요.</p>
     <button type="submit" class="go">무료로 내 수호 캐릭터 보기</button>
     <p class="err" id="err" role="alert"></p>
-    <p class="note">시각을 모르면 <b>시간 미상</b>으로 두세요. 입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산해요.</p>
+    <p class="note">시각을 모르면 <b>시간 미상</b>으로 두세요. 태어난 지역과 시각(분까지)을 넣으면 동경 135° 기준 표준시를 <b>지역시(진태양시)</b>로 보정해요(서울 -32분). 입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산해요.</p>
   </form>
 
   <section class="result" id="result" hidden aria-live="polite">
@@ -637,6 +652,73 @@ const GROUP_NAME = ['비겁', '식상', '재성', '관성', '인성'];
 const STAGES = ['장생', '목욕', '관대', '임관', '제왕', '쇠', '병', '사', '묘', '절', '태', '양'];
 const STAGE_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
 const JIE_NAME = ['소한', '입춘', '경칩', '청명', '입하', '망종', '소서', '입추', '백로', '한로', '입동', '대설'];
+/* ================= 지역시(진태양시)·서머타임 보정 =================
+   유료 리포트(work/saju-2027/engine.js)와 같은 표·같은 식 — 두 결과가 100% 같아야 한다. */
+const REGIONS = [
+  { k: 'seoul', n: '서울', lon: 126.98 },
+  { k: 'busan', n: '부산', lon: 129.08 },
+  { k: 'daegu', n: '대구', lon: 128.60 },
+  { k: 'incheon', n: '인천', lon: 126.71 },
+  { k: 'gwangju', n: '광주', lon: 126.85 },
+  { k: 'daejeon', n: '대전', lon: 127.38 },
+  { k: 'ulsan', n: '울산', lon: 129.31 },
+  { k: 'sejong', n: '세종', lon: 127.29 },
+  { k: 'suwon', n: '경기(수원)', lon: 127.03 },
+  { k: 'chuncheon', n: '강원(춘천)', lon: 127.73 },
+  { k: 'cheongju', n: '충북(청주)', lon: 127.49 },
+  { k: 'cheonan', n: '충남(천안)', lon: 127.15 },
+  { k: 'jeonju', n: '전북(전주)', lon: 127.15 },
+  { k: 'mokpo', n: '전남(목포)', lon: 126.39 },
+  { k: 'andong', n: '경북(안동)', lon: 128.73 },
+  { k: 'pohang', n: '포항', lon: 129.37 },
+  { k: 'changwon', n: '경남(창원)', lon: 128.68 },
+  { k: 'jeju', n: '제주', lon: 126.53 },
+  { k: 'other', n: '해외·모름', lon: 135.00 }
+];
+/* 한국 서머타임 12회 — 한국표준연력(KISTI) 기준. 시작일부터 종료일 전날까지 -60분 */
+const KDST = [
+  [1948, 6, 1, 1948, 9, 13], [1949, 4, 3, 1949, 9, 11],
+  [1950, 4, 1, 1950, 9, 11], [1951, 5, 6, 1951, 9, 8],
+  [1955, 5, 5, 1955, 9, 8], [1956, 5, 20, 1956, 9, 29],
+  [1957, 5, 5, 1957, 9, 22], [1958, 5, 4, 1958, 9, 21],
+  [1959, 5, 3, 1959, 9, 20], [1960, 5, 1, 1960, 9, 18],
+  [1987, 5, 10, 1987, 10, 11], [1988, 5, 8, 1988, 10, 9]
+];
+function regionOf(k) {
+  for (let i = 0; i < REGIONS.length; i++) if (REGIONS[i].k === k) return REGIONS[i];
+  return REGIONS[0];
+}
+function meridianMinutes(lon) { return Math.round((lon - 135) * 4); }
+function inKoreaDST(y, m, d) {
+  const v = y * 10000 + m * 100 + d;
+  for (let i = 0; i < KDST.length; i++) {
+    const a = KDST[i], s = a[0] * 10000 + a[1] * 100 + a[2], e = a[3] * 10000 + a[4] * 100 + a[5];
+    if (v >= s && v < e) return true;
+  }
+  return false;
+}
+function regionMinutes(lon, y, m, d) {
+  let mm = meridianMinutes(lon);
+  if (inKoreaDST(y, m, d)) mm -= 60;
+  return mm;
+}
+/* 입력한 시계 시각(한국 표준시) → 진태양시. 자정을 넘으면 날짜까지 함께 넘긴다. */
+function trueSolar(y, m, d, hh, mi, regionKey) {
+  const r = regionOf(regionKey);
+  const off = regionMinutes(r.lon, y, m, d);
+  const t = new Date(Date.UTC(y, m - 1, d, +hh, +mi || 0));
+  t.setUTCMinutes(t.getUTCMinutes() + off);
+  return {
+    y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(),
+    hh: t.getUTCHours(), mi: t.getUTCMinutes(),
+    off: off, dst: inKoreaDST(y, m, d), region: r
+  };
+}
+function regionNote(t) {
+  if (!t) return '';
+  const sign = t.off > 0 ? '+' : '';
+  return t.region.n + ' 기준 · 지역시 ' + sign + t.off + '분' + (t.dst ? ' (서머타임 포함)' : '');
+}
 
 function jdn(y, m, d) {
   const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
@@ -890,12 +972,12 @@ function termAbsList(y0, y1) {
   }
   return out.sort(function (a, b) { return a - b; });
 }
-function calcDaewoon(P, A, sex, y, m, d, hh) {
+function calcDaewoon(P, A, sex, y, m, d, hh, mi) {
   const ys = P.year[0];
   const yang = STEM_YY[ys] > 0;
   const fwd = (yang && sex === 'm') || (!yang && sex === 'f');
   const has = (hh !== null && hh !== undefined && hh !== '');
-  const tAbs = jdn(y, m, d) * 1440 + (has ? +hh : 12) * 60;
+  const tAbs = jdn(y, m, d) * 1440 + (has ? +hh : 12) * 60 + (+mi || 0);
   const list = termAbsList(y - 2, y + 2);
   let target = null;
   if (fwd) {
@@ -1520,7 +1602,7 @@ const HOURS = [
     { v: '17', t: '유시 17:00–18:59' }, { v: '19', t: '술시 19:00–20:59' },
     { v: '21', t: '해시 21:00–22:59' }
   ];
-  var form = { name: '', date: '', cal: 's', leap: false, time: '', sex: 'm' };
+  var form = { name: '', date: '', cal: 's', leap: false, time: '', exact: '', city: 'seoul', sex: 'm' };
 
   /* ---------- 엠블럼 (천명록 앱과 같은 60갑자 인장) ---------- */
   function eye(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + (r || 1.9) + '" fill="var(--gold)" fill-opacity=".95" stroke="none"/>'; }
@@ -1617,6 +1699,7 @@ const HOURS = [
   TIME_OPTS.forEach(function (o) {
     var op = document.createElement('option'); op.value = o.v; op.textContent = o.t; $('#time').appendChild(op);
   });
+  /* 출생 지역 — 경도 보정값(분)을 함께 보여 준다 */
 
   function leapVisible() {
     var row = $('#leapRow');
@@ -1686,7 +1769,18 @@ const HOURS = [
       syncDate();
     });
   });
+  REGIONS.forEach(function (r) {
+    var op = document.createElement('option');
+    op.value = r.k;
+    var off = meridianMinutes(r.lon);
+    op.textContent = r.n + (r.k === 'other' ? ' (보정 없음)' : ' (' + (off > 0 ? '+' : '') + off + '분)');
+    $('#city').appendChild(op);
+  });
+  $('#city').value = form.city;
   $('#time').addEventListener('change', function (e) { form.time = e.target.value; });
+  $('#exact').addEventListener('change', function (e) { form.exact = e.target.value || ''; });
+  $('#exact').addEventListener('input', function (e) { form.exact = e.target.value || ''; });
+  $('#city').addEventListener('change', function (e) { form.city = e.target.value || 'seoul'; });
   $('#name').addEventListener('input', function (e) { form.name = e.target.value; });
 
   function showError(msg) { $('#err').textContent = msg; }
@@ -1701,8 +1795,16 @@ const HOURS = [
       if (!sol) { showError('그 음력 날짜는 없어요. 생년월일을 다시 확인해 주세요.'); return false; }
       sy = sol.y; sm = sol.m; sd = sol.d;
     }
-    var hh = form.time === '' ? null : +form.time;
-    var P = calcPillars(sy, sm, sd, hh, 0, { jaNext: true });
+    /* 정확한 시각을 넣었으면 그 시각, 아니면 시진 그대로 */
+    var ex = /^(\d{1,2}):(\d{2})$/.exec(String(form.exact || '').trim());
+    var exH = ex ? +ex[1] : null, exM = ex ? +ex[2] : 0;
+    if (exH !== null && (exH > 23 || exM > 59)) { exH = null; exM = 0; }
+    var hh = exH !== null ? exH : (form.time === '' ? null : +form.time);
+    var mi = exH !== null ? exM : 0;
+    /* 지역시(진태양시)·서머타임 보정 — 유료 리포트와 같은 식 */
+    var t = hh === null ? null : trueSolar(sy, sm, sd, hh, mi, form.city);
+    var P = t ? calcPillars(t.y, t.m, t.d, t.hh, t.mi, { jaNext: true })
+              : calcPillars(sy, sm, sd, null, 0, { jaNext: true });
     var A = analyze(P);
     var idx = index60(P.day[0], P.day[1]);
     var ch = CHARACTERS[idx];
@@ -1725,8 +1827,8 @@ const HOURS = [
     $('#hfYong').textContent = EL_HAN[A.yong] + ' ' + EL_NAME[A.yong];
     var L = lifeMetrics(P, A);
     renderLife(L, P, A);
-    renderPreview(P, A, ch, tg);
-    LAST = { P: P, A: A, ch: ch, idx: idx, el: el, tg: tg, L: L, name: nm };
+    LAST = { P: P, A: A, ch: ch, idx: idx, el: el, tg: tg, L: L, name: nm, t: t, exact: (exH !== null ? { hh: exH, mi: exM } : null) };
+    renderPreview(P, A, ch, tg, t, LAST.exact);
     return true;
   }
 
@@ -1768,6 +1870,8 @@ const HOURS = [
     var q = ['d=' + form.date.replace(/-/g, '')];
     if (form.cal === 'l') { q.push('c=l'); if (form.leap) q.push('p=1'); }
     if (form.time !== '') q.push('t=' + form.time);
+    if (form.exact) q.push('h=' + encodeURIComponent(form.exact));
+    if (form.city && form.city !== 'seoul') q.push('g=' + form.city);
     return location.origin + location.pathname + '?' + q.join('&');
   }
 
@@ -1795,6 +1899,14 @@ const HOURS = [
       var ok = false;
       Array.prototype.forEach.call($('#time').options, function (o) { if (o.value === t) ok = true; });
       if (ok) { $('#time').value = t; form.time = t; }
+    }
+    var hsh = qs.get('h');
+    if (hsh && /^\d{1,2}:\d{2}$/.test(hsh)) { $('#exact').value = hsh; form.exact = hsh; }
+    var g = qs.get('g');
+    if (g) {
+      var gok = false;
+      Array.prototype.forEach.call($('#city').options, function (o) { if (o.value === g) gok = true; });
+      if (gok) { $('#city').value = g; form.city = g; }
     }
 
     if (!render()) { $('#result').hidden = true; return; }
@@ -2249,14 +2361,18 @@ const HOURS = [
     if (cur && out.length < n) out.push(cur);
     return out.slice(0, n);
   }
-  function renderPreview(P, A, ch, tg) {
+  function renderPreview(P, A, ch, tg, t, ex) {
     var meta = $('#rpMeta'), clear = $('#rpClear'), blur = $('#rpBlur');
     if (!meta || !clear || !blur) return;
     var gz = STEM_KO.charAt(P.day[0]) + BRANCH_KO.charAt(P.day[1]) + ' ' + STEM_A[P.day[0]] + BRANCH_A[P.day[1]];
     var els = '';
     for (var i = 0; i < 5; i++) els += (i ? ' ' : '') + EL_HAN[i] + A.cnt[i];
     meta.innerHTML = '<b>' + gz + '</b> 일주 · ' + ['신약', '중화', '신강'][A.cls] + ' · ' + els
-      + ' · 用神 <b>' + EL_HAN[A.yong] + ' ' + EL_NAME[A.yong] + '</b>';
+      + ' · 用神 <b>' + EL_HAN[A.yong] + ' ' + EL_NAME[A.yong] + '</b>'
+      + (t ? '<span class="rp-reg">' + t.region.n + ' 출생 · 지역시 '
+        + (t.off > 0 ? '+' : '') + t.off + '분' + (t.dst ? ' (서머타임 포함)' : '')
+        + (ex ? ' · ' + String(ex.hh < 10 ? '0' + ex.hh : ex.hh) + ':'
+          + String(ex.mi < 10 ? '0' + ex.mi : ex.mi) : '') + '</span>' : '');
     function ps(list) {
       return list.map(function (t) { return '<p class="rp-l">' + t + '</p>'; }).join('');
     }
