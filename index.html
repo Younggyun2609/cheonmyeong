@@ -511,10 +511,10 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
         </div>
       </div>
     </div>
-    <p class="sexnote">시각을 분까지 넣으면 출생 지역의 <b>진태양시(지역시)·서머타임</b> 보정이 분 단위로 반영돼요. 시진만 알면 그 시진 그대로 계산해요. 성별은 10년 대운의 순행·역행을 가르는 값이에요.</p>
+    <p class="sexnote">시각을 분까지 넣으면 출생 지역의 <b>지역시(지방평균태양시)·서머타임</b> 보정이 분 단위로 반영돼요. 시진만 알면 그 시진 그대로 계산해요. 성별은 10년 대운의 순행·역행을 가르는 값이에요.</p>
     <button type="submit" class="go">무료로 내 수호 캐릭터 보기</button>
     <p class="err" id="err" role="alert"></p>
-    <p class="note">시각을 모르면 <b>시간 미상</b>으로 두세요. 태어난 지역과 시각(분까지)을 넣으면 동경 135° 기준 표준시를 <b>지역시(진태양시)</b>로 보정해요(서울 -32분). 입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산해요.</p>
+    <p class="note">시각을 모르면 <b>시간 미상</b>으로 두세요. 태어난 지역과 시각(분까지)을 넣으면 당시 표준시와 경도 차이만큼 <b>지역시(지방평균태양시)</b>로 보정해요(서울 -32분, 1954~61년생은 당시 표준시 127.5°까지 반영). 입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산해요.</p>
   </form>
 
   <section class="result" id="result" hidden aria-live="polite">
@@ -673,7 +673,7 @@ const REGIONS = [
   { k: 'pohang', n: '포항', lon: 129.37 },
   { k: 'changwon', n: '경남(창원)', lon: 128.68 },
   { k: 'jeju', n: '제주', lon: 126.53 },
-  { k: 'other', n: '해외·모름', lon: 135.00 }
+  { k: 'other', n: '해외·모름', lon: 135.00, kr: false }
 ];
 /* 한국 서머타임 12회 — 한국표준연력(KISTI) 기준. 시작일부터 종료일 전날까지 -60분 */
 const KDST = [
@@ -689,6 +689,12 @@ function regionOf(k) {
   return REGIONS[0];
 }
 function meridianMinutes(lon) { return Math.round((lon - 135) * 4); }
+/* 당시의 표준시(시계) 오프셋 — 1954-03-21 00:30~1961-08-09는 동경 127.5°(UTC+8:30) */
+function clockOffset(y, m, d, hh, mi) {
+  const v = y * 10000 + m * 100 + d;
+  if (v === 19540321 && (hh === undefined || hh === null || (+hh * 60 + (+mi || 0)) < 30)) return 540;
+  return (v >= 19540321 && v <= 19610809) ? 510 : 540;
+}
 function inKoreaDST(y, m, d) {
   const v = y * 10000 + m * 100 + d;
   for (let i = 0; i < KDST.length; i++) {
@@ -697,27 +703,32 @@ function inKoreaDST(y, m, d) {
   }
   return false;
 }
-function regionMinutes(lon, y, m, d) {
-  let mm = meridianMinutes(lon);
+function regionMinutes(r, y, m, d, hh, mi) {
+  if (r.kr === false) return 0;
+  let mm = Math.round(r.lon * 4 - clockOffset(y, m, d, hh, mi));
   if (inKoreaDST(y, m, d)) mm -= 60;
   return mm;
 }
 /* 입력한 시계 시각(한국 표준시) → 진태양시. 자정을 넘으면 날짜까지 함께 넘긴다. */
 function trueSolar(y, m, d, hh, mi, regionKey) {
   const r = regionOf(regionKey);
-  const off = regionMinutes(r.lon, y, m, d);
+  const off = regionMinutes(r, y, m, d, hh, mi);
   const t = new Date(Date.UTC(y, m - 1, d, +hh, +mi || 0));
   t.setUTCMinutes(t.getUTCMinutes() + off);
   return {
     y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(),
     hh: t.getUTCHours(), mi: t.getUTCMinutes(),
-    off: off, dst: inKoreaDST(y, m, d), region: r
+    off: off, dst: (r.kr !== false) && inKoreaDST(y, m, d),
+    std: (r.kr !== false) ? clockOffset(y, m, d) : 540, region: r
   };
 }
 function regionNote(t) {
   if (!t) return '';
   const sign = t.off > 0 ? '+' : '';
-  return t.region.n + ' 기준 · 지역시 ' + sign + t.off + '분' + (t.dst ? ' (서머타임 포함)' : '');
+  const why = [];
+  if (t.dst) why.push('서머타임');
+  if (t.std === 510) why.push('표준시 127.5°');
+  return t.region.n + ' 기준 · 지역시 ' + sign + t.off + '분' + (why.length ? ' (' + why.join('·') + ' 포함)' : '');
 }
 
 function jdn(y, m, d) {
@@ -752,7 +763,9 @@ function calcPillars(y, m, d, hh, mm, opt) {
   const jaNext = opt.jaNext !== false;
   mm = mm || 0;
   const hasHour = (hh !== null && hh !== undefined && hh !== '');
-  const tAbs = jdn(y, m, d) * 1440 + (hasHour ? +hh : 12) * 60 + (+mm);
+  const TA = opt.termAt;
+  const tAbs = TA ? jdn(TA.y, TA.m, TA.d) * 1440 + (TA.hh !== null && TA.hh !== undefined && TA.hh !== '' ? +TA.hh : 12) * 60 + (+TA.mi || 0)
+    : jdn(y, m, d) * 1440 + (hasHour ? +hh : 12) * 60 + (+mm);
   /* 일주 */
   let dj = jdn(y, m, d);
   let rolled = false;
@@ -1803,7 +1816,7 @@ const HOURS = [
     var mi = exH !== null ? exM : 0;
     /* 지역시(진태양시)·서머타임 보정 — 유료 리포트와 같은 식 */
     var t = hh === null ? null : trueSolar(sy, sm, sd, hh, mi, form.city);
-    var P = t ? calcPillars(t.y, t.m, t.d, t.hh, t.mi, { jaNext: true })
+    var P = t ? calcPillars(t.y, t.m, t.d, t.hh, t.mi, { jaNext: true, termAt: { y: sy, m: sm, d: sd, hh: hh, mi: mi } })
               : calcPillars(sy, sm, sd, null, 0, { jaNext: true });
     var A = analyze(P);
     var idx = index60(P.day[0], P.day[1]);
@@ -2370,7 +2383,9 @@ const HOURS = [
     meta.innerHTML = '<b>' + gz + '</b> 일주 · ' + ['신약', '중화', '신강'][A.cls] + ' · ' + els
       + ' · 用神 <b>' + EL_HAN[A.yong] + ' ' + EL_NAME[A.yong] + '</b>'
       + (t ? '<span class="rp-reg">' + t.region.n + ' 출생 · 지역시 '
-        + (t.off > 0 ? '+' : '') + t.off + '분' + (t.dst ? ' (서머타임 포함)' : '')
+        + (t.off > 0 ? '+' : '') + t.off + '분'
+        + ((t.dst || t.std === 510) ? ' (' + (t.dst ? '서머타임' : '') + (t.dst && t.std === 510 ? '·' : '')
+          + (t.std === 510 ? '표준시 127.5°' : '') + ' 포함)' : '')
         + (ex ? ' · ' + String(ex.hh < 10 ? '0' + ex.hh : ex.hh) + ':'
           + String(ex.mi < 10 ? '0' + ex.mi : ex.mi) : '') + '</span>' : '');
     function ps(list) {
