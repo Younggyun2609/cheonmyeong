@@ -256,8 +256,8 @@ form.card{padding:18px 16px 16px}
 .pk.on .pk-ck{border-color:transparent;background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C)}
 .pk.on .pk-ck svg{opacity:1}
 .pk-note{font-size:10.5px;line-height:1.65;color:var(--mu);margin-top:9px;text-align:center}
-.buy{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;width:100%;padding:14px;border-radius:13px;
-  font-family:var(--serif);font-size:15px;font-weight:600;color:#0B0D14;text-decoration:none;
+.buy{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;width:100%;min-height:54px;padding:15px 14px;border-radius:13px;
+  font-family:var(--serif);font-size:15.5px;font-weight:600;color:#0B0D14;text-decoration:none;
   background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);
   box-shadow:0 14px 30px -14px rgba(230,199,125,.75),inset 0 1px 0 rgba(255,255,255,.5)}
 .buy svg{width:17px;height:17px;flex:none}
@@ -449,6 +449,106 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
 .fromShare b{color:var(--gold);font-family:var(--serif);font-weight:600}
 .fromShare button{display:block;margin-top:10px;color:var(--gold);font-size:13.5px;
   font-family:var(--serif);text-decoration:underline;text-underline-offset:3px}
+
+/* ── 실구매자 후기 (결과 직후 한 줄 · CTA 안 4건) ───────────────── */
+.trust{margin-top:14px;padding:12px 14px 13px;text-align:left;
+  border:1px solid rgba(230,199,125,.26);border-radius:14px;
+  background:linear-gradient(168deg,rgba(230,199,125,.10),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.trust-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.trust-h .st{color:var(--gold);font-size:11.5px;letter-spacing:1.6px;line-height:1}
+.trust-h b{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--tx)}
+.trust-h i{font-style:normal;font-size:10.2px;color:var(--mu)}
+.trust-q{margin:8px 0 0;font-family:var(--serif);font-size:12.4px;line-height:1.66;color:var(--tx)}
+.trust-m{margin:5px 0 0;font-size:10px;color:var(--mu)}
+.trust-go{display:inline-flex;align-items:center;gap:4px;margin-top:9px;font-size:11px;color:var(--gold);
+  border-bottom:1px solid rgba(230,199,125,.36);padding:0 1px 1px}
+
+.reviews{margin-top:16px;text-align:left}
+.rv-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rv-h .st{color:var(--gold);font-size:11.5px;letter-spacing:1.6px;line-height:1}
+.rv-h b{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--tx)}
+.rv-h i{margin-left:auto;font-style:normal;font-size:9.8px;color:var(--mu);white-space:nowrap}
+.rv-list{display:flex;gap:8px;margin-top:9px;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 1px 6px}
+.rv-list::-webkit-scrollbar{display:none}
+@media (min-width:560px){
+  .rv-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible;padding:0}
+}
+.rv-hint{margin:1px 0 0;font-size:9.6px;letter-spacing:.02em;color:var(--gold3);text-align:center}
+@media (min-width:560px){.rv-hint{display:none}}
+.rv{flex:0 0 84%;scroll-snap-align:start;border:1px solid var(--line2);border-radius:12px;
+  padding:10px 12px 11px;background:rgba(255,255,255,.03)}
+@media (min-width:560px){.rv{flex:none}}
+.rv-t{display:flex;align-items:center;gap:6px}
+.rv-t .st{color:var(--gold);font-size:10px;letter-spacing:1.1px;line-height:1}
+.rv-t b{font-family:var(--serif);font-size:10.4px;font-weight:600;color:var(--tx2);min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-t i{margin-left:auto;flex:none;font-style:normal;font-size:10px;color:rgba(243,235,220,.62)}
+.rv-q{margin:6px 0 0;font-family:var(--serif);font-size:12px;line-height:1.72;color:var(--tx)}
+.rv-src{margin-top:9px;font-size:9.4px;color:var(--gold3);text-align:center}
+
+/* ── 전체 18장 구성 미리보기 ─────────────────────────────────── */
+.toc{margin-top:9px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:linear-gradient(168deg,#171B29,#12151F 82%)}
+.toc-h{display:flex;align-items:baseline;gap:7px;padding:11px 13px;border-bottom:1px solid var(--line2);
+  background:rgba(230,199,125,.055)}
+.toc-h b{font-family:var(--serif);font-size:12.5px;font-weight:600;color:var(--tx)}
+.toc-h i{margin-left:auto;font-style:normal;font-size:9.8px;color:var(--gold2);white-space:nowrap}
+.toc-row{display:grid;grid-template-columns:38px 1fr;gap:0 10px;align-items:baseline;padding:8px 13px;
+  border-top:1px solid rgba(255,255,255,.055)}
+.toc-row:first-of-type{border-top:0}
+.toc-row .pg{font-family:var(--serif);font-size:10px;letter-spacing:.02em;color:var(--gold3);white-space:nowrap}
+.toc-row b{display:block;font-family:var(--serif);font-size:12.2px;font-weight:600;color:var(--tx2)}
+.toc-row i{display:block;font-style:normal;font-size:10.2px;line-height:1.58;color:var(--mu);margin-top:1px}
+.toc-row i b{display:inline;font-family:inherit;font-size:inherit;font-weight:600;color:var(--gold2)}
+.toc-row.key b{color:var(--tx)}
+.toc-row.key .pg{color:var(--gold)}
+
+/* ── 구매 안내 3칸 (보증) ───────────────────────────────────── */.assure{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}
+.assure div{font-size:9.6px;line-height:1.5;color:var(--mu);border:1px solid var(--line2);
+  border-radius:10px;padding:8px 4px;text-align:center;background:rgba(255,255,255,.02)}
+.assure b{display:block;font-family:var(--serif);font-size:10.4px;font-weight:600;color:var(--tx2);margin-bottom:2px}
+
+/* ── 주문 화면 4칸 미리 채우기 ─────────────────────────────── */
+.order4{margin-top:11px;padding:11px 13px 12px;border:1px solid var(--line2);border-radius:12px;
+  background:rgba(255,255,255,.025);text-align:left}
+.o4-h{display:flex;align-items:center;gap:8px}
+.o4-h b{font-family:var(--serif);font-size:11.6px;font-weight:600;color:var(--tx2)}
+.o4-h button{margin-left:auto;flex:none;min-height:32px;padding:5px 11px;border-radius:8px;
+  font-family:var(--sans);font-size:10.5px;font-weight:600;color:var(--gold);
+  border:1px solid rgba(230,199,125,.38);background:rgba(230,199,125,.08)}
+.o4-h button:active{background:rgba(230,199,125,.18)}
+.o4-g{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px}
+.o4-g span{min-width:0}
+.o4-g i{display:block;font-style:normal;font-size:9.2px;letter-spacing:.06em;color:var(--mu)}
+.o4-g b{display:block;margin-top:2px;font-family:var(--serif);font-size:12px;font-weight:600;color:var(--tx);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o4-note{margin:9px 0 0;font-size:9.8px;line-height:1.62;color:var(--mu)}
+
+/* ── 모바일 하단 고정 구매 바 ───────────────────────────────── */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(230,199,125,.3);
+  background:linear-gradient(180deg,rgba(11,13,20,.93),rgba(11,13,20,.99));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transform:translateY(112%);visibility:hidden;transition:transform .26s ease,visibility .26s ease}
+.sticky.on{transform:none;visibility:visible}
+.sticky-tx{min-width:0;flex:1;line-height:1.35}
+.sticky-tx b{display:block;font-family:var(--serif);font-size:12.4px;font-weight:600;color:var(--tx)}
+.sticky-tx i{display:block;font-style:normal;font-size:10.4px;color:var(--mu);margin-top:2px}
+.sticky-tx s{color:var(--mu);text-decoration:line-through}
+.sticky-tx em{font-style:normal;color:var(--gold);font-weight:600}
+.sticky-a{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:44px;padding:10px 16px;border-radius:11px;text-decoration:none;
+  font-family:var(--serif);font-size:13px;font-weight:600;color:#0B0D14;white-space:nowrap;
+  background:linear-gradient(160deg,#F2DCA6,#D9B468 58%,#C9A65C);
+  box-shadow:0 10px 22px -14px rgba(230,199,125,.95)}
+.sticky-a svg{width:13px;height:13px}
+.sticky-a:active{transform:translateY(1px)}
+body.sticky-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+@media (min-width:640px){.sticky{display:none}body.sticky-on{padding-bottom:calc(30px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.sticky{transition:none}}
 </style>
 </head>
 <body>
@@ -550,6 +650,17 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <button type="button" class="again" id="again">다른 생년월일로 다시 보기</button>
     </div>
 
+    <!-- 결과 직후 신뢰 한 조각 — 아래 후기 4건 중 한 문장만 -->
+    <div class="trust" id="trustStrip">
+      <div class="trust-h">
+        <span class="st" aria-hidden="true">★★★★★</span><b>5.0</b>
+        <i>네이버 스마트스토어 구매자 리뷰 4건</i>
+      </div>
+      <p class="trust-q">“사주를 좋아해서 많은 곳을 결제해봤는데 여기가 제일 잘 맞고 구체적으로 친절하게 설명을 잘해줌!!!”</p>
+      <p class="trust-m">db**** 님 · 2026.12.12 · A5 18장 리포트 구매</p>
+      <button type="button" class="trust-go" id="trustGo">후기 4건 보기 ↓</button>
+    </div>
+
     <section class="sec3" aria-labelledby="s3h">
       <div class="shead"><span class="n">03</span><h3 id="s3h">타고난 그릇</h3><span class="han">器</span></div>
       <p class="slead">총운·재물·직장·연애·건강을 함께 본 지수예요. 평균이 아니라, 한쪽이 크면 다른 쪽이 비는 그릇의 모양을 그대로 보여드려요.</p>
@@ -569,10 +680,16 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
 
     <div class="nextwrap">
       <p class="nexthead">리포트에서 이어지는 장</p>
-      <div class="next">
-        <div class="nx"><span class="n">04</span><b>2027 신년운세</b><i>올해의 흐름과 조심할 달</i></div>
-        <div class="nx"><span class="n">05</span><b>월별 흐름 · 길일</b><i>이사·계약·면접에 좋은 날</i></div>
-        <div class="nx"><span class="n">06</span><b>재물 · 직장 · 연애 처방</b><i>영역별로 무엇을 먼저 할지</i></div>
+
+      <!-- 전체 18장 구성 — 무료에서 못 본 몫을 장수와 함께 -->
+      <div class="toc">
+        <div class="toc-h"><b>전체 18장에 담기는 것</b><i>A5 PDF · 1인 기준</i></div>
+        <div class="toc-row"><span class="pg">1장</span><span><b>표지</b><i>이름·생년월일과 일주 수호 캐릭터 금박 메달리온</i></span></div>
+        <div class="toc-row"><span class="pg">2장</span><span><b>序 총운 — 평생과 2027</b><i>강약·用神과 이 사주에 필요한 기운, 평생 총운과 올해</i></span></div>
+        <div class="toc-row key"><span class="pg">8장</span><span><b>평생사주</b><i>타고난 기질과 그림자 · 사주원국 8자 · 오행의 균형과 실전 포인트 · <b>10년 대운 9구간</b> · 십신과 배우자 자리 · 적성과 재물 그릇 · 일과 돈 실전 노트</i></span></div>
+        <div class="toc-row key"><span class="pg">3장</span><span><b>2027 정미년</b><i>신년 총운 · 재물·직장·연애·건강 0~100점 · 분야별 풀이 · <b>1~12월 월별 흐름</b></i></span></div>
+        <div class="toc-row key"><span class="pg">3장</span><span><b>개운 · 지정일</b><i><b>행운 컬러·숫자·방위</b>와 7일 체크리스트 · 오늘·지정일 운세 · 이사·계약·면접 길일과 추천 시간대</i></span></div>
+        <div class="toc-row"><span class="pg">1장</span><span><b>부록</b><i>일주·용신·대운·십신·삼재 — 리포트에 나오는 말 풀이</i></span></div>
       </div>
     </div>
   </section>
@@ -581,6 +698,35 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
     <span class="tag">천명록 리포트</span>
     <h2>여기까지가 무료 맛보기예요.<br>전체 18장 리포트에서 이어집니다.</h2>
     <p class="desc">사주 원국 8자와 오행의 균형, 10년 <b>대운 지도</b>, <b>2027 신년운세</b>, 월별 흐름, 이사·계약·면접에 좋은 <b>길일</b>까지 한 번에 PDF로 받아보세요.</p>
+
+    <!-- 실제 스마트스토어 리뷰 4건 — 문장은 원문 그대로(긴 문장만 …로 생략) -->
+    <div class="reviews" id="reviews">
+      <div class="rv-h">
+        <span class="st" aria-hidden="true">★★★★★</span><b>받아보신 분들</b>
+        <i>리뷰 4건 · 전부 5점</i>
+      </div>
+      <div class="rv-list">
+        <div class="rv">
+          <div class="rv-t"><span class="st" aria-hidden="true">★★★★★</span><b>db****</b><i>26.12.12</i></div>
+          <p class="rv-q">사주를 좋아해서 많은 곳을 결제해봤는데 여기가 제일 잘 맞고 구체적으로 친절하게 설명을 잘해줌!!!</p>
+        </div>
+        <div class="rv">
+          <div class="rv-t"><span class="st" aria-hidden="true">★★★★★</span><b>meis****</b><i>26.12.13</i></div>
+          <p class="rv-q">생년월일만 입력하면 바로 볼 수 있어서 간편했고, 풀이가 어렵지 않고 술술 읽혀서 좋았어요.</p>
+        </div>
+        <div class="rv">
+          <div class="rv-t"><span class="st" aria-hidden="true">★★★★★</span><b>wnsg******</b><i>26.12.13</i></div>
+          <p class="rv-q">뻔하고 두루뭉술한 좋은 말만 잔뜩 써놓는 경우가 많은데, 여기는 제 사주 원국에 어떤 기운이 많고 부족한지 … 쉽게 풀어줘서 좋았어요.</p>
+        </div>
+        <div class="rv">
+          <div class="rv-t"><span class="st" aria-hidden="true">★★★★★</span><b>re****</b><i>26.12.11</i></div>
+          <p class="rv-q">구성이 군더더기 없이 깔끔하고 … 현실적인 행동 기준을 제시해 주어 읽기 좋았습니다.</p>
+        </div>
+      </div>
+      <p class="rv-hint">후기 4건 · 옆으로 넘겨 보세요 →</p>
+      <p class="rv-src">네이버 스마트스토어 <b>천명록 2027 사주 리포트</b> 구매자 후기 · 2026.12.11~12.13</p>
+    </div>
+
     <div class="upd">🕐 <b>같은 시각에 태어나도, 서울과 부산의 해는 8분 다르게 뜹니다</b><br><em>출생 지역·서머타임 보정 업데이트 — 서울 -32분, 부산 -24분, 제주 -34분. 지역을 모르면 동경 127.5°(-30분)로, 1954~61년생은 당시 표준시까지 반영해요.</em></div>
     <div class="eb"><span class="eb-b">~12/31 얼리버드 50%</span><span class="eb-t">12/31 23:59까지 · 이후 정가로 돌아갑니다</span></div>
     <div class="packs" id="packs" role="radiogroup" aria-label="리포트 인원 구성">
@@ -606,9 +752,24 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </a>
     <a class="buy2" id="buy2" href="#" target="_blank" rel="noopener" hidden>재능넷에서 주문하기 · 5,000원</a>
+    <div class="assure">
+      <div><b>결제 후 1일 이내</b>네이버 톡톡으로 PDF</div>
+      <div><b>제작 전</b>취소·환불 가능</div>
+      <div><b>오탈자 1회</b>무료 수정</div>
+    </div>
+    <!-- 주문 화면에서 같은 값을 다시 적어야 하므로, 방금 넣은 값을 그대로 보여 준다 -->
+    <div class="order4" id="order4" hidden>
+      <div class="o4-h"><b>주문 화면에 적을 4칸</b><button type="button" id="copyOrder">복사</button></div>
+      <div class="o4-g">
+        <span><i>이름</i><b id="o4Name">—</b></span>
+        <span><i>생년월일 · 양력/음력</i><b id="o4Birth">—</b></span>
+        <span><i>태어난 시각</i><b id="o4Time">—</b></span>
+        <span><i>성별</i><b id="o4Sex">—</b></span>
+      </div>
+      <p class="o4-note">방금 무료로 본 값 그대로예요. 주문 화면 4칸에 같은 값을 넣으면 사주가 어긋나지 않아요. 출생 지역은 판매자가 주문 후 톡톡으로 여쭤봐요.</p>
+    </div>
     <p class="fine" id="fineNote">네이버 스마트스토어에서 인원 옵션을 1인(18장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.</p>
   </section>
-
   <!-- 자매 상품 · 강아지·고양이 사주 무료 맛보기 (한 페이지에서 토글로 전환) -->
   <a class="mcross" href="./meongmyeong/" id="meongBanner">
     <span class="mcross-em" aria-hidden="true">🐾</span>
@@ -623,6 +784,18 @@ footer .sig{font-family:var(--serif);font-size:10px;letter-spacing:.3em;color:va
     <p>이 페이지의 계산은 전통 명리학의 절기·60갑자 규칙을 프로그램으로 계산한 참고용이에요. 사람의 하루를 정해 주는 답은 아니니 재미와 생각할 거리로만 봐 주세요.</p>
     <p class="sig">천명록 · 四柱命理 · 2027 丁未</p>
   </footer>
+</div>
+
+<!-- 모바일 하단 고정 구매 바 — 무료 결과가 나온 뒤에만 뜨다 -->
+<div class="sticky" id="stickyBar" aria-hidden="true">
+  <div class="sticky-tx" id="stickyTx">
+    <b>A5 18장 사주 리포트</b>
+    <i><s>10,000원</s> <em>5,000원</em> · ~12/31</i>
+  </div>
+  <a class="sticky-a" id="stickyBuy" href="#" target="_blank" rel="noopener">
+    <span>받아보기</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+  </a>
 </div>
 
 <script>
@@ -1880,6 +2053,7 @@ const HOURS = [
     }
     try { history.replaceState(null, '', shareURL()); } catch (e) { }
     $('#fromShare').classList.remove('on');
+    updateOrderCard();
     var r = $('#result');
     r.querySelector('.rcard').style.animation = 'none';
     void r.offsetWidth;
@@ -1947,6 +2121,7 @@ const HOURS = [
     if (!render()) { $('#result').hidden = true; return; }
     $('#result').hidden = false;
     $('#fromShare').classList.add('on');
+    updateOrderCard();
     $('#rLabel').textContent = '이 결과를 보낸 분의 수호 캐릭터';
     if (window.gtagEvent) window.gtagEvent('saju_shared_open', { hour_known: form.time === '' ? 'unknown' : 'known' });
     setTimeout(function () {
@@ -2430,12 +2605,15 @@ const HOURS = [
   /* ---------- 인원 구성 선택 (1·2·3인) ---------- */
   var TIERS = {
     '1': { head: '얼리버드 5,000원', cap: '1인 · PDF 18장 기준 · 정가 10,000원', price: '5,000',
+           short: 'A5 18장 사주 리포트', old: '10,000',
            cta: '내 사주 18장 5,000원으로 받기',
            fine: '네이버 스마트스토어에서 인원 옵션을 1인(18장)으로 고르고 주문하시면 모바일에 맞춘 A5 PDF 파일로 보내드려요. 생년월일과 태어난 시각, 1명분만 있으면 바로 시작할 수 있어요.' },
     '2': { head: '얼리버드 9,000원', cap: '2인 · A5 26~27장 기준 · 정가 14,000원', price: '9,000',
+           short: 'A5 26~27장 2인 합본', old: '14,000',
            cta: '커플·부부 2인 합본 9,000원으로 받기',
            fine: '네이버 스마트스토어에서 인원 옵션을 2인(27장)으로 고르고 주문하시면 두 분 리포트를 A5 PDF 한 파일로 합본해 보내드려요. 함께 보실 분의 생년월일과 태어난 시각도 알려주세요.' },
     '3': { head: '얼리버드 12,000원', cap: '3인 · A5 55장 기준 · 정가 17,000원', price: '12,000',
+           short: 'A5 55장 3인 합본', old: '17,000',
            cta: '가족·지인 3인 합본(55장) 12,000원으로 받기',
            fine: '네이버 스마트스토어에서 인원 옵션을 3인(55장)으로 고르고 주문하시면 세 분 리포트 3부를 맨 앞 ‘한눈에 비교’ 1장과 함께 A5 PDF 한 파일로 보내드려요. 세 분의 생년월일과 태어난 시각, 출생 지역을 알려주세요.' }
   };
@@ -2443,6 +2621,7 @@ const HOURS = [
   var pkBtns = pkWrap ? Array.prototype.slice.call(pkWrap.querySelectorAll('.pk')) : [];
   var packsHead = $('#packsHead'), packsCap = $('#packsCap');
   var buyLabel = $('#buyLabel'), fineNote = $('#fineNote');
+  var stickyBar = $('#stickyBar'), stickyBuy = $('#stickyBuy'), stickyTx = $('#stickyTx');
 
   function pickTier(t, track) {
     var d = TIERS[t];
@@ -2456,6 +2635,8 @@ const HOURS = [
     if (packsHead) packsHead.textContent = d.head;
     if (packsCap) packsCap.textContent = d.cap;
     if (buyLabel) buyLabel.textContent = d.cta;
+    if (stickyTx) stickyTx.innerHTML = '<b>' + d.short + '</b><i><s>' + d.old + '원</s> <em>'
+      + d.price + '원</em> · ~12/31</i>';
     if (fineNote) fineNote.textContent = d.fine;
     if (buy2 && !buy2.hidden) buy2.textContent = '재능넷에서 주문하기 · ' + d.price + '원';
     buy.setAttribute('data-tier', t);
@@ -2486,6 +2667,102 @@ const HOURS = [
   }
   if (buy) buy.addEventListener('click', function () { trackCta('smartstore'); });
   if (buy2) buy2.addEventListener('click', function () { trackCta('jaenung'); });
+
+  /* ---------- 모바일 하단 고정 구매 바 ---------- */
+  if (stickyBar && stickyBuy) {
+    stickyBuy.setAttribute('href', CFG.ctaUrl);
+    stickyBuy.addEventListener('click', function () { trackCta('sticky'); });
+    var resBox = $('#result'), stickyOn = false;
+    function stickySet(on) {
+      if (on === stickyOn) return;
+      stickyOn = on;
+      stickyBar.classList.toggle('on', on);
+      stickyBar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      document.body.classList.toggle('sticky-on', on);
+    }
+    function stickyCheck() {
+      if (!resBox || resBox.hidden) { stickySet(false); return; }
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      var rTop = resBox.getBoundingClientRect().top + y;
+      var bb = buy.getBoundingClientRect();
+      var buyVisible = bb.bottom > 70 && bb.top < window.innerHeight - 10;
+      stickySet(y > rTop + 320 && !buyVisible);
+    }
+    window.addEventListener('scroll', stickyCheck, { passive: true });
+    window.addEventListener('resize', stickyCheck);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { stickyCheck(); });
+      }, { threshold: 0 }).observe(resBox || document.body);
+    }
+    stickyCheck();
+  }
+
+  /* ---------- 후기 블록 노출 (review_view) ---------- */
+  var rvBox = $('#reviews');
+  if (rvBox && window.IntersectionObserver && window.gtagEvent) {
+    var rvSeen = false;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !rvSeen) { rvSeen = true; window.gtagEvent('review_view', { where: 'cta' }); }
+      });
+    }, { threshold: .4 }).observe(rvBox);
+  }
+
+  /* ---------- 주문 화면 4칸 미리보기 (무료로 본 값 그대로) ---------- */
+  var order4 = $('#order4'), copyOrder = $('#copyOrder');
+  function sigTimeLabel() {
+    if (form.time === '') return '모름';
+    if (form.exact) return form.exact;
+    for (var i = 0; i < TIME_OPTS.length; i++) {
+      if (TIME_OPTS[i].v === form.time) return TIME_OPTS[i].t.split(' ')[0] + ' (' + (+TIME_OPTS[i].v) + '시경)';
+    }
+    return '모름';
+  }
+  function updateOrderCard() {
+    if (!order4) return;
+    var shared = $('#fromShare') && $('#fromShare').classList.contains('on');
+    if (shared || !form.date) { order4.hidden = true; return; }
+    order4.hidden = false;
+    var nm = form.name.trim();
+    var birth = form.date.replace(/-/g, '.') + ' '
+      + (form.cal === 'l' ? (form.leap ? '음력 윤달' : '음력') : '양력');
+    var tm = sigTimeLabel(), sx = form.sex === 'f' ? '여' : '남';
+    $('#o4Name').textContent = nm || '이름(안 적었어도 괜찮아요)';
+    $('#o4Birth').textContent = birth;
+    $('#o4Time').textContent = tm;
+    $('#o4Sex').textContent = sx;
+    order4.setAttribute('data-copy', [nm, birth, tm, sx].filter(Boolean).join('\n'));
+  }
+  if (copyOrder) {
+    copyOrder.addEventListener('click', function () {
+      var txt = order4.getAttribute('data-copy') || '';
+      function done() {
+        copyOrder.textContent = '복사됨 ✓';
+        setTimeout(function () { copyOrder.textContent = '복사'; }, 1800);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
+
+  /* 결과 직후 신뢰 블록 → CTA 안 후기로 이동 */
+  var trustGo = $('#trustGo');
+  if (trustGo && rvBox) {
+    trustGo.addEventListener('click', function () {
+      var y = rvBox.getBoundingClientRect().top + window.pageYOffset - 70;
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+    });
+  }
 
   /* 2027 丁未 — 오늘 기준 연도 표기는 항상 2027 리포트 */
 })();
