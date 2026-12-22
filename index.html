@@ -198,6 +198,9 @@ form.card{padding:18px 16px 16px}
 .r-year p{font-family:var(--serif);font-size:15px;line-height:1.6;color:var(--tx);margin-top:5px;font-weight:500}
 .r-more{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative}
 .r-more span{font-size:10.5px;color:var(--mu);border:1px dashed var(--line2);border-radius:6px;padding:3px 8px}
+.ask1{margin-top:14px;padding:14px;border:1px solid var(--line2);border-radius:13px;text-align:center;font-size:13px;line-height:1.7;color:var(--tx2)}
+.ask1 b{display:block;color:var(--tx);font-size:14px}.ask1 span{display:block}
+.ask1 a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .again{display:block;margin:12px auto 0;font-size:11.5px;color:var(--mu);text-decoration:underline;text-underline-offset:3px}
 
 /* cta */
@@ -650,6 +653,12 @@ body.sticky-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
       <button type="button" class="again" id="again">다른 생년월일로 다시 보기</button>
     </div>
 
+    <div class="trust" id="yearNext">
+      <div class="trust-h"><b>나의 2027년, 조금 더</b></div>
+      <p class="trust-q" id="yrFree"></p>
+      <p class="trust-m">1~12월 월별 흐름과 이사·계약·면접 길일은 18장 리포트에서 이어져요.</p>
+      <button type="button" class="trust-go" id="yrGo">리포트 구성·가격 보기 ↓</button>
+    </div>
     <!-- 결과 직후 신뢰 한 조각 — 아래 후기 4건 중 한 문장만 -->
     <div class="trust" id="trustStrip">
       <div class="trust-h">
@@ -752,6 +761,11 @@ body.sticky-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
     </a>
     <a class="buy2" id="buy2" href="#" target="_blank" rel="noopener" hidden>재능넷에서 주문하기 · 5,000원</a>
+    <div class="ask1">
+      <b>궁금한 게 딱 하나라면</b>
+      <span>카카오톡으로 질문 1개 · 2,900원 (유료, 선입금)</span>
+      <a id="askKakao" href="https://pf.kakao.com/_FuLDX/chat" target="_blank" rel="noopener">카카오톡으로 질문하기 →</a>
+    </div>
     <div class="assure">
       <div><b>결제 후 1일 이내</b>네이버 톡톡으로 PDF</div>
       <div><b>제작 전</b>취소·환불 가능</div>
@@ -2425,10 +2439,10 @@ const HOURS = [
     love: ['속도를 늦출 때', '천천히 깊어지는', '관계가 자리 잡는'],
     health: ['쉬는 법이 약한', '관리가 답인', '무리하면 신호가 먼저']
   };
-  var LB_TOTAL_KW = ['채워 가는 그릇', '고른 그릇', '판을 여는 그릇'];
+  var LB_TOTAL_KW = ['채워 가는 그릇', '오래가는 그릇', '판을 여는 그릇'];
   var LB_TOTAL_D = [
-    '한 곳이 크게 열린 대신 다른 쪽이 낮은, 기울어진 그릇이에요. 판을 넓히면 힘이 흩어지니 한 자리를 끝까지 완성하는 쪽이 남아요.',
-    '어느 한 곳도 무너지지 않고 골고루 받쳐 주는 그릇이에요. 크게 튀는 자리는 없지만 오래 버티는 힘이 있어 시간이 지날수록 값이 올라가요.',
+    '아직 채울 자리가 남은 그릇이에요. 판을 넓히면 힘이 흩어지니 한 자리를 끝까지 완성하는 쪽이 남아요.',
+    '바탕이 안정적인 그릇이에요. 단번에 튀기보다 오래 버티는 힘이 있어 시간이 지날수록 값이 올라가요.',
     '밀어붙이는 힘과 받아 주는 힘이 함께 있어요. 새 일을 열거나 자리를 옮기는 쪽으로 움직일수록 값이 올라가고, 같은 자리에 머물면 답답해져요.'
   ];
   var LB_TOTAL_P = [
@@ -2449,9 +2463,9 @@ const HOURS = [
   }
   function lbMoney(A, v) {
     var c = A.groups[2], b = lbBand(v);
-    var d = c === 0 ? '재성이 한 자리도 없어요. 벌이는 힘보다 쓰는 습관에서 재산이 갈리니, 씀씀이를 먼저 정리하면 그릇이 커져요.'
-      : c <= 2 ? '재성이 ' + c + '자리, 벌이는 길이 좁지 않아요. 들어오는 돈보다 새는 곳을 막는 관리가 재산을 갈라요.'
-        : '재성이 ' + c + '자리로 넉넉해요. 크게 벌 수 있지만 크게 새기도 하니, 옮겨 두는 규칙을 먼저 세우세요.';
+    var d = c === 0 ? '사주에 돈을 뜻하는 글자가 없어요. 벌이는 힘보다 쓰는 습관에서 재산이 갈리니, 씀씀이를 먼저 정리하면 그릇이 커져요.'
+      : c <= 2 ? '사주에 돈을 뜻하는 글자가 ' + c + '개예요. 벌이는 길이 좁지 않아요. 들어오는 돈보다 새는 곳을 막는 관리가 재산을 갈라요.'
+        : '사주에 돈을 뜻하는 글자가 ' + c + '개로 넉넉해요. 크게 벌 수 있지만 크게 새기도 하니, 옮겨 두는 규칙을 먼저 세우세요.';
     var p = c === 0 ? '고정 지출부터 줄이고 수입은 한 계좌로 모으기'
       : c <= 2 ? '들어온 돈의 3할은 따로 떼어 두기'
         : '큰 결제는 하루 묵히고, 투자는 나눠서';
@@ -2459,9 +2473,9 @@ const HOURS = [
   }
   function lbWork(A, v) {
     var c = A.groups[3], b = lbBand(v);
-    var d = c === 0 ? '관성이 없어 시키는 일보다 내가 만든 판에서 힘을 내요. 소속보다 결과물로 평가받는 자리가 맞아요.'
-      : c <= 2 ? '관성이 ' + c + '자리, 맡은 일을 조용히 끝내는 방식이 인정으로 돌아오는 구조예요.'
-        : '관성이 ' + c + '자리로 무거워요. 일이 몰릴수록 집중이 살아나지만 혼자 다 지면 회복이 늦어요.';
+    var d = c === 0 ? '직장·책임을 뜻하는 글자가 없어서, 시키는 일보다 내가 만든 판에서 힘을 내요. 소속보다 결과물로 평가받는 자리가 맞아요.'
+      : c <= 2 ? '직장·책임을 뜻하는 글자가 ' + c + '개예요. 맡은 일을 조용히 끝내는 방식이 인정으로 돌아오는 구조예요.'
+        : '직장·책임을 뜻하는 글자가 ' + c + '개로 많아요. 일이 몰릴수록 집중이 살아나지만 혼자 다 지면 회복이 늦어요.';
     var p = c === 0 ? '내 이름이 걸린 일을 하나 만들어 두기'
       : c <= 2 ? '어려운 일에 먼저 손들기'
         : '주 1회는 일을 나눠 맡기고 빈 시간을 지키기';
@@ -2470,8 +2484,8 @@ const HOURS = [
   function lbLove(A, P, v) {
     var b = lbBand(v), sal = salList(P, A), ch = natalChung(P);
     var d = sal.indexOf('도화') >= 0
-      ? '도화가 있어 첫인상의 힘이 세요. 끌림이 빠른 만큼 상대를 빨리 판단해 버리는 것이 약점이에요.'
-      : ch ? '원국에 ' + ch + '처럼 부딪히는 자리가 있어 끌림은 빠른데 안정은 늦게 와요.'
+      ? '사람을 끄는 기운(도화)이 있어 첫인상의 힘이 세요. 끌림이 빠른 만큼 상대를 빨리 판단해 버리는 것이 약점이에요.'
+      : ch ? '사주 안에 서로 부딪히는 글자(' + ch + ')가 있어 끌림은 빠른데 안정은 늦게 와요.'
         : '한 번 마음을 열면 오래 가는 쪽이에요. 다만 표현이 늦어 상대가 먼저 지칠 수 있어요.';
     var p = b === 0 ? '호감은 바로 표현하고, 결정은 세 번 만난 뒤에'
       : b === 1 ? '좋으면 말로, 아쉬우면 그 자리에서 말하기'
@@ -2499,7 +2513,7 @@ const HOURS = [
     var h = '<div class="lb-total">'
       + '<span class="k">總 運 · 타고난 그릇</span>'
       + '<div class="row"><b><span id="lbTotalNum">0</span><i>/100</i></b><span class="gr">' + lbGrade(L.total) + '</span></div>'
-      + '<div class="track"><i class="pin" style="left:' + Math.max(2, Math.min(99, L.total)) + '%"></i></div>'
+      + '<div class="track"><i class="pin" style="left:' + Math.max(1, Math.min(99, (L.total - 60) / 40 * 100)) + '%"></i></div>'
       + '<div class="scale"><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>'
       + '<p class="line"><b>' + LB_TOTAL_KW[tb] + '</b> — ' + LB_TOTAL_D[tb] + '</p>'
       + '<p class="presc">올해의 처방 · <b>' + LB_TOTAL_P[tb] + '</b></p>'
@@ -2519,7 +2533,7 @@ const HOURS = [
     var arr = [['총운', L.total], ['재물', L.money], ['직장', L.work], ['연애', L.love], ['건강', L.health]];
     var sorted = arr.slice().sort(function (a, b) { return b[1] - a[1]; });
     var top = sorted[0], low = sorted[4], gap = top[1] - low[1];
-    var bal = gap >= 18 ? '힘이 한쪽에 몰린 구조예요. 낮은 쪽을 조금만 채워도 전체가 훨씬 편해져요.'
+    var bal = gap >= 18 ? '두 영역의 차이가 큰 편이에요. 낮은 쪽을 조금만 채워도 전체가 훨씬 편해져요.'
       : gap >= 10 ? '한쪽으로 기운 편이에요. 높은 쪽을 더 키우기보다 낮은 쪽을 받쳐 주세요.'
         : '다섯 영역이 고르게 퍼진 구조예요. 어디를 밀어도 무리가 적어요.';
     h += '<div class="lband"><div><span class="k">強 점</span><div class="v"><b>' + sorted[0][0] + ' ' + sorted[0][1] + '</b> · ' + sorted[1][0] + ' ' + sorted[1][1] + '</div></div>'
@@ -2590,6 +2604,8 @@ const HOURS = [
       return list.map(function (t) { return '<p class="rp-l">' + t + '</p>'; }).join('');
     }
     clear.innerHTML = ps(rpChop(ch.d, 20, 3));
+    var yf = $('#yrFree');
+    if (yf) yf.textContent = (String(TG_TEXT[tg].total).match(/[^.]+\./g) || []).slice(1, 3).join('').trim();
     blur.innerHTML = ps(rpChop(TG_TEXT[tg].total, 20, 3));
   }
 
@@ -2617,6 +2633,20 @@ const HOURS = [
            cta: '가족·지인 3인 합본(55장) 12,000원으로 받기',
            fine: '네이버 스마트스토어에서 인원 옵션을 3인(55장)으로 고르고 주문하시면 세 분 리포트 3부를 맨 앞 ‘한눈에 비교’ 1장과 함께 A5 PDF 한 파일로 보내드려요. 세 분의 생년월일과 태어난 시각, 출생 지역을 알려주세요.' }
   };
+  var NEWYEAR = Date.now() >= Date.UTC(2027, 0, 1, 0, 0);
+  if (NEWYEAR) {
+    ['1', '2', '3'].forEach(function (k) {
+      var x = TIERS[k];
+      x.cta = x.cta.replace(x.price, x.old); x.price = x.old;
+      x.head = x.old + '원'; x.cap = x.cap.replace(/ · 정가.*$/, '');
+      var c = document.querySelector('.pk[data-tier="' + k + '"]');
+      c.querySelector('.pk-p').textContent = x.old + '원';
+      c.querySelector('.pk-old').remove();
+      var u = c.querySelector('.pk-c b'); u.textContent = u.textContent.replace(/ · 1인당.*$/, '');
+    });
+    $('.eb').remove();
+    $('.pk-note').textContent = '세 구성 모두 A5 PDF 한 파일로 보내드려요.';
+  }
   var pkWrap = $('#packs');
   var pkBtns = pkWrap ? Array.prototype.slice.call(pkWrap.querySelectorAll('.pk')) : [];
   var packsHead = $('#packsHead'), packsCap = $('#packsCap');
@@ -2635,8 +2665,8 @@ const HOURS = [
     if (packsHead) packsHead.textContent = d.head;
     if (packsCap) packsCap.textContent = d.cap;
     if (buyLabel) buyLabel.textContent = d.cta;
-    if (stickyTx) stickyTx.innerHTML = '<b>' + d.short + '</b><i><s>' + d.old + '원</s> <em>'
-      + d.price + '원</em> · ~12/31</i>';
+    if (stickyTx) stickyTx.innerHTML = '<b>' + d.short + '</b><i>' + (NEWYEAR ? '' : '<s>' + d.old + '원</s> ') + '<em>'
+      + d.price + '원</em>' + (NEWYEAR ? '' : ' · ~12/31') + '</i>';
     if (fineNote) fineNote.textContent = d.fine;
     if (buy2 && !buy2.hidden) buy2.textContent = '재능넷에서 주문하기 · ' + d.price + '원';
     buy.setAttribute('data-tier', t);
@@ -2667,6 +2697,15 @@ const HOURS = [
   }
   if (buy) buy.addEventListener('click', function () { trackCta('smartstore'); });
   if (buy2) buy2.addEventListener('click', function () { trackCta('jaenung'); });
+  var askK = $('#askKakao');
+  if (askK) askK.addEventListener('click', function () {
+    if (window.gtagEvent) window.gtagEvent('kakao_click', { value: 2900, currency: 'KRW' });
+  });
+  var yrGo = $('#yrGo');
+  if (yrGo) yrGo.addEventListener('click', function () {
+    if (window.gtagEvent) window.gtagEvent('report_jump', {});
+    $('.cta').scrollIntoView({ behavior: 'smooth' });
+  });
 
   /* ---------- 모바일 하단 고정 구매 바 ---------- */
   if (stickyBar && stickyBuy) {
