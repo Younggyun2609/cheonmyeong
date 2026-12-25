@@ -93,6 +93,8 @@ h1,h2,h3,p{margin:0}
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:13.2px;line-height:1.78;color:var(--tx2);margin:13px auto 0;max-width:380px}
 .sub b{color:var(--gold);font-weight:600}
+.zline{font-size:13.2px;line-height:1.7;color:var(--tx);margin:12px auto 0;max-width:380px}
+.zline b{color:var(--gold);font-weight:600}
 .orn{margin:20px auto 0;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--gold3)}
 .orn i{display:block;width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold3))}
 .orn i:last-child{background:linear-gradient(90deg,var(--gold3),transparent)}
@@ -574,6 +576,7 @@ body.sticky-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
     <p class="kick">2027 丁未 · 60갑자 수호 캐릭터</p>
     <h1>내 사주를 지키는<br><em>수호 캐릭터</em>를 만나보세요</h1>
     <p class="sub">이름과 생년월일만 넣으면, 태어난 날의 일주(日柱)가 지닌 60갑자 수호 캐릭터와 <b>타고난 그릇 점수</b>, 2027년의 한 줄을 무료로 보여드려요.</p>
+    <p class="zline">띠 운세 보고 오셨나요?<br>생년월일을 넣으면 <b>내 사주로 더 자세히</b> 봐 드려요.</p>
     <div class="orn"><i></i><span>四柱 命理</span><i></i></div>
   </section>
 
@@ -737,7 +740,7 @@ body.sticky-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
     </div>
 
     <div class="upd">🕐 <b>같은 시각에 태어나도, 서울과 부산의 해는 8분 다르게 뜹니다</b><br><em>출생 지역·서머타임 보정 업데이트 — 서울 -32분, 부산 -24분, 제주 -34분. 지역을 모르면 동경 127.5°(-30분)로, 1954~61년생은 당시 표준시까지 반영해요.</em></div>
-    <div class="eb"><span class="eb-b">~12/31 얼리버드 50%</span><span class="eb-t">12/31 23:59까지 · 이후 정가로 돌아갑니다</span></div>
+    <div class="eb"><span class="eb-b">~12/31 얼리버드 50%</span><span class="eb-t">1/1 오전 9시까지 · 이후 정가로 돌아갑니다</span></div>
     <div class="packs" id="packs" role="radiogroup" aria-label="리포트 인원 구성">
       <div class="packs-h"><b id="packsHead">얼리버드 5,000원</b><i id="packsCap">1인 · PDF 18장 기준</i></div>
       <div class="pk-list">
@@ -754,7 +757,7 @@ body.sticky-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
         <span class="pk-c"><b>A5 55장 · 1인당 4,000원</b><br>세 분 각자 18장 전체 리포트 3부 + 맨 앞 '한눈에 비교' 1장</span>
       </button>
       </div>
-      <p class="pk-note">함께 볼수록 1인당 5,000 → 4,500 → 4,000원. 세 구성 모두 A5 PDF 한 파일로 보내드려요.<br>12/31 23:59가 지나면 정가 10,000 · 14,000 · 17,000원으로 돌아갑니다.</p>
+      <p class="pk-note">함께 볼수록 1인당 5,000 → 4,500 → 4,000원. 세 구성 모두 A5 PDF 한 파일로 보내드려요.<br>1월 1일 오전 9시부터 정가 10,000 · 14,000 · 17,000원으로 돌아갑니다.</p>
     </div>
     <a class="buy" id="buy" href="#" target="_blank" rel="noopener">
       <span id="buyLabel">내 사주 18장 5,000원으로 받기</span>
@@ -2041,7 +2044,10 @@ const HOURS = [
     $('#rTags').innerHTML = ch.g.map(function (t) { return '<span>#' + t + '</span>'; }).join('');
     $('#rLine').textContent = TG_TEXT[tg].line + '.';
     var nm = form.name.trim();
-    $('#rLabel').textContent = nm ? nm + ' 님의 수호 캐릭터' : '당신의 수호 캐릭터';
+    var lu = solarToLunar(sy, sm, sd);
+    var zo = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'][P.year[1]] + '띠' +
+      (lu && (lu.y + 8) % 12 !== P.year[1] ? '(입춘 기준)' : '');
+    $('#rLabel').textContent = (nm ? nm + ' 님의 수호 캐릭터' : '당신의 수호 캐릭터') + ' · ' + zo;
     $('#hfName').textContent = nm || '이름 없음';
     $('#hfIlju').textContent = STEM_A[P.day[0]] + BRANCH_A[P.day[1]];
     $('#hfCls').textContent = ['신약', '중화', '신강'][A.cls];
