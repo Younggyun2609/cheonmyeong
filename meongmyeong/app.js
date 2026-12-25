@@ -671,6 +671,57 @@
               fine: '상품 페이지에서 정보 5칸을 적으면 ‘구성’이 열려요. ‘다묘·가족 합본(26~30장)’을 고르면 두 번째 아이 정보는 주문 후 톡톡으로 받아요.' }
     };
     function plansFor() { return NYANG.isCat() ? CAT_PLANS : PLANS; }
+    /* ---------- 얼리버드 50% → 정가 자동 전환 (2027-01-01 09:00 KST = 00:00 UTC) ----------
+       천명록(index.html)의 NEWYEAR 전환과 같은 시각·규칙이다. 그 시각이 지나면 .eb 배지·.pk-old·<s> 취소선·
+       얼리버드 문구를 걷어내고 구성 카드·구매 버튼·안내 문구를 정가 10,000 · 14,000 · 17,000원으로 바꾼다. */
+    var NEWYEAR = Date.now() >= Date.UTC(2027, 0, 1, 0, 0);
+    if (NEWYEAR) {
+      var EARLY = { '12': '5,000', '20': '9,000', '30': '12,000' };
+      var FULL = { '12': '10,000', '20': '14,000', '30': '17,000' };
+      [PLANS, CAT_PLANS].forEach(function (set) {
+        ['12', '20', '30'].forEach(function (k) {
+          var x = set[k];
+          x.cta = x.cta.replace(EARLY[k] + '원', FULL[k] + '원');
+          x.head = FULL[k] + '원';
+        });
+      });
+      $$('#packs .pk[data-plan]').forEach(function (c) {
+        var k = c.getAttribute('data-plan');
+        var p = c.querySelector('.pk-p'), old = c.querySelector('.pk-old');
+        if (p) p.textContent = FULL[k] + '원';
+        if (old) old.parentNode.removeChild(old);
+      });
+      var eb = $('.price-hero .eb');
+      if (eb) eb.parentNode.removeChild(eb);
+      var pnote = $('.pk-note');
+      if (pnote) {
+        ['data-html-dog', 'data-html-cat'].forEach(function (a) {
+          var v = pnote.getAttribute(a);
+          if (v) pnote.setAttribute(a, v.replace(/<br>(?:12\/31|1\/1|1월 1일)[\s\S]*$/, ''));
+        });
+      }
+      /* 결과 화면 가격표(.pricing) — 기간 안내·얼리버드 뱃지·취소선을 걷고 정가만 남긴다 */
+      $$('.pricing p.tiny.center').forEach(function (el) {
+        if (/얼리버드|이후 정가/.test(el.textContent)) el.parentNode.removeChild(el);
+      });
+      $$('.pricing .price-card').forEach(function (card) {
+        var b = card.querySelector('[data-plan]');
+        var k = b ? b.getAttribute('data-plan') : '';
+        if (!FULL[k]) return;
+        var sale = card.querySelector('.sale');
+        if (sale) sale.parentNode.removeChild(sale);
+        var s = card.querySelector('.pc-price s');
+        if (s) s.parentNode.removeChild(s);
+        var p = card.querySelector('.pc-price b');
+        if (p) p.textContent = FULL[k] + '원';
+        if (!b) return;
+        ['data-dog', 'data-cat'].forEach(function (a) {
+          var v = b.getAttribute(a);
+          if (v && v.indexOf(EARLY[k] + '원') >= 0) b.setAttribute(a, v.replace(EARLY[k] + '원', FULL[k] + '원'));
+        });
+        if (b.textContent.indexOf(EARLY[k] + '원') >= 0) b.textContent = b.textContent.replace(EARLY[k] + '원', FULL[k] + '원');
+      });
+    }
     var pkBtns = $$('.pk[data-plan]');
     var packsHead = $('#packsHead'), packsCap = $('#packsCap');
     var buyLabel = $('#buyLabel'), fineNote = $('#fineNote'), buyTop = $('#buyTop');
